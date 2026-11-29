@@ -10,6 +10,19 @@ const cardOrg = (p) => orgName(p.org);
 
 const VIDEO = /\.(mp4|webm)(\?.*)?$/i;
 
+/**
+ * The card image. A cover named main.jpg/png/webp also has a small copy, main-sm.jpg
+ * (640 px wide, made with the image script), which phones and small cards download
+ * instead. If the small copy is missing, the browser falls back to the full cover.
+ */
+function coverImg(p, featured) {
+  const src = resolveSrc(p.cover, projectFolder(p));
+  const small = /\/main\.(jpe?g|png|webp)$/i.test(src) ? src.replace(/main\.\w+$/, 'main-sm.jpg') : '';
+  if (!small) return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
+  const sizes = featured ? '(max-width: 700px) 300px, min(50vw, 640px)' : '(max-width: 700px) 300px, 400px';
+  return `<img src="${esc(src)}" srcset="${esc(small)} 640w, ${esc(src)} 1600w" sizes="${sizes}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset')">`;
+}
+
 /** Hover preview for a card: `preview` if set, else the first looping video in `media`. */
 export function previewOf(p) {
   const src = p.preview || (p.media || []).map((m) => (typeof m === 'string' ? m : m?.src || '')).find((s) => VIDEO.test(s));
@@ -22,7 +35,7 @@ export function projectCard(p, { featured = false } = {}) {
   return `
     <article class="project-card${featured ? ' is-featured' : ''}" style="--entry:${accentOf(p.palette)}"${preview ? ` data-preview="${esc(preview)}"` : ''}>
       <div class="card-media">
-        ${p.cover ? `<img src="${esc(resolveSrc(p.cover, projectFolder(p)))}" alt="" loading="lazy">` : artworkSVG(p.id, p.palette)}
+        ${p.cover ? coverImg(p, featured) : artworkSVG(p.id, p.palette)}
       </div>
       <div class="card-body">
         <p class="card-type"><span class="dot"></span>${esc(tr(projectTypes[p.type]))}</p>

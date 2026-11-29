@@ -100,6 +100,7 @@ export const strings = {
     'facts.status': 'Status',
     'facts.impact': 'Impact',
     'lightbox.close': 'Close fullscreen',
+    'sheet.play': 'Play video',
     'lightbox.prev': 'Previous',
     'lightbox.next': 'Next',
 
@@ -204,6 +205,7 @@ export const strings = {
     'facts.status': 'Estado',
     'facts.impact': 'Impacto',
     'lightbox.close': 'Cerrar pantalla completa',
+    'sheet.play': 'Reproducir video',
     'lightbox.prev': 'Anterior',
     'lightbox.next': 'Siguiente',
 

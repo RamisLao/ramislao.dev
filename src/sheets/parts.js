@@ -231,7 +231,9 @@ function frameHTML(m) {
   if (m.type === 'loop') {
     inner = loopVideoHTML(m);
   } else if (m.type === 'youtube') {
-    inner = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(m.id)}" title="${esc(tr(m.alt) || 'YouTube video')}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    // YouTube's player is about 1 MB of scripts, so until it's clicked this is just its thumbnail
+    const title = esc(tr(m.alt) || 'YouTube video');
+    inner = `<button type="button" class="yt-facade" data-yt="${esc(m.id)}" data-yt-title="${title}" aria-label="${esc(t('sheet.play'))}: ${title}"><img src="https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="currentColor"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span></button>`;
   } else if (m.type === 'instagram') {
     inner = `<iframe src="https://www.instagram.com/${m.kind}/${esc(m.id)}/embed/" title="${esc(tr(m.alt) || 'Instagram')}" loading="lazy" allowtransparency="true" scrolling="no"></iframe>`;
   } else {
@@ -240,6 +242,19 @@ function frameHTML(m) {
   const igKind = m.type === 'instagram' ? ` data-ig-kind="${m.kind}"` : '';
   return `<div class="media-frame${loading}" data-kind="${m.type}"${igKind} ${ratio}>${inner}</div>`;
 }
+
+// Clicking a YouTube thumbnail swaps it for the real player, already playing
+document.addEventListener('click', (e) => {
+  const facade = e.target.closest('.yt-facade');
+  if (!facade) return;
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(facade.dataset.yt)}?autoplay=1`;
+  iframe.title = facade.dataset.ytTitle;
+  iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+  iframe.allowFullscreen = true;
+  facade.replaceWith(iframe);
+  iframe.focus();
+});
 
 // ---------- Instagram sizing ----------
 // The embed is laid out at Instagram's own width (326px) and natural height, then scaled

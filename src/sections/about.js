@@ -54,7 +54,7 @@ export function initAbout(root) {
   function render() {
     renderCV();
     photo.innerHTML = about.photo
-      ? `<img src="${esc(resolveSrc(about.photo))}" alt="${esc(t('about.photoAlt'))}">`
+      ? `<img src="${esc(resolveSrc(about.photo))}" alt="${esc(t('about.photoAlt'))}" loading="lazy" decoding="async">`
       : artworkSVG('about-photo', 'sky');
 
     bio.innerHTML = tr(about.bio)

@@ -9,7 +9,7 @@ export default {
   palette: 'primary',                            // colors from config.js, used when there's no cover
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
-  cover: 'main.png',                        // card image, 16:9
+  cover: 'main.jpg',                        // card image, 16:9
   preview: 'preview.mp4',                   // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [

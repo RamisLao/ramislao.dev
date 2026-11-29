@@ -22,8 +22,8 @@
   --itch: #fa5c5c;
 
   /* Type */
-  --font-display: 'Outfit', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
 
   /* Shape & spacing */
   --radius-lg: 28px;

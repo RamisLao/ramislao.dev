@@ -10,6 +10,8 @@
     "cv": "node cv/export.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
     "matter-js": "^0.20.0",
     "three": "^0.187.0"
   },

@@ -1,3 +1,6 @@
+// Fonts are served from this site (no trip to Google); only the files for the letters in use download
+import '@fontsource-variable/dm-sans/opsz.css';
+import '@fontsource-variable/outfit/wght.css';
 import './styles/main.css';
 import { applyStatic } from './i18n/index.js';
 import { initNav } from './components/nav.js';

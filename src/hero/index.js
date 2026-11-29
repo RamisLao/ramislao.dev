@@ -15,9 +15,16 @@ export function initHero() {
   renderRoles();
   onLangChange(renderRoles);
 
-  // three.js is loaded separately so the rest of the page appears immediately
+  // The playground (three.js + Matter.js, the heaviest download on the site) starts only
+  // once the page has finished loading and the browser is idle, so text, images and
+  // scrolling come first. Visitors who turned on "data saver" don't get it at all.
+  if (navigator.connection?.saveData) return;
   const canvas = document.querySelector('[data-hero-canvas]');
-  import('./heroScene.js')
-    .then(({ createHeroScene }) => createHeroScene(canvas))
-    .catch((err) => console.warn('3D hero unavailable:', err));
+  const start = () =>
+    import('./heroScene.js')
+      .then(({ createHeroScene }) => createHeroScene(canvas))
+      .catch((err) => console.warn('3D hero unavailable:', err));
+  const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200));
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
 }

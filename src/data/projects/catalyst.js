@@ -10,7 +10,7 @@ export default {
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
   cover: 'main.jpg',                        // card image, 16:9
-  // preview: 'clip.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
+  preview: 'preview.mp4',                   // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
     { src: 'https://youtu.be/H_BtefOD1Go', caption: { en: 'The table in use', es: 'La mesa en funcionamiento' } },
