@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n/index.js';
 import { esc, yearsLabel, accentOf, orgInfo, orgOf, orgName, orgLabel } from '../utils/dom.js';
-import { projectTypes, roles, typeDot } from '../data/taxonomy.js';
+import { projectTypes, roleLabels, typeDot } from '../data/taxonomy.js';
 import { section, pitchBlock, factsBlock, textBlock, listBlock, highlightsBlock, creditsBlock, techBlock, tagList, galleryHTML, mountGallery } from './parts.js';
 
 /** Each project's own image folder: plain filenames in cover/media are looked up here. */
@@ -83,7 +83,7 @@ export function projectSheet(p) {
           ${badges ? `<div class="sheet-badges">${badges}</div>` : ''}
         </div>
         <h2 id="sheet-title">${esc(p.title)}</h2>
-        ${tagList(p.roles.map((r) => tr(roles[r])))}
+        ${tagList(roleLabels(p.roles).map((r) => tr(r)))}
         ${pitchBlock(p.pitch)}
       </header>
       ${galleryHTML(media, { seed: p.id, palette: p.palette, base })}

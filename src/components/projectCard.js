@@ -1,4 +1,4 @@
-import { projectTypes, roles, typeDot } from '../data/taxonomy.js';
+import { projectTypes, roleLabels, typeDot } from '../data/taxonomy.js';
 import { t, tr } from '../i18n/index.js';
 import { esc, yearsLabel, accentOf, orgName } from '../utils/dom.js';
 import { artworkSVG } from './artwork.js';
@@ -43,7 +43,7 @@ export function projectCard(p) {
           <button type="button" class="card-button" data-project="${esc(p.id)}" aria-label="${esc(t('card.open', { title: p.title }))}">${esc(p.title)}</button>
         </h3>
         <p class="card-meta">${esc(yearsLabel(p.start, p.end))}${cardOrg(p) ? `<span class="card-studio"> · ${esc(cardOrg(p))}</span>` : ''}</p>
-        <p class="card-roles">${p.roles.map((r) => esc(tr(roles[r]))).join(' · ')}</p>
+        <p class="card-roles">${roleLabels(p.roles).map((r) => esc(tr(r))).join(' · ')}</p>
       </div>
     </article>`;
 }

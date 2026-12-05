@@ -3,7 +3,7 @@ export default {
   id: 'kambio',                                // = this file's name, no spaces
   title: 'Kambio',
   type: 'webapp',                              // a key from taxonomy.js → projectTypes
-  roles: ['producer', 'programmer'], // keys from taxonomy.js → roles
+  roles: ['programmer', 'producer'], // keys from taxonomy.js → roles
   start: 2022,
   // end: 2023,                                // null = ongoing ("Present") · leave commented for a single year
   palette: 'highlight',                              // colors from config.js, used when there's no cover

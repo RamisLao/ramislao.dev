@@ -3,7 +3,7 @@ export default {
   id: 'extraction',                                  // = this file's name, no spaces
   title: 'Extraction',
   type: 'videogame',                           // a key from taxonomy.js → projectTypes
-  roles: ['producer', 'programmer', 'gameDesigner'],              // keys from taxonomy.js → roles
+  roles: ['programmer', 'gameDesigner', 'producer'],              // keys from taxonomy.js → roles
   start: 2024,
   end: 2024,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'primary',                            // colors from config.js, used when there's no cover

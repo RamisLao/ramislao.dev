@@ -172,7 +172,7 @@
   margin-bottom: 12px;
 }
 
-/* ---------- Foldable sub-sections (Tools & tech, Education & languages) ---------- */
+/* ---------- Foldable sub-sections (Tools & tech, Education) ---------- */
 .about-fold {
   margin-top: clamp(40px, 6vw, 64px);
   border-top: 1px solid var(--line);
@@ -217,28 +217,15 @@
   padding-bottom: 32px;
 }
 
-/* ---------- Education & languages (data from cv/data.js) ---------- */
-.background {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 28px 40px;
-  align-items: start;
-}
-.background-group h4 {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 12px;
-}
-.studies,
-.languages {
+/* ---------- Education (data from cv/data.js) ---------- */
+.studies {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  align-items: start;
 }
 .study {
   position: relative;
@@ -288,40 +275,13 @@
 }
 .study-badge {
   padding: 2px 10px;
-  border-radius: 999px;
+  /* A fixed radius (half a one-line badge's height), not 999px: a one-line badge is
+     still a pill, but one that wraps to two lines keeps soft corners instead of
+     turning into a blob */
+  border-radius: 12px;
   font-size: 0.8rem;
   font-weight: 700;
   background: color-mix(in srgb, var(--highlight) 40%, var(--surface));
-}
-.languages {
-  padding: 16px 18px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  gap: 12px;
-}
-.language {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: 'name meter' 'note meter';
-  column-gap: 16px;
-  align-items: center;
-}
-.language-name { grid-area: name; font-weight: 700; }
-.language-note { grid-area: note; color: var(--ink-soft); font-size: 0.9rem; }
-.language-meter { grid-area: meter; display: flex; gap: 5px; }
-.language-meter span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--line);
-}
-.language-meter span.on { background: var(--c); }
-
-@media (max-width: 760px) {
-  .background {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 760px) {

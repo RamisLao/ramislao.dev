@@ -19,13 +19,19 @@ export const typeDot = (type) => `<span class="dot" style="background:${projectT
 
 export const roles = {
   // Labels name the activity in both languages ("Production", not "Producer").
-  // Production, programming and the three kinds of design first (the hero's "Design" covers all three)
-  producer:        { en: 'Production', es: 'Producción' },
+  // This order is the order they're shown in on every card and sheet, whatever the
+  // order in a project's file: closest to "Game Programmer & Technical Designer" first.
   programmer:      { en: 'Programming', es: 'Programación' },
   gameDesigner:    { en: 'Game Design', es: 'Diseño de juegos' },
   uxDesigner:      { en: 'UI/UX Design', es: 'Diseño UI/UX' },
-  graphicDesigner: { en: 'Graphic Design', es: 'Diseño gráfico' },
+  producer:        { en: 'Production', es: 'Producción' },
   artDirector:     { en: 'Art Direction', es: 'Dirección de arte' },
-  music:           { en: 'Music', es: 'Música' },
+  graphicDesigner: { en: 'Graphic Design', es: 'Diseño gráfico' },
   community:       { en: 'Community Management', es: 'Gestión de comunidad' },
+  music:           { en: 'Music', es: 'Música' },
 };
+
+/** A project's roles as labels, in the order above. */
+const ROLE_ORDER = Object.keys(roles);
+export const roleLabels = (list = []) =>
+  [...list].sort((a, b) => ROLE_ORDER.indexOf(a) - ROLE_ORDER.indexOf(b)).map((r) => roles[r]);

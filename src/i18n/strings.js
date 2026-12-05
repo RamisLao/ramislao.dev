@@ -33,14 +33,12 @@ export const strings = {
     'card.open': 'Open details for {title}',
 
     'teaching.title': 'Teaching',
-    'teaching.intro': 'Game development, programming and data science, taught at universities, bootcamps and on stage: more than 1,000 students.',
+    'teaching.intro': 'Twenty years of teaching, from game development and data science to interpersonal skills, English and music: more than 1,000 students at universities, bootcamps, schools and workshops.',
 
     'about.title': 'About',
     'about.skills': 'What I’m good at',
     'about.software': 'Tools & tech',
-    'about.background': 'Education & languages',
-    'about.education': 'Education',
-    'about.languages': 'Languages',
+    'about.background': 'Education',
     'about.photoAlt': 'Portrait of Ramis Lao',
     'about.cv': 'Download CV',
     'about.cvNote': 'PDF',
@@ -132,14 +130,12 @@ export const strings = {
     'card.open': 'Ver detalles de {title}',
 
     'teaching.title': 'Docencia',
-    'teaching.intro': 'Desarrollo de videojuegos, programación y ciencia de datos, en universidades, bootcamps y escenarios: más de 1000 estudiantes.',
+    'teaching.intro': 'Veinte años enseñando, del desarrollo de videojuegos y la ciencia de datos a las habilidades interpersonales, el inglés y la música: más de 1000 estudiantes en universidades, bootcamps, escuelas y talleres.',
 
     'about.title': 'Sobre mí',
     'about.skills': 'Lo que mejor hago',
     'about.software': 'Herramientas y tecnología',
-    'about.background': 'Formación e idiomas',
-    'about.education': 'Formación',
-    'about.languages': 'Idiomas',
+    'about.background': 'Formación',
     'about.photoAlt': 'Retrato de Ramis Lao',
     'about.cv': 'Descargar CV',
     'about.cvNote': 'PDF',

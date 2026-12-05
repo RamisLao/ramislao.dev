@@ -3,7 +3,7 @@ export default {
   id: 'marakana-sports',                       // = this file's name, no spaces
   title: 'Combine.ai',
   type: 'mobile',                              // a key from taxonomy.js → projectTypes
-  roles: ['producer', 'programmer', 'uxDesigner', 'gameDesigner'],           // keys from taxonomy.js → roles
+  roles: ['programmer', 'gameDesigner', 'uxDesigner', 'producer'],           // keys from taxonomy.js → roles
   start: 2017,
   end: 2019,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'deep',                             // colors from config.js, used when there's no cover

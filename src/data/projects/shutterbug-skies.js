@@ -3,7 +3,7 @@ export default {
   id: 'shutterbug-skies',                      // = this file's name, no spaces
   title: 'Shutterbug Skies: Idle Camping',
   type: 'videogame',                           // a key from taxonomy.js → projectTypes
-  roles: ['producer', 'gameDesigner', 'programmer', 'artDirector', 'uxDesigner', ], // keys from taxonomy.js → roles
+  roles: ['programmer', 'gameDesigner', 'uxDesigner', 'producer', 'artDirector'], // keys from taxonomy.js → roles
   start: 2026,
   end: null,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'pop',                              // colors from config.js, used when there's no cover

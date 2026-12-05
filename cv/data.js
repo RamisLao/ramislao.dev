@@ -190,6 +190,11 @@ export const cv = {
       note: { es: 'Titulación prevista para enero de 2027', en: 'Expected graduation: January 2027' },
       grade: '9.48 / 10',
       where: 'UNIR',
+      badge: [ // one diploma per year of the degree
+        { es: 'Diploma en Bases Técnicas del Diseño', en: 'Diploma in Technical Foundations of Design' },
+        { es: 'Diploma en Producción y Desarrollo de Diseño Gráfico', en: 'Diploma in Graphic Design Production and Development' },
+        { es: 'Diploma en Desarrollo del Diseño Web', en: 'Diploma in Web Design Development' },
+      ],
     },
     {
       years: '2008 – 2016', site: true,
@@ -218,6 +223,7 @@ export const cv = {
       where: { es: 'Vancouver Film School, Canadá', en: 'Vancouver Film School, Canada' },
       badge: [
         { es: 'Premio a la Excelencia en Código', en: 'Award for Excellence in Code' },
+        { es: 'Beca “VFS’ My Year”', en: '“VFS’ My Year” Scholarship' },
         { es: 'Premio a Mejor Juego de Mesa', en: 'Best Board Game award' },
         { es: 'Premio a Mejor Proyecto Final', en: 'Best Final Project award' },
       ],

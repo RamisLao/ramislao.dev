@@ -3,10 +3,10 @@ import { t, tr, onLangChange } from '../i18n/index.js';
 import { esc } from '../utils/dom.js';
 import { artworkSVG } from '../components/artwork.js';
 import { resolveSrc } from '../sheets/parts.js';
-// Studies and languages come from the CV's data, so they're written once (cv/data.js → site: true)
+// Studies come from the CV's data, so they're written once (cv/data.js → site: true)
 import { cv as cvData } from '../../cv/data.js';
 
-/** About: photo, bio, playful skill cards, software list, and education & languages. */
+/** About: photo, bio, playful skill cards, software list, and education. */
 export function initAbout(root) {
   const photo = root.querySelector('[data-about-photo]');
   const bio = root.querySelector('[data-about-bio]');
@@ -85,9 +85,7 @@ export function initAbout(root) {
 
     background.innerHTML = `
       ${studies.length ? `
-      <div class="background-group">
-        <h4>${esc(t('about.education'))}</h4>
-        <ul class="studies">${studies
+      <ul class="studies">${studies
           .map(
             (s, i) => `
             <li class="study" style="--c:${COLORS[i % COLORS.length]}">
@@ -98,24 +96,7 @@ export function initAbout(root) {
               ${badgesOf(s).length ? `<span class="study-badges">${badgesOf(s).map((b) => `<span class="study-badge">${esc(b)}</span>`).join('')}</span>` : ''}
             </li>`
           )
-          .join('')}</ul>
-      </div>` : ''}
-      ${cvData.languages?.length ? `
-      <div class="background-group">
-        <h4>${esc(t('about.languages'))}</h4>
-        <ul class="languages">${cvData.languages
-          .map(
-            (l, i) => `
-            <li class="language" style="--c:${COLORS[i % COLORS.length]}">
-              <span class="language-name">${esc(tr(l.name))}</span>
-              <span class="language-note">${esc(tr(l.note))}</span>
-              <span class="language-meter" role="img" aria-label="${l.level} / 5">${[1, 2, 3, 4, 5]
-                .map((n) => `<span class="${n <= l.level ? 'on' : ''}"></span>`)
-                .join('')}</span>
-            </li>`
-          )
-          .join('')}</ul>
-      </div>` : ''}`;
+          .join('')}</ul>` : ''}`;
   }
 
   render();

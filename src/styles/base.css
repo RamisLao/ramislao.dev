@@ -118,7 +118,7 @@ button {
 }
 .tag-list li {
   padding: 5px 14px;
-  border-radius: 999px;
+  border-radius: 17px; /* half a one-line tag's height: a pill, but a tag that wraps keeps soft corners */
   background: var(--surface);
   border: 1px solid var(--line);
   font-size: 0.875rem;
