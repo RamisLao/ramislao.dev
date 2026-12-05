@@ -46,7 +46,7 @@ export const strings = {
     'about.cvNote': 'PDF',
 
     'contact.title': 'Contact',
-    'contact.intro': 'Have a project in mind? Send me a message and I’ll get back to you.',
+    'contact.intro': 'Hiring, or want to talk about a game? Send me a message and I’ll get back to you.',
     'contact.name': 'Name',
     'contact.email': 'Email',
     'contact.message': 'Message',
@@ -145,7 +145,7 @@ export const strings = {
     'about.cvNote': 'PDF',
 
     'contact.title': 'Contacto',
-    'contact.intro': '¿Tienes un proyecto en mente? Escríbeme y te respondo pronto.',
+    'contact.intro': '¿Buscas a alguien para tu equipo o quieres hablar de un juego? Escríbeme y te respondo pronto.',
     'contact.name': 'Nombre',
     'contact.email': 'Correo',
     'contact.message': 'Mensaje',

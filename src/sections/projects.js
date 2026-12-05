@@ -46,7 +46,12 @@ function initPreviews(container) {
       video.setAttribute('aria-hidden', 'true');
       card.querySelector('.card-media').append(video);
     }
-    video.play().then(() => card.classList.add('previewing')).catch(() => {});
+    // Fade in once a frame is actually on screen, not as soon as playback is requested
+    const show = () => !video.paused && card.classList.add('previewing');
+    video
+      .play()
+      .then(() => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(show) : show()))
+      .catch(() => {});
   };
   const stop = (card) => {
     const video = card?.querySelector('.card-preview');

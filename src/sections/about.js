@@ -15,10 +15,10 @@ export function initAbout(root) {
   const cv = root.querySelector('[data-about-cv]');
   const background = root.querySelector('[data-background]');
 
-  // Studies marked site: true in cv/data.js, newest first
+  // Studies marked site: true in cv/data.js: siteFirst ones on top, then newest first
   const studies = [...(cvData.education || []), ...(cvData.courses || [])]
     .filter((s) => s.site)
-    .sort((a, b) => parseInt(tr(b.years)) - parseInt(tr(a.years)));
+    .sort((a, b) => !!b.siteFirst - !!a.siteFirst || parseInt(tr(b.years)) - parseInt(tr(a.years)));
   const COLORS = ['var(--accent)', 'var(--secondary)', 'var(--pop)', 'var(--primary)'];
   // badge can be one award or a list of them
   const badgesOf = (s) => [].concat(s.badge || []).map(tr).filter(Boolean);

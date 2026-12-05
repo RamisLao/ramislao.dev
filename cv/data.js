@@ -182,9 +182,10 @@ export const cv = {
   // (works in education and courses). All languages below are shown there too.
   // grade: final grade, shown as "Promedio / GPA: …" (optional)
   // badge: one award, or a list of awards: [{ es, en }, { es, en }]
+  // siteFirst: true → shown before the others on the website (the rest stay newest first)
   education: [
     {
-      years: '2024 – 2027', site: true,
+      years: '2024 – 2026', site: true,
       name: { es: 'Licenciatura en Diseño Gráfico Digital', en: 'BA in Digital Graphic Design' },
       note: { es: 'Titulación prevista para enero de 2027', en: 'Expected graduation: January 2027' },
       grade: '9.48 / 10',
@@ -211,7 +212,7 @@ export const cv = {
       where: 'Escena',
     },
     {
-      years: '2021 – 2022', site: true,
+      years: '2021 – 2022', site: true, siteFirst: true, // shown first on the website: the games diploma
       name: { es: 'Diploma en Diseño de Videojuegos', en: 'Diploma in Game Design' },
       grade: '94.15 / 100',
       where: { es: 'Vancouver Film School, Canadá', en: 'Vancouver Film School, Canada' },
