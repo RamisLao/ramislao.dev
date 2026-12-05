@@ -89,6 +89,7 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: balance; /* on two lines, split evenly instead of leaving one word alone */
 }
 
 .hero-roles {

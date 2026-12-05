@@ -5,7 +5,7 @@
  */
 export const strings = {
   en: {
-    'meta.title': 'Ramis Lao — Gameplay Programmer & Technical Designer',
+    'meta.title': 'Ramis Lao — Game Programmer & Technical Designer',
 
     'nav.home': 'Home',
     'nav.projects': 'Projects',
@@ -15,8 +15,8 @@ export const strings = {
     'nav.menu': 'Menu',
     'nav.language': 'Language',
 
-    'hero.role': 'Gameplay Programmer & Technical Designer',
-    'hero.roles': ['Systems', 'Tools', 'Prototyping'],
+    'hero.role': 'Game Programmer & Technical Designer',
+    'hero.roles': ['Systems', 'Tools', 'Gameplay'],
     'hero.scroll': 'Scroll down',
     'hero.explode': 'Make an explosion',
     'hero.add': 'Add a shape',
@@ -104,7 +104,7 @@ export const strings = {
   },
 
   es: {
-    'meta.title': 'Ramis Lao — Gameplay Programmer & Technical Designer',
+    'meta.title': 'Ramis Lao — Game Programmer & Technical Designer',
 
     'nav.home': 'Inicio',
     'nav.projects': 'Proyectos',
@@ -114,8 +114,8 @@ export const strings = {
     'nav.menu': 'Menú',
     'nav.language': 'Idioma',
 
-    'hero.role': 'Gameplay Programmer & Technical Designer',
-    'hero.roles': ['Sistemas', 'Herramientas', 'Prototipado'],
+    'hero.role': 'Game Programmer & Technical Designer',
+    'hero.roles': ['Sistemas', 'Herramientas', 'Gameplay'],
     'hero.scroll': 'Desplázate hacia abajo',
     'hero.explode': 'Provocar una explosión',
     'hero.add': 'Agregar una figura',
