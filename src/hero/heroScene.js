@@ -36,20 +36,12 @@ const OUTLINES = {
   capsule: () => [rect(0, 0, 0.76, 1.51, 0.37)],
   cone: () => [poly([[-0.65, -0.65], [0.65, -0.65], [0, 0.65]])],
   hemisphere: () => [poly(arc(0, -0.34, 0.85, 0, Math.PI, 16))],
-  arch: () => {
-    // Two legs, and the curved top in 3 thick slices. Each slice's outer edge is
-    // curved like the mesh (a flat-sided top made the round arch poke through the
-    // floor and rock from side to side); its inner edge is straight, so every
-    // slice stays convex. Thinner slices make Matter.js jitter, so 3 it is.
-    // Sizes include the mesh's 0.04 bevel, so the outline hugs what you see.
-    const parts = [rect(-0.575, -0.395, 0.43, 0.59), rect(0.575, -0.395, 0.43, 0.59)];
-    for (let i = 0; i < 3; i++) {
-      const from = (Math.PI * i) / 3;
-      const to = (Math.PI * (i + 1)) / 3;
-      parts.push(poly([...arc(0, -0.1, 0.79, from, to, 8), ...arc(0, -0.1, 0.36, to, from, 1)]));
-    }
-    return parts;
-  },
+  // The arch is solid, opening included, like the ring: a finger on the gap
+  // between its legs grabs it instead of scrolling the page. Its outline (a
+  // rectangle under a half circle) is one convex shape, which also keeps it
+  // steady. The round top follows the mesh, and the sizes include the mesh's
+  // 0.04 bevel, so the outline hugs what you see.
+  arch: () => [poly([...arc(0, -0.1, 0.79, 0, Math.PI, 16), [-0.79, -0.69], [0.79, -0.69]])],
   stairs: () =>
     [0, 1, 2, 3].map((i) => {
       const h = (i + 1) * 0.32;
