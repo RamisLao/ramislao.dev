@@ -86,6 +86,8 @@ export const hero = {
   blast: 22,           // strength of an explosion (E key): the speed it gives shapes at its center
   blastRadius: 260,    // how far an explosion reaches, in pixels
   max: 60,             // most shapes at once (past this, adding one makes the oldest disappear)
+  fill: 0.3,           // phones only: how much of the room under the spot where new shapes appear the
+                       // shapes may take up (past this, the oldest disappear, so the pile stays well below it)
   shadow: 0.32,        // darkness of a shape's shadow when it rests on the floor
   shadowFade: 0.95,    // how high a shape goes before its shadow fades out, as a share of the hero's height
 

@@ -336,7 +336,7 @@ export function createHeroScene(container) {
     mesh.scale.setScalar(popIn ? 0.001 : scale);
     scene.add(mesh);
     Composite.add(engine.world, body);
-    const it = { name, body, mesh, offset, scale, pop: popIn ? 0 : 1, gone: null, target: null, shadow: makeShadow() };
+    const it = { name, body, mesh, offset, scale, pop: popIn ? 0 : 1, gone: null, target: null, shadow: makeShadow(), born: performance.now() };
     if (popIn) Body.setStatic(body, true); // hangs in the air while it pops in, then drops
     items.push(it);
     return it;
@@ -516,10 +516,7 @@ export function createHeroScene(container) {
 
   /** Pop a new shape out of thin air (at the mouse, or somewhere free near the top) and let it drop. */
   function addOne() {
-    if (live().length >= cfg.max) {
-      const oldest = items.find((it) => it.gone === null);
-      if (oldest) oldest.gone = 0; // make room: the oldest shape shrinks away
-    }
+    const phone = container.clientWidth < 700;
     let p;
     if (pointer.inside && pointer.type === 'mouse') p = inside(screenToPhysics(pointer.x, pointer.y));
     else {
@@ -534,17 +531,55 @@ export function createHeroScene(container) {
     }
     const it = addShape(p.x, p.y, true);
     // Never pop in behind the floating menu bar: push the shape down until its top clears it
+    // (on phones, right under it, to leave the pile as much room as possible)
     const nav = document.querySelector('[data-nav]');
     if (nav) {
-      const clear = screenToPhysics(0, nav.getBoundingClientRect().bottom + 12).y;
+      const clear = screenToPhysics(0, nav.getBoundingClientRect().bottom + (phone ? 4 : 12)).y;
       const { min, max } = it.body.bounds;
       const y = Math.min(it.body.position.y + Math.max(0, clear - min.y), box.floor - (max.y - it.body.position.y));
       Body.setPosition(it.body, { x: it.body.position.x, y });
     }
+    makeRoom(it, phone);
     awake = true;
   }
 
+  // How far down the pile may reach: just under where new shapes appear at the top
+  // (below the menu bar, plus a shape's height). Set by the first shape added.
+  let spawnLine = null;
+  const isResting = (o) => !o.body.isStatic && o.body.speed < 1 && performance.now() - o.born > 1500 && o !== drag?.item;
+  /** A shape that landed a while ago and sticks up past the spawn line shrinks away. */
+  function trimHigh(except) {
+    if (spawnLine === null) return;
+    for (const o of items) if (o !== except && o.gone === null && isResting(o) && o.body.bounds.min.y < spawnLine) o.gone = 0;
+  }
+
+  /**
+   * Keep the pile from growing up to where new shapes appear: shapes resting up there
+   * shrink away, and so do the oldest ones while there are more than cfg.max (and, on
+   * phones, while they take up more than cfg.fill of the room below that height).
+   */
+  function makeRoom(fresh, phone) {
+    const nav = document.querySelector('[data-nav]');
+    const clear = nav ? screenToPhysics(0, nav.getBoundingClientRect().bottom + (phone ? 4 : 12)).y : box.top;
+    spawnLine = clear + (fresh.body.bounds.max.y - fresh.body.bounds.min.y) + 10;
+    trimHigh(fresh);
+    const others = () => items.filter((o) => o !== fresh && o.gone === null);
+    // On phones the room is small, so the shapes' area is capped too (desktop only uses cfg.max)
+    const room = phone ? (box.right - box.left) * Math.max(0, box.floor - spawnLine) * cfg.fill : Infinity;
+    let used = fresh.body.area;
+    let count = 1;
+    for (const o of others()) { used += o.body.area; count++; }
+    for (const o of others()) {
+      if (used <= room && count <= cfg.max) break;
+      if (o === drag?.item) continue; // never the one in someone's hand
+      o.gone = 0; // oldest first
+      used -= o.body.area;
+      count--;
+    }
+  }
+
   function clearAll() {
+    spawnLine = null;
     for (const it of items) if (it.gone === null) it.gone = 0; // every shape shrinks away
     if (drag) {
       Composite.remove(engine.world, drag.constraint);
@@ -596,6 +631,7 @@ export function createHeroScene(container) {
   let started = false;
   let lastSize = { w: 0, h: 0 };
   function resize() {
+    spawnLine = null; // set again by the next shape added
     const w = container.clientWidth;
     const h = container.clientHeight;
     if (!w || !h) return;
@@ -639,7 +675,13 @@ export function createHeroScene(container) {
   let acc = 0;
   const easeBack = (t) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2; // overshoots a little, like a pop
 
+  let lastTrim = 0;
   renderer.setAnimationLoop(() => {
+    // Twice a second, anything that ended up stacked too high shrinks away
+    if (spawnLine !== null && performance.now() - lastTrim > 500) {
+      lastTrim = performance.now();
+      trimHigh();
+    }
     const dt = Math.min(clock.getDelta(), 0.1) * 1000;
     if (!onScreen || document.hidden || !started) return;
 
