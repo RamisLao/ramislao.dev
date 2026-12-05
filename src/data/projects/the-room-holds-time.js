@@ -13,7 +13,7 @@ export default {
   preview: 'preview.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
-    { src: 'https://youtu.be/mbVAtLoXAUk', caption: { en: 'The full piece, performed by the Esplendor ensemble in Amsterdam', es: 'La pieza completa, interpretada por el ensamble Esplendor en Ámsterdam' } },
+    { src: 'https://youtu.be/mbVAtLoXAUk', caption: { en: 'The full piece, performed live at Splendor, a musical laboratory in Amsterdam', es: 'La pieza completa, interpretada en vivo en Splendor, un laboratorio musical en Ámsterdam' } },
     { src: 'https://youtu.be/nkBVrR3qonk', caption: { en: 'The animation with the MIDI audio we used as a guide during development', es: 'La animación con el audio MIDI que usamos como guía durante el desarrollo' } },
   ],
 
