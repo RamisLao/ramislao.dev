@@ -33,7 +33,7 @@ export const strings = {
     'card.open': 'Open details for {title}',
 
     'teaching.title': 'Teaching',
-    'teaching.intro': 'Classrooms, bootcamps and workshops where I’ve shared what I know.',
+    'teaching.intro': 'Game development, programming and data science, taught at universities, bootcamps and on stage: more than 1,000 students.',
 
     'about.title': 'About',
     'about.skills': 'What I’m good at',
@@ -132,7 +132,7 @@ export const strings = {
     'card.open': 'Ver detalles de {title}',
 
     'teaching.title': 'Docencia',
-    'teaching.intro': 'Aulas, bootcamps y talleres donde he compartido lo que sé.',
+    'teaching.intro': 'Desarrollo de videojuegos, programación y ciencia de datos, en universidades, bootcamps y escenarios: más de 1000 estudiantes.',
 
     'about.title': 'Sobre mí',
     'about.skills': 'Lo que mejor hago',

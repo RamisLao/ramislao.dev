@@ -8,7 +8,7 @@
 .teach-row {
   width: 100%;
   display: grid;
-  grid-template-columns: 170px 1fr auto;
+  grid-template-columns: 210px 1fr auto; /* where · what (and when) · arrow */
   align-items: center;
   gap: 24px;
   padding: 26px 20px;
@@ -42,10 +42,18 @@
   padding-left: 28px;
 }
 
-.teach-years {
+/* Where: a step below the subject, and long names wrap instead of pushing it aside */
+.teach-inst {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* When: a small detail under the subject */
+.teach-years {
+  font-size: 0.95rem;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -58,9 +66,6 @@
   font-weight: 700;
   font-size: clamp(1.25rem, 2.6vw, 1.7rem);
   line-height: 1.2;
-}
-.teach-inst {
-  color: var(--ink-soft);
 }
 .teach-arrow {
   display: grid;
@@ -85,8 +90,13 @@
   .teach-row:hover {
     padding-left: 14px;
   }
-  .teach-years {
+  /* Phones: the place goes on top as a small label, the subject and years below it */
+  .teach-inst {
     grid-column: 1 / -1;
-    font-size: 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
 }

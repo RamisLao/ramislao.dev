@@ -73,7 +73,7 @@ export const about = {
   software: [
     { group: { en: 'Design', es: 'Diseño' }, items: ['Figma', 'Photoshop', 'Illustrator', 'InDesign', 'Affinity'] },
     { group: { en: 'Video Editing', es: 'Edición de Video' }, items: ['Premiere', 'Davinci Resolve', 'Instagram Edits', 'Capcut'] },
-    { group: { en: 'Development', es: 'Desarrollo' }, items: ['JavaScript', 'TypeScript', 'C#', 'Python', 'HTML & CSS', 'React', 'Node.js', 'three.js'] },
+    { group: { en: 'Development', es: 'Desarrollo' }, items: ['JavaScript', 'TypeScript', 'C#', 'C++', 'Python', 'HTML & CSS', 'React', 'Node.js', 'three.js'] },
     { group: { en: 'Games', es: 'Juegos' }, items: ['Unity', 'Unreal Engine 5', 'Aseprite', 'Blender'] },
     { group: { en: 'Data & ML', es: 'Datos y ML' }, items: ['pandas', 'NumPy', 'scikit-learn', 'Jupyter'] },
     { group: { en: 'Workflow', es: 'Flujo de trabajo' }, items: ['Git', 'Miro', 'Trello'] },

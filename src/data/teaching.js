@@ -24,67 +24,29 @@
 
 export const teaching = [
   {
-    id: 'nectoma',
-    institution: 'Nectoma',
-    subject: { en: 'Interpersonal skills', es: 'Habilidades interpersonales' },
+    id: 'sae',
+    institution: 'SAE Institute',
+    subject: { en: 'Game development', es: 'Desarrollo de videojuegos' },
     start: 2022,
-    end: null,
     media: [
-      { src: 'foto_1.jpg', caption: { en: '', es: '' } },
-      { src: 'foto_2.jpg', caption: { en: '', es: '' } },
-      { src: 'foto_3.jpg', caption: { en: '', es: '' } },
-      { src: 'foto_4.jpg', caption: { en: '', es: '' } },
-      { src: 'foto_5.jpg', caption: { en: '', es: '' } },
-      { src: 'foto_6.jpg', caption: { en: '', es: '' } },
     ],
     description: {
-      en: 'Nectoma is a project that aims to build social skills so people can create and sustain their networks of care. We run workshops and experiences on topics such as consent, nonviolent communication, agreements and conflict resolution.\n\nWe organize Fiestas de Apapachos (cuddle parties): spaces where people can explore non-sexual physical touch grounded in respect and consent. It’s an experience that can help ease the sense of isolation so many people feel today, and a way to practice consent tools and meet new people.\n\nWe also host Incubadoras de Amiguis (friendship incubators), spaces where adults can meet new people and relearn how to connect with others through tenderness, play and consent.\n\nOn top of that, we run a wide range of workshops, such as “Co-creating a Culture of Consent”, “Affection and Care Beyond the Couple”, “The Art of Self-Love”, “Diversifying Our Bonds” and many more.',
-      es: 'Nectoma es un proyecto que busca cultivar habilidades sociales para que las personas puedan construir y sostener sus redes afectivas. Hacemos talleres y experiencias sobre temas como el consentimiento, la comunicación no violenta, los acuerdos y la resolución de conflictos.\n\nOrganizamos Fiestas de Apapachos, espacios en los que las personas pueden explorar el contacto físico no sexual desde el respeto y el consentimiento. Es una experiencia que puede ayudar a aliviar la sensación de aislamiento que muchas personas viven hoy en día, y también una forma de practicar herramientas de consentimiento y conocer gente nueva.\n\nTambién organizamos Incubadoras de Amiguis, espacios en los que las personas adultas pueden conocer gente nueva y reaprender a conectar con otrxs desde la ternura, el juego y el consentimiento.\n\nAdemás, impartimos una gran variedad de talleres, como “Cocreando una cultura del consentimiento”, “Apapachos y cuidados más allá de la pareja”, “El arte del amor propio”, “Diversificar nuestros vínculos” y muchos más.',
+      en: 'I designed the curricula, created the materials and content, and taught 3 university courses in SAE Institute’s Game Design and Programming department.',
+      es: 'Diseñé los planes de estudio, elaboré los materiales y contenidos, e impartí 3 asignaturas universitarias en el departamento de Diseño y Programación de Videojuegos de SAE Institute.',
     },
     topics: [
-      { en: 'Consent and consensus', es: 'Consentimiento y consenso' },
-      { en: 'Agreements and boundaries', es: 'Acuerdos y límites' },
-      { en: 'Conflict resolution', es: 'Resolución de conflictos' },
-      { en: 'Nonviolent communication', es: 'Comunicación no violenta' },
-      { en: 'Self-care and collective care', es: 'Autocuidado y cuidados colectivos' },
+      { en: 'AI for games', es: 'Inteligencia artificial para videojuegos' },
+      { en: 'Technical art in Unity', es: 'Arte técnico en Unity' },
+      { en: 'Game engine programming in C++', es: 'Programación de motores de videojuegos en C++' },
     ],
     highlights: [
       {
-        en: 'We’ve built a rich and beautiful community that has been with us throughout these 4 years. We haven’t only watched its members build networks of care among themselves; we’ve also made friendships we treasure with some of the people we’ve met through this project.',
-        es: 'Hemos construido una comunidad muy rica y muy bella que nos ha acompañado a lo largo de estos 4 años. No solo hemos visto a sus miembrxs construir redes afectivas entre sí: nosotrxs también hemos hecho amistades que atesoramos con algunas de las personas que conocimos en este proyecto.',
+        en: '',
+        es: '',
       },
     ],
     links: [
-      { label: { en: 'Nectoma on Instagram', es: 'Nectoma en Instagram' }, url: 'https://www.instagram.com/nectoma/' },
-    ],
-    collaborators: [
-      { name: 'Dinorah', role: { en: 'Facilitator, workshop leader', es: 'Facilitadora, tallerista' } },
-    ],
-  },
-  {
-    id: 'bedu',
-    institution: 'BEDU',
-    subject: { en: 'Data Science and Machine Learning', es: 'Ciencia de datos y machine learning' },
-    start: 2020,
-    end: 2025,
-    description: {
-      en: 'For 5 years I taught online courses on cutting-edge tech topics, for people of all ages who wanted to keep up with the most relevant subjects of the moment. I designed the teaching materials, activities, hands-on projects and assessments for all of my courses, aligned with the real needs of the tech industry.',
-      es: 'Durante 5 años impartí cursos en línea sobre temas de vanguardia en tecnología, para personas de todas las edades que querían actualizarse en los temas más relevantes del momento. Diseñé el material didáctico, las actividades, los proyectos prácticos y las evaluaciones de todos mis cursos, alineados con las necesidades reales de la industria tecnológica.',
-    },
-    topics: [
-      { en: 'Data analysis with Python', es: 'Análisis de datos con Python' },
-      { en: 'Data processing with Python', es: 'Procesamiento de datos con Python' },
-      { en: 'Machine learning', es: 'Machine learning' },
-      { en: 'Ethical AI', es: 'Inteligencia artificial ética' },
-    ],
-    highlights: [
-      {
-        en: 'Over those 5 years I taught more than 1,000 people. Many of them went on to land jobs in those fields, or to earn a promotion, after finishing the programs. It was deeply rewarding to meet so many people along the way and support their professional growth.',
-        es: 'En esos 5 años di clases a más de 1000 personas. Muchas de ellas, al terminar los programas, consiguieron trabajo en esas áreas o lograron un ascenso. Me dio mucha satisfacción conocer a tantas personas en ese proceso y acompañarlas en su crecimiento profesional.',
-      },
-    ],
-    links: [
-      { label: { en: 'BEDU website', es: 'Sitio de BEDU' }, url: 'https://bedu.org/' },
+      { label: { en: 'SAE website', es: 'Sitio de SAE' }, url: 'https://mexico.sae.edu/' },
     ],
   },
   {
@@ -120,29 +82,67 @@ export const teaching = [
     ],
   },
   {
-    id: 'sae',
-    institution: 'SAE Institute',
-    subject: { en: 'Game development', es: 'Desarrollo de videojuegos' },
-    start: 2022,
-    media: [
-    ],
+    id: 'bedu',
+    institution: 'BEDU',
+    subject: { en: 'Data Science and Machine Learning', es: 'Ciencia de datos y machine learning' },
+    start: 2020,
+    end: 2025,
     description: {
-      en: 'I designed the curricula, created the materials and content, and taught 3 university courses in SAE Institute’s Game Design and Programming department.',
-      es: 'Diseñé los planes de estudio, elaboré los materiales y contenidos, e impartí 3 asignaturas universitarias en el departamento de Diseño y Programación de Videojuegos de SAE Institute.',
+      en: 'For 5 years I taught online courses on cutting-edge tech topics, for people of all ages who wanted to keep up with the most relevant subjects of the moment. I designed the teaching materials, activities, hands-on projects and assessments for all of my courses, aligned with the real needs of the tech industry.',
+      es: 'Durante 5 años impartí cursos en línea sobre temas de vanguardia en tecnología, para personas de todas las edades que querían actualizarse en los temas más relevantes del momento. Diseñé el material didáctico, las actividades, los proyectos prácticos y las evaluaciones de todos mis cursos, alineados con las necesidades reales de la industria tecnológica.',
     },
     topics: [
-      { en: 'AI for games', es: 'Inteligencia artificial para videojuegos' },
-      { en: 'Technical art in Unity', es: 'Arte técnico en Unity' },
-      { en: 'Game engine programming in C++', es: 'Programación de motores de videojuegos en C++' },
+      { en: 'Data analysis with Python', es: 'Análisis de datos con Python' },
+      { en: 'Data processing with Python', es: 'Procesamiento de datos con Python' },
+      { en: 'Machine learning', es: 'Machine learning' },
+      { en: 'Ethical AI', es: 'Inteligencia artificial ética' },
     ],
     highlights: [
       {
-        en: '',
-        es: '',
+        en: 'Over those 5 years I taught more than 1,000 people. Many of them went on to land jobs in those fields, or to earn a promotion, after finishing the programs. It was deeply rewarding to meet so many people along the way and support their professional growth.',
+        es: 'En esos 5 años di clases a más de 1000 personas. Muchas de ellas, al terminar los programas, consiguieron trabajo en esas áreas o lograron un ascenso. Me dio mucha satisfacción conocer a tantas personas en ese proceso y acompañarlas en su crecimiento profesional.',
       },
     ],
     links: [
-      { label: { en: 'SAE website', es: 'Sitio de SAE' }, url: 'https://mexico.sae.edu/' },
+      { label: { en: 'BEDU website', es: 'Sitio de BEDU' }, url: 'https://bedu.org/' },
+    ],
+  },
+  {
+    id: 'nectoma',
+    institution: 'Nectoma',
+    subject: { en: 'Interpersonal skills', es: 'Habilidades interpersonales' },
+    start: 2022,
+    end: null,
+    media: [
+      { src: 'foto_1.jpg', caption: { en: '', es: '' } },
+      { src: 'foto_2.jpg', caption: { en: '', es: '' } },
+      { src: 'foto_3.jpg', caption: { en: '', es: '' } },
+      { src: 'foto_4.jpg', caption: { en: '', es: '' } },
+      { src: 'foto_5.jpg', caption: { en: '', es: '' } },
+      { src: 'foto_6.jpg', caption: { en: '', es: '' } },
+    ],
+    description: {
+      en: 'Nectoma is a project that aims to build social skills so people can create and sustain their networks of care. We run workshops and experiences on topics such as consent, nonviolent communication, self-awareness, agreements and conflict resolution.\n\nWe organize Fiestas de Apapachos (cuddle parties): spaces where people can explore non-sexual physical touch grounded in respect and consent. It’s an experience that can help ease the sense of isolation so many people feel today, and a way to practice consent tools and meet new people.\n\nWe also host Incubadoras de Amiguis (friendship incubators), spaces where adults can meet new people and relearn how to connect with others through tenderness, play and consent.\n\nOn top of that, we run a wide range of workshops, such as “Co-creating a Culture of Consent”, “Affection and Care Beyond the Couple”, “The Art of Self-Love”, “Diversifying Our Bonds” and many more.',
+      es: 'Nectoma es un proyecto que busca cultivar habilidades sociales para que las personas puedan construir y sostener sus redes afectivas. Hacemos talleres y experiencias sobre temas como el consentimiento, la comunicación no violenta, el autoconocimiento, los acuerdos y la resolución de conflictos.\n\nOrganizamos Fiestas de Apapachos, espacios en los que las personas pueden explorar el contacto físico no sexual desde el respeto y el consentimiento. Es una experiencia que puede ayudar a aliviar la sensación de aislamiento que muchas personas viven hoy en día, y también una forma de practicar herramientas de consentimiento y conocer gente nueva.\n\nTambién organizamos Incubadoras de Amiguis, espacios en los que las personas adultas pueden conocer gente nueva y reaprender a conectar con otrxs desde la ternura, el juego y el consentimiento.\n\nAdemás, impartimos una gran variedad de talleres, como “Cocreando una cultura del consentimiento”, “Apapachos y cuidados más allá de la pareja”, “El arte del amor propio”, “Diversificar nuestros vínculos” y muchos más.',
+    },
+    topics: [
+      { en: 'Consent and consensus', es: 'Consentimiento y consenso' },
+      { en: 'Agreements and boundaries', es: 'Acuerdos y límites' },
+      { en: 'Conflict resolution', es: 'Resolución de conflictos' },
+      { en: 'Nonviolent communication', es: 'Comunicación no violenta' },
+      { en: 'Self-care and collective care', es: 'Autocuidado y cuidados colectivos' },
+    ],
+    highlights: [
+      {
+        en: 'We’ve built a rich and beautiful community that has been with us throughout these 4 years. We haven’t only watched its members build networks of care among themselves; we’ve also made friendships we treasure with some of the people we’ve met through this project.',
+        es: 'Hemos construido una comunidad muy rica y muy bella que nos ha acompañado a lo largo de estos 4 años. No solo hemos visto a sus miembrxs construir redes afectivas entre sí: nosotrxs también hemos hecho amistades que atesoramos con algunas de las personas que conocimos en este proyecto.',
+      },
+    ],
+    links: [
+      { label: { en: 'Nectoma on Instagram', es: 'Nectoma en Instagram' }, url: 'https://www.instagram.com/nectoma/' },
+    ],
+    collaborators: [
+      { name: 'Dinorah', role: { en: 'Facilitator, workshop leader', es: 'Facilitadora, tallerista' } },
     ],
   },
   {
