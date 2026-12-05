@@ -532,7 +532,15 @@ export function createHeroScene(container) {
       }
       p = { x, y };
     }
-    addShape(p.x, p.y, true);
+    const it = addShape(p.x, p.y, true);
+    // Never pop in behind the floating menu bar: push the shape down until its top clears it
+    const nav = document.querySelector('[data-nav]');
+    if (nav) {
+      const clear = screenToPhysics(0, nav.getBoundingClientRect().bottom + 12).y;
+      const { min, max } = it.body.bounds;
+      const y = Math.min(it.body.position.y + Math.max(0, clear - min.y), box.floor - (max.y - it.body.position.y));
+      Body.setPosition(it.body, { x: it.body.position.x, y });
+    }
     awake = true;
   }
 
