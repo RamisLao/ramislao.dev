@@ -1,0 +1,159 @@
+<!doctype html>
+<!--
+  The link-preview image (public/og-image.jpg): what LinkedIn, Slack, WhatsApp, email…
+  show when someone shares the site. 1200 × 630, colors from the archway palette.
+  To remake it after editing this file, run:  npm run og
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Outfit';
+        src: url('../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      :root {
+        --ink: #2a1122;
+        --bg: #fbf4ee;
+        --primary: #b3174e;
+        --primary-deep: #5b2660;
+        --primary-soft: #f3a3b6;
+        --secondary: #2c5c9c;
+        --accent: #e8461f;
+        --accent-text: #a3300c;
+        --pop: #f4a52a;
+        --highlight: #5fa8b8;
+      }
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        font-family: 'Outfit', sans-serif;
+        color: var(--ink);
+        /* The hero's sky */
+        background: linear-gradient(180deg, #4f98a8 0%, #a9d4d8 40%, #f7e8d6 74%, #f2cd9c 100%);
+      }
+      /* Faint shapes on the back wall, like the hero's decal */
+      .decal {
+        position: absolute;
+        inset: 0 0 110px;
+        opacity: 0.1;
+        /* fades out behind the words, so they read cleanly even as a thumbnail */
+        -webkit-mask-image: radial-gradient(ellipse 48% 52% at 50% 44%, transparent 55%, #000 100%);
+        mask-image: radial-gradient(ellipse 48% 52% at 50% 44%, transparent 55%, #000 100%);
+      }
+      /* The floor the shapes rest on, and the page-colored edge in front of it */
+      .floor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 110px;
+        background: #e8c79c;
+      }
+      .edge {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34px;
+        background: var(--bg);
+        box-shadow: 0 -6px 14px rgba(42, 17, 34, 0.18);
+      }
+      .text {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 92px;
+        text-align: center;
+      }
+      /* A soft glow behind the words, like the hero's halo */
+      .text::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 900px;
+        height: 380px;
+        translate: -50% -50%;
+        z-index: -1;
+        background: radial-gradient(ellipse closest-side, rgba(169, 212, 216, 0.9) 40%, transparent);
+      }
+      h1 {
+        font-size: 132px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+      }
+      h2 {
+        margin-top: 18px;
+        font-size: 48px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 12px 34px;
+        border-radius: 999px;
+        background: rgba(251, 244, 238, 0.85);
+        font-size: 32px;
+        font-weight: 600;
+      }
+      .pill i { font-style: normal; color: #8a6f7c; margin: 0 0.35em; }
+      svg.pile { position: absolute; bottom: 0; left: 0; }
+    </style>
+  </head>
+  <body>
+    <svg class="decal" width="1200" height="520" aria-hidden="true">
+      <defs>
+        <pattern id="d" width="96" height="96" patternUnits="userSpaceOnUse">
+          <circle cx="24" cy="24" r="13" fill="#5b2660" />
+          <path d="M60 37 V22 a12 12 0 0 1 24 0 V37 h-8 V22 a4 4 0 0 0 -8 0 V37 z" fill="#2c5c9c" />
+          <path d="M12 86 L24 64 L36 86 z" fill="#b3174e" />
+          <rect x="62" y="64" width="22" height="22" rx="3" fill="#e8461f" />
+        </pattern>
+      </defs>
+      <rect width="1200" height="520" fill="url(#d)" />
+    </svg>
+
+    <div class="floor"></div>
+
+    <!-- The shapes, resting on the floor at both sides, in flat colors -->
+    <svg class="pile" width="1200" height="630" viewBox="0 0 1200 630" aria-hidden="true">
+      <!-- Shapes stacked and leaning like toy blocks, but never covering each other:
+           each one only touches the floor (y = 572) or the shape it rests on -->
+
+      <!-- left pile -->
+      <!-- arch -->
+      <path d="M14 572 V504 a64 64 0 0 1 128 0 V572 h-36 V504 a28 28 0 0 0 -56 0 V572 z" fill="var(--primary)" />
+      <!-- sphere, right next to the arch -->
+      <circle cx="200" cy="516" r="56" fill="var(--accent)" />
+      <!-- ring, resting on the arch and the sphere -->
+      <circle cx="157" cy="403" r="48" fill="none" stroke="var(--secondary)" stroke-width="30" />
+      <!-- cube, tipped onto one corner -->
+      <rect x="272" y="488" width="84" height="84" rx="8" fill="var(--highlight)" transform="rotate(-10 272 572)" />
+
+      <!-- right pile -->
+      <!-- cone -->
+      <path d="M858 572 L905 474 L952 572 z" fill="var(--pop)" />
+      <!-- half sphere -->
+      <path d="M960 572 a66 66 0 0 1 132 0 z" fill="var(--primary-deep)" />
+      <!-- sphere, balanced on the half sphere -->
+      <circle cx="1040" cy="466" r="40" fill="var(--accent)" />
+      <!-- pill, standing -->
+      <rect x="1104" y="444" width="76" height="128" rx="38" fill="var(--primary-soft)" />
+    </svg>
+
+    <div class="edge"></div>
+
+    <div class="text">
+      <h1>Ramis Lao</h1>
+      <h2>Game Programmer &amp; Technical Designer</h2>
+      <div class="pill">
+        <span style="color: var(--accent-text)">Systems</span><i>·</i><span style="color: var(--secondary)">Tools</span><i>·</i><span style="color: var(--primary)">Gameplay</span>
+      </div>
+    </div>
+  </body>
+</html>
