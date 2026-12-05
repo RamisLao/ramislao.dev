@@ -7,6 +7,7 @@ export default {
   start: 2023,
   end: 2024,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'deep',                             // colors from config.js, used when there's no cover
+  engine: 'React + Unity',                 // shown on the card next to the type
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
   cover: '/media/projects/hyperbeard/main.jpg', // card image, 16:9

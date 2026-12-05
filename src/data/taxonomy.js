@@ -1,16 +1,21 @@
 /**
  * Project types and roles, used by the project filters and labels.
  * To add a new one, add a key here and use that key in projects.js.
- * The order here is the order the filter buttons appear in.
+ *
+ * Each project type has its own color (a token from tokens.css), used by the dot
+ * next to the type on cards and sheets, so the same label always has the same color.
  */
 
 export const projectTypes = {
-  videogame:   { en: 'Videogame', es: 'Videojuego' },
-  webapp:      { en: 'Web app', es: 'App web' },
-  mobile:      { en: 'Mobile app', es: 'App móvil' },
-  branding:    { en: 'Branding', es: 'Branding' },
-  other:       { en: 'Other', es: 'Otro' },
+  videogame:   { en: 'Videogame', es: 'Videojuego', color: 'var(--accent)' },
+  webapp:      { en: 'Web app', es: 'App web', color: 'var(--secondary)' },
+  mobile:      { en: 'Mobile app', es: 'App móvil', color: 'var(--primary)' },
+  branding:    { en: 'Branding', es: 'Branding', color: 'var(--pop)' },
+  other:       { en: 'Other', es: 'Otro', color: 'var(--highlight)' },
 };
+
+/** The dot shown before a project's type, in that type's color. */
+export const typeDot = (type) => `<span class="dot" style="background:${projectTypes[type]?.color || 'var(--ink-soft)'}"></span>`;
 
 export const roles = {
   // Labels name the activity in both languages ("Production", not "Producer").

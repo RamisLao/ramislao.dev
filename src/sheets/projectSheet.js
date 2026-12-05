@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n/index.js';
 import { esc, yearsLabel, accentOf, orgInfo, orgOf, orgName, orgLabel } from '../utils/dom.js';
-import { projectTypes, roles } from '../data/taxonomy.js';
+import { projectTypes, roles, typeDot } from '../data/taxonomy.js';
 import { section, pitchBlock, factsBlock, textBlock, listBlock, highlightsBlock, creditsBlock, techBlock, tagList, galleryHTML, mountGallery } from './parts.js';
 
 /** Each project's own image folder: plain filenames in cover/media are looked up here. */
@@ -79,7 +79,7 @@ export function projectSheet(p) {
       return `
       <header class="sheet-header" style="--entry:${accentOf(p.palette)}">
         <div class="sheet-meta">
-          <p class="sheet-kicker"><span class="dot"></span>${esc(tr(projectTypes[p.type]))} · ${esc(yearsLabel(p.start, p.end))}</p>
+          <p class="sheet-kicker">${typeDot(p.type)}${esc(tr(projectTypes[p.type]))}${p.engine ? ` · ${esc(p.engine)}` : ''} · ${esc(yearsLabel(p.start, p.end))}</p>
           ${badges ? `<div class="sheet-badges">${badges}</div>` : ''}
         </div>
         <h2 id="sheet-title">${esc(p.title)}</h2>

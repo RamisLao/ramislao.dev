@@ -72,22 +72,24 @@
       <!-- ============ PROJECTS ============ -->
       <section id="projects" class="section section-projects">
         <div class="container">
-          <header class="featured-head" style="--c: var(--accent)">
-            <span class="section-shape shape-arch" aria-hidden="true"></span>
-            <h2 data-i18n="featured.title">Featured work</h2>
-          </header>
-          <div class="featured-grid" data-featured></div>
-
-          <header class="more-head" style="--c: var(--secondary)">
-            <div class="more-title">
-              <span class="section-shape shape-ring" aria-hidden="true"></span>
-              <h2 class="sub-head" data-i18n="projects.title">All projects</h2>
+          <!-- Two parts, in the order set in src/data/projects.js (games, beyond) -->
+          <header class="projects-head" style="--c: var(--accent)">
+            <div class="projects-title">
+              <span class="section-shape shape-arch" aria-hidden="true"></span>
+              <h2 data-i18n="projects.games">Games &amp; Interactive</h2>
             </div>
-            <p data-i18n="projects.intro"></p>
+            <p data-i18n="projects.gamesIntro"></p>
           </header>
-          <div class="filters" data-filters></div>
-          <p class="results-count" data-count aria-live="polite"></p>
-          <div class="project-grid" data-grid></div>
+          <div class="project-grid" data-grid="games"></div>
+
+          <header class="projects-head is-beyond" style="--c: var(--secondary)">
+            <div class="projects-title">
+              <span class="section-shape shape-ring" aria-hidden="true"></span>
+              <h2 data-i18n="projects.beyond">Beyond Games</h2>
+            </div>
+            <p data-i18n="projects.beyondIntro"></p>
+          </header>
+          <div class="project-grid" data-grid="beyond"></div>
         </div>
       </section>
 

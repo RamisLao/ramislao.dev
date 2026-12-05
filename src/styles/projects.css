@@ -1,33 +1,41 @@
-/* ---------- Featured row (right below the hero) ---------- */
+/* ---------- Projects: "Games & Interactive", then "Beyond Games" ---------- */
 .section-projects {
   padding-top: clamp(20px, 3vw, 36px);
 }
-.featured-head {
+.projects-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+  max-width: 680px;
+}
+.projects-head.is-beyond {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+/* Shape + title in one row */
+.projects-title {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
 }
-.featured-head .section-shape {
+.projects-title .section-shape {
   --s: 26px;
+  flex-shrink: 0;
+}
+.projects-head .shape-arch {
   --t: 0.34; /* thicker arch: holds its own next to the bold title */
 }
-.featured-head h2 {
+.projects-head .shape-ring {
+  --t: 0.29; /* a touch thicker than the default ring */
+}
+.projects-title h2 {
+  margin: 0;
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2.4vw, 28px);
-}
-.project-card.is-featured .card-body {
-  padding: 20px 26px 24px;
-}
-.project-card.is-featured .card-title {
-  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+.projects-head p {
+  color: var(--ink-soft);
+  font-size: 1.1rem;
 }
 
 /* Hover video preview */
@@ -44,9 +52,8 @@
   opacity: 1;
 }
 
-/* Phones: Featured work and All projects become swipeable strips, each card most of the screen wide */
+/* Phones: each part becomes a swipeable strip, each card most of the screen wide */
 @media (max-width: 700px) {
-  .featured-grid,
   .section-projects .project-grid { /* more specific: the grid's own rule comes later in this file */
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -59,91 +66,13 @@
     scroll-padding: 0 var(--gutter);
     scrollbar-width: none;
   }
-  :is(.featured-grid, .project-grid) .project-card {
+  .project-grid .project-card {
     scroll-snap-align: start;
     animation: none;
   }
-  :is(.featured-grid, .project-grid) .project-card:hover {
+  .project-grid .project-card:hover {
     transform: none;
   }
-}
-
-.more-head {
-  display: grid;
-  gap: 10px;
-  margin: clamp(56px, 8vw, 96px) 0 28px;
-  max-width: 640px;
-}
-.more-head .sub-head {
-  margin: 0;
-}
-/* Shape + title in one row, like "Featured work" */
-.more-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.more-title .section-shape {
-  --s: 26px;
-  --t: 0.29; /* a touch thicker than the default ring */
-  flex-shrink: 0;
-}
-.more-head p {
-  color: var(--ink-soft);
-  font-size: 1.1rem;
-}
-
-/* ---------- Filters ---------- */
-.filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr); /* lets chip rows scroll instead of widening the page */
-  gap: 14px;
-  margin-bottom: 18px;
-}
-.filter-group {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-.filter-label {
-  flex: none;
-  width: 52px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chip {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.25s var(--ease-bounce);
-}
-.chip:hover {
-  border-color: var(--ink);
-  transform: translateY(-1px);
-}
-.chip.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--on-dark);
-}
-
-.results-count {
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  margin-bottom: 24px;
 }
 
 /* ---------- Grid & cards ---------- */
@@ -248,24 +177,3 @@
   }
 }
 
-@media (max-width: 600px) {
-  .filter-group {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    max-width: 100%;
-    /* A scrolling row clips anything that pokes out, so leave room around the chips
-       for the hover lift and the focus outline; the negative margins keep them in place. */
-    padding: 6px 6px 8px;
-    margin: -6px -6px -4px;
-    max-width: calc(100% + 12px);
-    scrollbar-width: none;
-  }
-  .chip {
-    flex: none;
-  }
-}

@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  /* Shorter than the screen so the featured projects peek in below */
+  /* Shorter than the screen so the first projects peek in below */
   height: 64vh;
   height: 64svh;
   min-height: 460px;

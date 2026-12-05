@@ -7,6 +7,7 @@ export default {
   start: 2026,
   end: null,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'pop',                              // colors from config.js, used when there's no cover
+  engine: 'Unity',                         // shown on the card next to the type
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
   cover: '/media/projects/shutterbug-skies/main.jpg', // card image, 16:9

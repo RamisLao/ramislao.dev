@@ -7,6 +7,7 @@ export default {
   start: 2022,
   // end: 2023,                                // null = ongoing ("Present") · leave commented for a single year
   palette: 'highlight',                              // colors from config.js, used when there's no cover
+  engine: 'Unreal Engine 5',               // shown on the card next to the type
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
   cover: '/media/projects/kambio/main.jpg',   // card image, 16:9
@@ -34,8 +35,8 @@ export default {
   // ── Top of the side sheet ───────────────────────────────
   // pitch: ONE sentence, ~25 words: what the project is (your roles already show as chips above it)
   pitch: {
-    en: 'A web app built with Unreal Engine 5 to customize your dream home in real time and explore it in first person, before making the big decision to buy it.',
-    es: 'Una aplicación web hecha con Unreal Engine 5 para personalizar la casa de tus sueños en tiempo real y explorarla en primera persona, antes de tomar la gran decisión de comprarla.',
+    en: 'A real-time interactive home in Unreal Engine 5: explore it in first person and customize its materials, colors and furniture, like a decoration game.',
+    es: 'Una casa interactiva en tiempo real, hecha en Unreal Engine 5: la recorres en primera persona y personalizas sus materiales, colores y muebles, como en un juego de decoración.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people', es: '3 personas' },

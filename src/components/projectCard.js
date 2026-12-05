@@ -1,4 +1,4 @@
-import { projectTypes, roles } from '../data/taxonomy.js';
+import { projectTypes, roles, typeDot } from '../data/taxonomy.js';
 import { t, tr } from '../i18n/index.js';
 import { esc, yearsLabel, accentOf, orgName } from '../utils/dom.js';
 import { artworkSVG } from './artwork.js';
@@ -15,11 +15,11 @@ const VIDEO = /\.(mp4|webm)(\?.*)?$/i;
  * (640 px wide, made with the image script), which phones and small cards download
  * instead. If the small copy is missing, the browser falls back to the full cover.
  */
-function coverImg(p, featured) {
+function coverImg(p) {
   const src = resolveSrc(p.cover, projectFolder(p));
   const small = /\/main\.(jpe?g|png|webp)$/i.test(src) ? src.replace(/main\.\w+$/, 'main-sm.jpg') : '';
   if (!small) return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
-  const sizes = featured ? '(max-width: 700px) 300px, min(50vw, 640px)' : '(max-width: 700px) 300px, 400px';
+  const sizes = '(max-width: 700px) 300px, 400px';
   return `<img src="${esc(src)}" srcset="${esc(small)} 640w, ${esc(src)} 1600w" sizes="${sizes}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset')">`;
 }
 
@@ -29,16 +29,16 @@ export function previewOf(p) {
   return src ? resolveSrc(src, projectFolder(p)) : '';
 }
 
-/** One project card (used by the featured row and the grid). */
-export function projectCard(p, { featured = false } = {}) {
-  const preview = previewOf(p); // every card (featured row and grid) plays its clip on hover
+/** One project card (used by both parts of the Projects section). */
+export function projectCard(p) {
+  const preview = previewOf(p); // every card plays its clip on hover
   return `
-    <article class="project-card${featured ? ' is-featured' : ''}" style="--entry:${accentOf(p.palette)}"${preview ? ` data-preview="${esc(preview)}"` : ''}>
+    <article class="project-card" style="--entry:${accentOf(p.palette)}"${preview ? ` data-preview="${esc(preview)}"` : ''}>
       <div class="card-media">
-        ${p.cover ? coverImg(p, featured) : artworkSVG(p.id, p.palette)}
+        ${p.cover ? coverImg(p) : artworkSVG(p.id, p.palette)}
       </div>
       <div class="card-body">
-        <p class="card-type"><span class="dot"></span>${esc(tr(projectTypes[p.type]))}</p>
+        <p class="card-type">${typeDot(p.type)}${esc(tr(projectTypes[p.type]))}${p.engine ? `<span class="card-engine"> · ${esc(p.engine)}</span>` : ''}</p>
         <h3 class="card-title">
           <button type="button" class="card-button" data-project="${esc(p.id)}" aria-label="${esc(t('card.open', { title: p.title }))}">${esc(p.title)}</button>
         </h3>

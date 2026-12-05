@@ -6,7 +6,7 @@
  *   - Every file lists ALL fields. Optional ones you don't use are commented out (// …):
  *     remove the // to use them. Empty texts ('') are simply not shown.
  *   - To add one, copy projects/_template.js, rename it to the new id (e.g. my-game.js),
- *     change the id inside to match, and add it to `order` at the bottom of this file.
+ *     change the id inside to match, and add it to `games` or `beyond` at the bottom of this file.
  *   - Files starting with "_" are ignored (handy for drafts).
  *
  * Every field a project file can have is listed here.
@@ -20,6 +20,8 @@
  * start     first year
  * end       last year · null = ongoing ("Present") · leave out for a single year
  * palette   color set from config.js (used when there's no cover image)
+ * engine    the engine or main technology, shown on the card next to the type (optional),
+ *           e.g. 'Unity', 'Unreal Engine 5'
  *
  * MEDIA:  put files in this project's folder,  public/media/projects/<id>/
  *         then just write the filename, e.g. 'cover.jpg' or 'about_1.mp4'.
@@ -101,44 +103,43 @@
  */
 
 /**
- * FEATURED — shown as big cards right below the hero, in this order (use the project ids).
- * On hover, every card (featured or not) plays a looping video: `preview: 'clip.mp4'` on the project,
- * or else its first .mp4 in media. Projects without either just show their cover.
- * Featured projects also appear in the "All projects" grid below.
+ * The Projects section has two parts, each shown in the order written here:
+ *   games   "Games & Interactive": games, game tools, and interactive work made with game engines
+ *   beyond  "Beyond Games": everything else
+ * A project that isn't in either list is not shown.
  */
-export const featured = ['shutterbug-skies', 'party-demon', 'yanga-casting', 'hyperbeard'];
-
-/**
- * ORDER — the projects shown on the site (use the project ids = file names without .js).
- * Only projects listed here appear. To hide one, delete its line or comment it out with //
- * The "All projects" grid sorts them by date automatically (newest first, by end/release year),
- * so the order here only matters for projects with exactly the same years.
- * (this also hides it from the featured row).
- */
-export const order = [
+export const games = [
   'shutterbug-skies',
-  'nectoma-community',
-  'yanga-casting',
-  'the-room-holds-time',
-  'extraction',
-  // 'nectoma-branding',
-  'hyperbeard',
   'party-demon',
-  'kambio',
   'luna',
   'gummy-clash',
-  'marakana-sports',
+  'extraction',
+  'hyperbeard',
+  'kambio',
   'catalyst',
+  'marakana-sports',
+];
+
+export const beyond = [
+  'yanga-casting',
   'simplifai',
+  'the-room-holds-time',
+  'nectoma-community',
+  // 'nectoma-branding',
 ];
 
 // ── Loading (no need to edit below) ──────────────────────────────────
 const files = import.meta.glob(['./projects/*.js', '!./projects/_*.js'], { eager: true, import: 'default' });
 const byId = Object.fromEntries(Object.values(files).map((p) => [p.id, p]));
 
-export const projects = order
-  .map((id) => {
-    if (!byId[id]) console.warn(`projects.js → order: no project file with id "${id}"`);
-    return byId[id];
-  })
-  .filter(Boolean);
+const pick = (ids, list) =>
+  ids
+    .map((id) => {
+      if (!byId[id]) console.warn(`projects.js → ${list}: no project file with id "${id}"`);
+      return byId[id];
+    })
+    .filter(Boolean);
+
+export const gameProjects = pick(games, 'games');
+export const beyondProjects = pick(beyond, 'beyond');
+export const projects = [...gameProjects, ...beyondProjects];

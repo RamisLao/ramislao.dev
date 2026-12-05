@@ -7,6 +7,7 @@ export default {
   start: 2022,
   end: 2025,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'secondary',                          // colors from config.js, used when there's no cover
+  engine: 'Unity',                         // shown on the card next to the type
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
   cover: '/media/projects/party-demon/main.jpg', // card image, 16:9
