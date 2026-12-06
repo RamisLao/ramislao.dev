@@ -48,6 +48,11 @@
 .about-bio p:first-child {
   color: var(--ink);
 }
+/* Keywords, marked with **…** in src/data/about.js */
+.about-bio strong {
+  font-weight: 650;
+  color: var(--primary);
+}
 
 /* ---------- Playful skill cards ---------- */
 .skills {
@@ -225,11 +230,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 14px;
-  align-items: start;
+  grid-auto-rows: 1fr; /* every card as tall as the tallest one, across all rows */
 }
 .study {
   position: relative;
   display: grid;
+  align-content: start;
   gap: 2px;
   padding: 14px 18px 14px 22px;
   border-radius: var(--radius-sm);

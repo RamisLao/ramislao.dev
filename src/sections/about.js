@@ -59,7 +59,8 @@ export function initAbout(root) {
 
     bio.innerHTML = tr(about.bio)
       .split(/\n\s*\n/)
-      .map((p) => `<p>${esc(p)}</p>`)
+      // **words** become highlighted keywords
+      .map((p) => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`)
       .join('');
 
     skills.innerHTML = about.skills

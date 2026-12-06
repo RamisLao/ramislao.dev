@@ -6,7 +6,6 @@
   display: grid;
   gap: 10px;
   margin-bottom: 24px;
-  max-width: 680px;
 }
 .projects-head.is-beyond {
   margin-top: clamp(56px, 8vw, 96px);
@@ -34,8 +33,19 @@
   letter-spacing: -0.02em;
 }
 .projects-head p {
+  max-width: 680px;
   color: var(--ink-soft);
   font-size: 1.1rem;
+}
+
+/* "10 projects": a small line above each grid (the counter from the old filters) */
+.results-count {
+  margin: -8px 0 16px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.results-count:empty {
+  display: none;
 }
 
 /* Hover video preview */

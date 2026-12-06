@@ -1,5 +1,5 @@
 import { projects, gameProjects, beyondProjects } from '../data/projects.js';
-import { onLangChange } from '../i18n/index.js';
+import { onLangChange, t } from '../i18n/index.js';
 import { openSheet } from '../components/sheet.js';
 import { projectCard } from '../components/projectCard.js';
 import { projectSheet } from '../sheets/projectSheet.js';
@@ -15,7 +15,18 @@ export function initProjects(root) {
     [root.querySelector('[data-grid="beyond"]'), beyondProjects],
   ];
 
-  const render = () => parts.forEach(([el, list]) => (el.innerHTML = list.map((p) => projectCard(p)).join('')));
+  // How many projects each part has, in a small line above its grid
+  const counts = [
+    [root.querySelector('[data-count="games"]'), gameProjects.length],
+    [root.querySelector('[data-count="beyond"]'), beyondProjects.length],
+  ];
+
+  const render = () => {
+    parts.forEach(([el, list]) => (el.innerHTML = list.map((p) => projectCard(p)).join('')));
+    counts.forEach(([el, n]) => {
+      if (el) el.textContent = n === 1 ? t('projects.countOne') : t('projects.count', { n });
+    });
+  };
 
   // Clicking anywhere on a card opens its side sheet
   root.addEventListener('click', (e) => {
