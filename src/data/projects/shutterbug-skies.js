@@ -30,7 +30,7 @@ export default {
   steam: 'https://store.steampowered.com/app/5523830/Shutterbug_Skies_Idle_Camping/',
   // itch: 'https://….itch.io/…',
   links: [
-    // { label: { en: '…', es: '…' }, url: 'https://…' },
+    { label: { en: 'Our save system: Noys Save', es: 'Nuestro sistema de guardado: Noys Save' }, url: 'https://github.com/Noys-Studio/Noys-Save' },
   ],
 
   // ── Top of the side sheet ───────────────────────────────
@@ -62,7 +62,7 @@ export default {
     { en: '**Managing a team of 6**: planning sprints and setting priorities', es: '**Gestiono un equipo de 6 personas**: planeo los sprints y defino prioridades' },
     { en: '**Game design** with Rafa: mechanics, progression and economy', es: '**Diseño el juego** junto con Rafa: mecánicas, progresión y economía' },
     { en: '**Systems programming** on a solid, flexible **architecture** that’s easy to iterate on', es: '**Programo los sistemas** sobre una **arquitectura** sólida y flexible, fácil de iterar' },
-    { en: 'The **core systems**: saving, game states, an economy editable from Google Sheets and the item shop', es: 'Implementé los **sistemas base**: guardado, estados del juego, economía editable desde Google Sheets y tienda de ítems' },
+    { en: 'The **core systems**: saving (with **Noys Save**, our open-source save system), game states, an economy editable from Google Sheets and the item shop', es: 'Implementé los **sistemas base**: guardado (con **Noys Save**, nuestro sistema de guardado de código abierto), estados del juego, economía editable desde Google Sheets y tienda de ítems' },
     { en: 'The **photo minigame** and the system that makes **every photo unique**', es: 'Diseñé el **minijuego de fotografía** y el sistema que hace **única cada foto**' },
     { en: '**Lead UI/UX design**: most of the screens, and Juan’s art implemented in Unity', es: '**Lidero el diseño UI/UX**: diseñé la mayoría de las pantallas e implementé en Unity el arte de Juan' },
     { en: '**Art direction**: visual style, palette, shape language, typography and feedback on Juan’s work', es: '**Dirijo el arte**: estilo visual, paleta, lenguaje de formas, tipografías y retroalimentación a Juan' },

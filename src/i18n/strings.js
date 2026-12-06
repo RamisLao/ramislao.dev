@@ -68,6 +68,7 @@ export const strings = {
     'sheet.whatIDid': 'What I did',
     'sheet.credits': 'Credits',
     'sheet.tech': 'Tools & tech',
+    'sheet.code': 'How it’s used',
     // org types (project field `org`)
     'org.studio': 'Studio',
     'org.startup': 'Startup',
@@ -165,6 +166,7 @@ export const strings = {
     'sheet.whatIDid': 'Lo que hice',
     'sheet.credits': 'Créditos',
     'sheet.tech': 'Herramientas y tecnología',
+    'sheet.code': 'Cómo se usa',
     // tipos de org (campo `org` de los proyectos)
     'org.studio': 'Estudio',
     'org.startup': 'Startup',

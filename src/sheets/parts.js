@@ -19,6 +19,16 @@ export function textBlock(field) {
     .join('');
 }
 
+/**
+ * A short code example, shown as written (monospace, no wrapping).
+ * code: 'text'  or  { en: '…', es: '…' } when the comments differ by language. Empty → '' (section hidden).
+ */
+export function codeBlock(code) {
+  const text = tr(code);
+  if (!text) return '';
+  return `<pre class="sheet-code" tabindex="0"><code>${esc(text.replace(/^\n+|\s+$/g, ''))}</code></pre>`;
+}
+
 /** Bulleted list from an array of { en, es } items. */
 /** Escapes text, then turns **words** into bold (the only formatting allowed in lists). */
 const withBold = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');

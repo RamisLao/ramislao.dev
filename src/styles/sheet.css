@@ -429,6 +429,23 @@
 .sheet-section p + p {
   margin-top: 12px;
 }
+/* Code example (projects with a `code` field): scrolls sideways instead of wrapping */
+.sheet-code {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--ink-deep, #2a1122);
+  color: var(--on-dark, #fbf4ee);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+.sheet-code code {
+  font: inherit;
+  white-space: pre;
+}
 .sheet-list {
   margin: 0;
   padding: 0;

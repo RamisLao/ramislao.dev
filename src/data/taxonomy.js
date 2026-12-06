@@ -8,6 +8,7 @@
 
 export const projectTypes = {
   videogame:   { en: 'Videogame', es: 'Videojuego', color: 'var(--accent)' },
+  tool:        { en: 'Tool', es: 'Herramienta', color: 'var(--primary-deep)' }, // e.g. a Unity package
   webapp:      { en: 'Web app', es: 'App web', color: 'var(--secondary)' },
   mobile:      { en: 'Mobile app', es: 'App móvil', color: 'var(--primary)' },
   branding:    { en: 'Branding', es: 'Branding', color: 'var(--pop)' },

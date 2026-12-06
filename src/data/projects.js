@@ -95,7 +95,11 @@
  *             They show in the order you write them. title is optional (2–4 words works best);
  *             keep each text to one or two sentences.
  *
- * Sheet order: … what I did → about the project → highlights → tools & tech → credits
+ * code        a short code example, shown as written in a monospace box after the description
+ *             (optional; for tools and systems). A plain string, or { en, es } if the comments differ.
+ *             Keep it under ~15 lines so it reads on a phone.
+ *
+ * Sheet order: … what I did → about the project → code example → highlights → tools & tech → credits
  * credits     people involved:
  *               [{ name: 'Ana López', role: { en: 'Composer', es: 'Composición' }, url: 'https://…' }]
  *               (url is optional; the name becomes a link)
@@ -111,6 +115,7 @@
 export const games = [
   'shutterbug-skies',
   'party-demon',
+  'noys-save',
   'luna',
   'gummy-clash',
   'extraction',
