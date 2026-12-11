@@ -31,6 +31,7 @@ export default {
   // itch: 'https://….itch.io/…',
   links: [
     { label: { en: 'Our save system: Noys Save', es: 'Nuestro sistema de guardado: Noys Save' }, url: 'https://github.com/Noys-Studio/Noys-Save' },
+    { label: { en: 'Our events system: Noys Comms', es: 'Nuestro sistema de eventos: Noys Comms' }, url: 'https://github.com/Noys-Studio/Noys-Comms' },
   ],
 
   // ── Top of the side sheet ───────────────────────────────

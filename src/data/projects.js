@@ -116,6 +116,7 @@ export const games = [
   'shutterbug-skies',
   'party-demon',
   'noys-save',
+  'noys-comms',
   'luna',
   'gummy-clash',
   'extraction',
