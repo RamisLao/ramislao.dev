@@ -78,6 +78,10 @@ function initPreviews(container) {
     const card = e.target.closest('.project-card');
     if (card && !card.contains(e.relatedTarget)) stop(card);
   });
-  container.addEventListener('focusin', (e) => start(e.target.closest('.project-card')));
+  // Only keyboard focus plays the clip: closing a sheet hands focus back to its card,
+  // and that alone shouldn't start a video under a pointer that isn't there.
+  container.addEventListener('focusin', (e) => {
+    if (e.target.matches(':focus-visible')) start(e.target.closest('.project-card'));
+  });
   container.addEventListener('focusout', (e) => stop(e.target.closest('.project-card')));
 }
