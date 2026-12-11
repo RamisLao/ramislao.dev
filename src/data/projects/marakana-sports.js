@@ -25,7 +25,8 @@ export default {
   // steam: 'https://store.steampowered.com/app/…',
   // itch: 'https://….itch.io/…',
   links: [
-    // { label: { en: '…', es: '…' }, url: 'https://…' },
+    { label: { en: 'Scouting data: Transfermarkt scraper', es: 'Datos de scouting: scraper de Transfermarkt' }, url: 'https://github.com/RamisLao/data_scraper_transfermarkt' },
+    { label: { en: 'Scouting data: WhoScored scraper', es: 'Datos de scouting: scraper de WhoScored' }, url: 'https://github.com/RamisLao/scraper-whoscored' },
   ],
 
   // ── Top of the side sheet ───────────────────────────────

@@ -25,7 +25,7 @@ export default {
   // steam: 'https://store.steampowered.com/app/…',
   // itch: 'https://….itch.io/…',
   links: [
-    // { label: { en: '…', es: '…' }, url: 'https://…' },
+    { label: { en: 'View the code on GitHub', es: 'Ver el código en GitHub' }, url: 'https://github.com/RamisLao/The_Room_Holds_Time' },
   ],
 
   // ── Top of the side sheet ───────────────────────────────
