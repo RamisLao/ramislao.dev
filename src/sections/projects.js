@@ -32,14 +32,34 @@ export function initProjects(root) {
   root.addEventListener('click', (e) => {
     const cardEl = e.target.closest('.project-card');
     if (!cardEl) return;
-    const id = cardEl.querySelector('[data-project]').dataset.project;
-    const project = projects.find((p) => p.id === id);
-    if (project) openSheet(projectSheet(project));
+    openProject(cardEl.querySelector('[data-project]').dataset.project);
   });
 
   parts.forEach(([el]) => initPreviews(el));
   render();
   onLangChange(render);
+
+  // A link like ?project=noys-save opens that project's sheet on load
+  const linked = new URLSearchParams(location.search).get('project');
+  if (linked && projects.some((p) => p.id === linked)) {
+    root.querySelector(`[data-project="${CSS.escape(linked)}"]`)?.closest('.project-card')?.scrollIntoView({ block: 'center' });
+    openProject(linked);
+  }
+}
+
+/** Opens a project's sheet and keeps its link (?project=id) in the address bar while it's open. */
+function openProject(id) {
+  const project = projects.find((p) => p.id === id);
+  if (!project) return;
+  setProjectParam(id);
+  openSheet({ ...projectSheet(project), onClose: () => setProjectParam(null) });
+}
+
+function setProjectParam(id) {
+  const url = new URL(location.href);
+  if (id) url.searchParams.set('project', id);
+  else url.searchParams.delete('project');
+  history.replaceState(history.state, '', url);
 }
 
 /** Cards with a looping video play it on hover / keyboard focus (desktop only). */

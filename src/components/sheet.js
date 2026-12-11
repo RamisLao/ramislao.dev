@@ -2,7 +2,7 @@ import { onLangChange, applyStatic } from '../i18n/index.js';
 
 /**
  * Side sheet that slides in from the right.
- * openSheet({ render: () => htmlString, mount?: (bodyElement) => void })
+ * openSheet({ render: () => htmlString, mount?: (bodyElement) => void, onClose?: () => void })
  * The content re-renders automatically when the language changes.
  */
 
@@ -65,6 +65,8 @@ export function openSheet(view) {
 }
 
 export function closeSheet() {
+  if (!root.classList.contains('open')) return;
+  current?.onClose?.();
   root.classList.remove('open');
   document.documentElement.classList.remove('no-scroll');
   closeTimer = setTimeout(() => {
