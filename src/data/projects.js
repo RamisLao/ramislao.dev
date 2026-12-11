@@ -119,6 +119,7 @@ export const games = [
   'luna',
   'gummy-clash',
   'extraction',
+  'buriti',
   'hyperbeard',
   'kambio',
   'catalyst',
