@@ -5,7 +5,7 @@ export default {
   type: 'videogame',                           // a key from taxonomy.js → projectTypes
   roles: ['programmer', 'gameDesigner', 'producer'],              // keys from taxonomy.js → roles
   start: 2024,
-  end: 2024,                                   // null = ongoing ("Present") · leave commented for a single year
+  end: 2025,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'primary',                            // colors from config.js, used when there's no cover
   engine: 'Unity',                         // shown on the card next to the type
 
@@ -47,16 +47,32 @@ export default {
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Extraction is a short psychological horror game where you wake up in an unfamiliar apartment and explore it to find out why you’re there and who is holding you captive.\n\nIt was a short project we made to test our development pipeline and to finish some tools we’ve used in our later projects, such as Noys Comms, our system for connecting game systems in Unity.',
-    es: 'Extraction es un videojuego corto de horror psicológico en el que despiertas en un departamento desconocido y lo exploras para descubrir qué haces ahí y quién te tiene en cautiverio.\n\nFue un proyecto breve que hicimos para poner a prueba nuestro pipeline de desarrollo y terminar algunas herramientas que hemos usado en nuestros proyectos posteriores, como Noys Comms, nuestro sistema para conectar los sistemas de un juego en Unity.',
+    en: 'Extraction is a short psychological horror game where you wake up in an unfamiliar apartment and explore it to find out why you’re there and who is holding you captive.\n\nIt was a short project we made to test our development pipeline and to finish some tools we’ve used in our later projects, such as Noys Save, our save system, and Noys Comms, our system for connecting game systems in Unity. Extraction was the first real game built on both.',
+    es: 'Extraction es un videojuego corto de horror psicológico en el que despiertas en un departamento desconocido y lo exploras para descubrir qué haces ahí y quién te tiene en cautiverio.\n\nFue un proyecto breve que hicimos para poner a prueba nuestro pipeline de desarrollo y terminar algunas herramientas que hemos usado en nuestros proyectos posteriores, como Noys Save, nuestro sistema de guardado, y Noys Comms, nuestro sistema para conectar los sistemas de un juego en Unity. Extraction fue el primer juego real hecho con ambos.',
   },
   highlights: [
     {
       type: 'challenge',
-      title: { en: 'One month, tops', es: 'Un mes como máximo' },
+      title: { en: 'A one-month plan', es: 'Un plan de un mes' },
       text: {
-        en: 'Our goal was to finish the game in one month at most. To get there, we made many adjustments along the way and stayed very flexible about changing our original idea to meet the deadline we had set ourselves.',
-        es: 'Nuestro objetivo fue terminar el juego en un mes como máximo. Para lograrlo, hicimos muchos ajustes durante el proceso y fuimos muy flexibles para cambiar nuestra idea original y cumplir con el plazo que nos propusimos.',
+        en: 'We first planned the game for one month. It took about three, so we kept cutting and reshaping the original idea to finish it, instead of letting it grow.',
+        es: 'Al principio planeamos el juego para un mes. Nos tomó unos tres, así que fuimos recortando y ajustando la idea original para terminarlo, en lugar de dejar que creciera.',
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Everything you touch', es: 'Todo lo que tocas' },
+      text: {
+        en: 'I built the interaction system from scratch, with four kinds of objects: things you press, like machines and the radio; notes and objects you inspect up close, with the background blurred; doors and drawers you drag; and keys and batteries you pick up. One raycast from the player finds the object and shows the right action icon, and designers connect what each object does, like sounds, locks and puzzles, without code.',
+        es: 'Construí desde cero el sistema de interacción, con cuatro tipos de objetos: cosas que presionas, como máquinas y el radio; notas y objetos que inspeccionas de cerca, con el fondo desenfocado; puertas y cajones que arrastras; y llaves y baterías que recoges. Un solo raycast desde lx jugadorx encuentra el objeto y muestra el ícono de la acción correcta, y el equipo de diseño conecta lo que hace cada objeto, como sonidos, cerraduras y acertijos, sin código.',
+      },
+    },
+    {
+      type: 'challenge',
+      title: { en: 'Doors you push with the mouse', es: 'Puertas que empujas con el mouse' },
+      text: {
+        en: 'Doors, drawers and wardrobes open as you move the mouse, with speed, inertia and damping, so opening a door slowly feels tense. Turning your view slows down while you hold one. They can be locked until you find the right key, and they open or close on their own when the story needs it.',
+        es: 'Las puertas, cajones y roperos se abren al mover el mouse, con velocidad, inercia y amortiguación, así que abrir una puerta despacio genera tensión. La cámara gira más lento mientras sostienes una. Pueden estar cerradas con llave hasta que encuentras la correcta, y se abren o cierran solas cuando la historia lo necesita.',
       },
     },
     {
@@ -70,12 +86,13 @@ export default {
   ],
   whatIDid: [
     { en: 'Managed the **project**, planned each person’s **tasks** and made sure the game was **finished on time**', es: 'Gestioné el **proyecto**, planeé las **tareas** de cada persona y me aseguré de que el juego se **terminara a tiempo**' },
-    { en: 'Programmed **most of the systems** and built **reusable tools** for later projects', es: 'Programé **gran parte de los sistemas** y creé **herramientas reutilizables** para proyectos posteriores' },
+    { en: 'Programmed the **interaction system**, the **physical doors and drawers**, the **inventory**, each room’s **puzzles** and the **menus**', es: 'Programé el **sistema de interacción**, las **puertas y cajones físicos**, el **inventario**, los **acertijos** de cada cuarto y los **menús**' },
+    { en: 'Tested and fixed our tools **Noys Save** and **Noys Comms** in a real game, before using them in later projects', es: 'Probé y corregí nuestras herramientas **Noys Save** y **Noys Comms** en un juego real, antes de usarlas en proyectos posteriores' },
     { en: 'Designed the **narrative experience** and the **game mechanics** together with Rafa', es: 'Junto con Rafa, diseñé la **experiencia narrativa** y las **mecánicas** del juego' },
   ],
-  tech: ['Unity', 'C#'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
+  tech: ['Unity', 'C#', 'Wwise', 'Noys Save', 'Noys Comms', 'DOTween', 'Unity Splines'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'Sarah Grommelt', role: { en: 'Programming & audio', es: 'Programación y audio' } },
-    { name: 'Rafa Arias', role: { en: 'Programming & technical art', es: 'Programación y arte técnico' } },
+    { name: 'Sarah Grommelt', role: { en: 'Programming, audio and the Wwise integration', es: 'Programación, audio y la integración con Wwise' } },
+    { name: 'Rafa Arias', role: { en: 'Programming & technical art, including the procedural hoses', es: 'Programación y arte técnico, incluidas las mangueras procedurales' } },
   ],
 };
