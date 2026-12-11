@@ -63,12 +63,12 @@ export const teaching = [
       { src: 'medellin_5.jpeg', caption: { en: 'A conversation on stage after the talk', es: 'Una conversación en el escenario después de la conferencia' } },
     ],
     description: {
-      en: 'As an academic ambassador for Vancouver Film School, I gave workshops and talks to promote the school and invite more people to enroll in its Game Design program. In Monterrey and Medellín I gave talks on the myths of generative AI, and I also led game feel workshops, with practices and shortcuts to make a game feel great to play.',
-      es: 'Como embajadorx académicx de Vancouver Film School, impartí talleres y conferencias para dar a conocer la escuela e invitar a más personas a inscribirse en su programa de Diseño de Videojuegos. En Monterrey y en Medellín di conferencias sobre los mitos de la IA generativa, y también impartí talleres de game feel, con prácticas y atajos para que un videojuego se sienta genial al jugarlo.',
+      en: 'As an academic ambassador for Vancouver Film School, I gave talks and classes to promote the school and invite more people to enroll in its Game Design program.\n\nAt Universidad Pontificia Bolivariana (UPB), in Medellín, I gave a talk on the myths of generative AI, and a class where we built a 2D platformer together. At Tecnológico de Monterrey I gave the same talk, and a class on game feel: the same space shooter, built once plain and once with the practices and shortcuts that make a game feel great to play.',
+      es: 'Como embajadorx académicx de Vancouver Film School, impartí conferencias y clases para dar a conocer la escuela e invitar a más personas a inscribirse en su programa de Diseño de Videojuegos.\n\nEn la Universidad Pontificia Bolivariana (UPB), en Medellín, di una conferencia sobre los mitos de la IA generativa y una clase en la que creamos juntxs un juego de plataformas 2D. En el Tecnológico de Monterrey di la misma conferencia y una clase de game feel: el mismo juego de naves, hecho una vez sin adornos y otra con las prácticas y atajos que hacen que un videojuego se sienta genial al jugarlo.',
     },
     topics: [
-      { en: 'Ethical AI', es: 'Inteligencia artificial ética' },
-      { en: 'Game development', es: 'Desarrollo de videojuegos' },
+      { en: 'Myths of generative AI', es: 'Mitos de la IA generativa' },
+      { en: '2D platformers', es: 'Juegos de plataformas 2D' },
       { en: 'Game feel', es: 'Game feel' },
     ],
     highlights: [
