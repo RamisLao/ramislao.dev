@@ -178,7 +178,7 @@ public void ChooseNextPosition()
       },
       visual: {
         code: {
-          en: `// A ScriptableObject asset: any system can raise it, any other can listen.
+          en: `// An asset that carries events: any system sends, any other listens.
 // The game has 23 typed channels (traps, cards, waves, rooms…)
 public class EventChannel<T> : DescriptionBaseSO
 {
@@ -191,7 +191,7 @@ public class EventChannel<T> : DescriptionBaseSO
             OnEventRaised.Invoke(value);
     }
 }`,
-          es: `// Un ScriptableObject: cualquier sistema lo lanza y otro lo escucha.
+          es: `// Un asset que transmite eventos: un sistema envía y otro escucha.
 // El juego tiene 23 canales con tipo (trampas, cartas, oleadas, cuartos…)
 public class EventChannel<T> : DescriptionBaseSO
 {

@@ -106,15 +106,15 @@ public class ScoreKeeper : MonoBehaviour
       type: 'decision',
       title: { en: 'Connections you can see', es: 'Conexiones que se pueden ver' },
       text: {
-        en: 'A coin doesn’t need to know about the score, the UI or the sound. It raises a channel, and whoever cares listens. Every connection is an asset, so the team wires systems in the Inspector, and designers can hook a UnityEvent to a channel without code.',
-        es: 'Una moneda no necesita saber nada del puntaje, la interfaz o el sonido. Lanza un canal, y quien lo necesite lo escucha. Cada conexión es un asset, así que el equipo conecta sistemas desde el Inspector, y lxs diseñadorxs pueden enganchar un UnityEvent a un canal sin código.',
+        en: 'A coin doesn’t need to know about the score, the UI or the sound. It sends an event through a channel, and whoever cares listens. Every connection is an asset, so the team wires systems in the Inspector, and designers can hook a UnityEvent to a channel without code.',
+        es: 'Una moneda no necesita saber nada del puntaje, la interfaz o el sonido. Envía un evento por un canal, y quien lo necesite lo escucha. Cada conexión es un asset, así que el equipo conecta sistemas desde el Inspector, y lxs diseñadorxs pueden enganchar un UnityEvent a un canal sin código.',
       },
       visual: {
         diagram: 'flow',
         steps: [
-          { title: { en: 'Coin', es: 'Moneda' }, text: { en: 'Raises the channel with its value. It knows nothing else.', es: 'Lanza el canal con su valor. No sabe nada más.' } },
+          { title: { en: 'Coin', es: 'Moneda' }, text: { en: 'Sends an event through the channel, with its value. It knows nothing else.', es: 'Envía un evento por el canal, con su valor. No sabe nada más.' } },
           { title: 'EC_int_CoinCollected', text: { en: 'An event channel asset in the project.', es: 'Un asset de canal de eventos en el proyecto.' } },
-          { title: { en: 'Score, UI, sound', es: 'Puntaje, interfaz, sonido' }, text: { en: 'Each one listens. Add or remove one without touching the coin.', es: 'Cada uno escucha. Puedes agregar o quitar uno sin tocar la moneda.' } },
+          { title: { en: 'Score, UI, sound', es: 'Puntaje, interfaz, sonido' }, text: { en: 'Each one listens to the channel. Add or remove one without touching the coin.', es: 'Cada uno escucha el canal. Puedes agregar o quitar uno sin tocar la moneda.' } },
         ],
       },
     },
@@ -238,8 +238,8 @@ public void SettingValue_DoesNotChangeInitialValue()
   ],
   whatIDid: [
     { en: 'The **architecture**: event channels, **Variables** and **RuntimeSets** as ScriptableObject assets, built on shared base classes', es: 'La **arquitectura**: canales de eventos, **Variables** y **RuntimeSets** como assets de tipo ScriptableObject, sobre clases base compartidas' },
-    { en: '**Components** that connect GameObjects without code: join a set when enabled and leave it when disabled, fill a Variable, or fire a UnityEvent when a channel is raised', es: '**Componentes** que conectan GameObjects sin código: entrar a un set al activarse y salir al desactivarse, llenar una Variable o lanzar un UnityEvent cuando se lanza un canal' },
-    { en: '**Custom Inspectors** to raise channels, edit live values, and copy or clear sets during Play', es: '**Inspectors personalizados** para lanzar canales, editar valores en vivo y copiar o vaciar sets durante el Play' },
+    { en: '**Components** that connect GameObjects without code: join a set when enabled and leave it when disabled, fill a Variable, or fire a UnityEvent when an event comes through a channel', es: '**Componentes** que conectan GameObjects sin código: entrar a un set al activarse y salir al desactivarse, llenar una Variable o lanzar un UnityEvent cuando llega un evento por un canal' },
+    { en: '**Custom Inspectors** to send events through channels by hand, edit live values, and copy or clear sets during Play', es: '**Inspectors personalizados** para enviar eventos por los canales a mano, editar valores en vivo y copiar o vaciar sets durante el Play' },
     { en: 'An installable **Unity package**, with a sample scene, tests and full documentation', es: 'Un **paquete de Unity** instalable, con una escena de ejemplo, pruebas y documentación completa' },
   ],
   tech: ['Unity', 'C#', 'Unity Test Framework', 'Unity Package Manager'], // chips, e.g. ['Unity', 'C#', 'Blender']
