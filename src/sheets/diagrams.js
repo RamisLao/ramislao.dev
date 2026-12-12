@@ -15,6 +15,9 @@ import { esc } from '../utils/dom.js';
  *
  *   { diagram: 'sizes', screen: [1920, 1080], base: [240, 144], scales: [{ factor: 2, label }, …], screenLabel }
  *       Windows drawn to scale in the corner of a screen.
+ *
+ *   { diagram: 'table', head: [label, …], rows: [[cell, …], …] }
+ *       A plain table. A cell can be a label, or { v: label, tone: 'keep' | 'add' | 'drop' } to color it.
  */
 
 const text = (value) => esc(tr(value) ?? '');
@@ -57,7 +60,21 @@ function sizes({ screen = [1920, 1080], base, scales = [], screenLabel }) {
   return `<div class="dgm-screen" style="aspect-ratio:${sw}/${sh}">${label}${boxes}</div>`;
 }
 
-const KINDS = { flow, sheet, sizes };
+const TONES = ['keep', 'add', 'drop'];
+
+function cell(c, tag) {
+  const toned = c && typeof c === 'object' && 'v' in c;
+  const tone = toned && TONES.includes(c.tone) ? ` class="dgm-${c.tone}"` : '';
+  return `<${tag}${tone}>${text(toned ? c.v : c)}</${tag}>`;
+}
+
+function table({ head = [], rows = [] }) {
+  const thead = head.length ? `<thead><tr>${head.map((h) => cell(h, 'th')).join('')}</tr></thead>` : '';
+  const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => cell(c, 'td')).join('')}</tr>`).join('')}</tbody>`;
+  return `<div class="dgm-table-scroll"><table class="dgm-table">${thead}${tbody}</table></div>`;
+}
+
+const KINDS = { flow, sheet, sizes, table };
 
 export function diagramHTML(visual) {
   const draw = KINDS[visual?.diagram];

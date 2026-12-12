@@ -907,3 +907,57 @@
     display: none;
   }
 }
+
+/* Table: rows and columns, with colored cells */
+.dgm-table-scroll {
+  overflow-x: auto;
+}
+.dgm-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  line-height: 1.3;
+}
+.dgm-table th,
+.dgm-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.dgm-table thead th {
+  font-weight: 700;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 10%, var(--surface));
+}
+.dgm-table td:first-child {
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.dgm-table .dgm-keep {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--secondary) 12%, var(--surface));
+}
+.dgm-table .dgm-add {
+  font-weight: 700;
+  background: var(--accent-soft);
+}
+.dgm-table .dgm-drop {
+  font-weight: 700;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+@media (max-width: 640px) {
+  .dgm-table {
+    font-size: 0.78rem;
+  }
+  .dgm-table th,
+  .dgm-table td {
+    padding: 4px 6px;
+  }
+  .dgm-table td:first-child {
+    font-size: 0.74rem;
+    white-space: normal;
+  }
+}
