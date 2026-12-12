@@ -3,6 +3,7 @@ import { t, tr } from '../i18n/index.js';
 import { esc } from '../utils/dom.js';
 import { artworkSVG } from '../components/artwork.js';
 import { openLightbox } from '../components/lightbox.js';
+import { diagramHTML } from './diagrams.js';
 
 /** Shared building blocks for side-sheet content. */
 
@@ -53,7 +54,7 @@ const HIGHLIGHT_ICONS = {
   decision: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21v-7m0 0L6 8m6 6l6-6M6 8V4m0 4H2m16 0V4m0 4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   result: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
-export function highlightsBlock(items) {
+export function highlightsBlock(items, { base } = {}) {
   const list = (items || []).filter((h) => h && (tr(h.text) || tr(h.title)));
   if (!list.length) return placeholder();
   return `<ul class="highlights">${list
@@ -61,9 +62,33 @@ export function highlightsBlock(items) {
       const type = HIGHLIGHT_TYPES.includes(h.type) ? h.type : 'decision';
       const title = tr(h.title) ? `<h4 class="highlight-title">${esc(tr(h.title))}</h4>` : '';
       const text = tr(h.text) ? textBlock(h.text) : '';
-      return `<li class="highlight is-${type}"><span class="highlight-marker" aria-hidden="true">${HIGHLIGHT_ICONS[type]}</span><div class="highlight-body"><p class="highlight-kicker">${esc(t(`highlight.${type}`))}</p>${title}${text}</div></li>`;
+      return `<li class="highlight is-${type}"><span class="highlight-marker" aria-hidden="true">${HIGHLIGHT_ICONS[type]}</span><div class="highlight-body"><p class="highlight-kicker">${esc(t(`highlight.${type}`))}</p>${title}${text}${visualBlock(h.visual, base)}</div></li>`;
     })
     .join('')}</ul>`;
+}
+
+/**
+ * An optional picture under a highlight's text. One of:
+ *   { src: 'clip.mp4' | 'shot.png', alt: { en, es } }   a silent looping video or an image
+ *   { code: '…' | { en, es } }                          a short code excerpt
+ *   { diagram: 'flow' | 'sheet' | 'sizes', … }          a small diagram (see diagrams.js)
+ * Any of them can add caption: { en, es }.
+ */
+function visualBlock(v, base) {
+  if (!v) return '';
+  let inner = '';
+  if (v.diagram) inner = diagramHTML(v);
+  else if (v.code) inner = codeBlock(v.code);
+  else if (v.src) {
+    const src = resolveSrc(v.src, base);
+    const alt = esc(tr(v.alt));
+    inner = /\.(mp4|webm|m4v|mov)([?#].*)?$/i.test(src)
+      ? `<video class="highlight-media" src="${esc(src)}" ${reduceMotion() ? 'controls' : 'autoplay'} muted loop playsinline preload="metadata"${alt ? ` aria-label="${alt}"` : ''}></video>`
+      : `<img class="highlight-media" src="${esc(src)}" alt="${alt}" loading="lazy" decoding="async">`;
+  }
+  if (!inner) return '';
+  const caption = tr(v.caption) ? `<figcaption>${esc(tr(v.caption))}</figcaption>` : '';
+  return `<figure class="highlight-visual">${inner}${caption}</figure>`;
 }
 
 /** Credits: [{ name: 'Ana López', role: { en: 'Composer', es: 'Compositora' }, url?: 'https://…' }] */
@@ -99,6 +124,12 @@ export function collapsible(titleKey, content, { open = false } = {}) {
 export function pitchBlock(pitch) {
   const text = tr(pitch);
   return text ? `<p class="sheet-pitch">${esc(text)}</p>` : '';
+}
+
+/** "My role" in one or two sentences, under the pitch: what a reviewer should remember. **words** turn bold. */
+export function summaryBlock(summary) {
+  const text = tr(summary);
+  return text ? `<p class="sheet-summary"><span class="sheet-summary-label">${esc(t('sheet.summary'))}</span> ${withBold(text)}</p>` : '';
 }
 
 /** Key facts at a glance: { team: …, platform: …, … } → small labelled tiles (unknown keys are skipped). */

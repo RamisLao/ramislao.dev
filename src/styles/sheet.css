@@ -201,6 +201,8 @@
   border-bottom: 0;
 }
 .credit-name {
+  flex: none; /* names never wrap; long roles wrap instead */
+  white-space: nowrap;
   font-weight: 600;
 }
 .credit-name a {
@@ -650,3 +652,258 @@
   font-style: italic;
 }
 
+
+/* ---------- "My role": a one-line summary under the pitch ---------- */
+.sheet-summary {
+  margin-top: 14px;
+  padding: 12px 16px;
+  max-width: 62ch;
+  border-left: 4px solid var(--entry, var(--accent));
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--entry, var(--accent)) 10%, var(--surface));
+  line-height: 1.5;
+}
+/* The label sits on its own line in the accent text color, so it reads apart from the text */
+.sheet-summary-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- A picture under a highlight: video, image, code or diagram ---------- */
+.highlight-visual {
+  margin: 12px 0 0;
+}
+.highlight-media {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--ink-deep);
+}
+.highlight-visual figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Diagrams (diagrams.js) ---------- */
+.dgm {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+/* Flow: boxes joined by arrows */
+.dgm-flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dgm-step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  line-height: 1.35;
+}
+.dgm-step strong {
+  font-family: var(--font-display);
+  color: var(--secondary);
+}
+.dgm-step span {
+  color: var(--ink-soft);
+}
+.dgm-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: -18px;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+@media (max-width: 640px) {
+  .dgm-flow {
+    grid-auto-flow: row;
+    gap: 20px;
+  }
+  .dgm-step:not(:last-child)::after {
+    content: '↓';
+    top: auto;
+    bottom: -19px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Sheet: a mini spreadsheet → what it becomes */
+.dgm-sheet-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.dgm-sheet-scroll {
+  flex: 0 1 auto; /* the table keeps its width; the result wraps below it when there's no room */
+  min-width: 0;
+  overflow-x: auto;
+}
+.dgm-sheet {
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  background: var(--surface);
+}
+.dgm-sheet th,
+.dgm-sheet td {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.dgm-sheet th {
+  width: 1%;
+  color: var(--ink-soft);
+  font-weight: 400;
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+}
+.dgm-row-0 td {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--secondary) 12%, var(--surface));
+}
+.dgm-row-1 td {
+  color: var(--primary);
+  font-style: italic;
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+.dgm-out {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dgm-arrow {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.dgm-result {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--secondary);
+  color: var(--on-dark);
+  line-height: 1.35;
+}
+.dgm-result strong {
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.8rem;
+}
+.dgm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+.dgm-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dgm-legend span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  color: var(--ink);
+}
+.dgm-key-0 span {
+  background: color-mix(in srgb, var(--secondary) 18%, var(--surface));
+}
+.dgm-key-1 span {
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+}
+
+/* Sizes: windows drawn to scale in a screen's corner */
+.dgm-screen {
+  position: relative;
+  max-width: 460px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--ink) 4%, transparent) 10px 20px), var(--surface);
+  overflow: hidden;
+}
+.dgm-screen-label {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  color: var(--ink-soft);
+}
+.dgm-window {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 6px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 4px 0 0 0;
+  line-height: 1.2;
+}
+.dgm-window-0 {
+  background: color-mix(in srgb, var(--secondary) 18%, var(--surface));
+}
+.dgm-window-1 {
+  background: var(--accent-soft);
+}
+.dgm-window span {
+  display: grid;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.dgm-window small {
+  font-weight: 400;
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+/* On narrow screens the small window can't hold its size line: keep just the name */
+.dgm-screen {
+  container-type: inline-size;
+}
+@container (max-width: 360px) {
+  .dgm-window {
+    padding: 3px 5px;
+  }
+  .dgm-window span {
+    font-size: 0.68rem;
+  }
+  .dgm-window small {
+    display: none;
+  }
+}

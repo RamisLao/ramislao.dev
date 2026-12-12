@@ -14,12 +14,12 @@ export default {
   preview: 'about_2.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
+    { src: 'about_3.mp4', caption: { en: 'Traveling between the 7 floating islands', es: 'Viajando entre las 7 islas flotantes' } },
     { src: 'https://www.youtube.com/watch?v=SOqJEuZyA6M', caption: { en: 'Gameplay trailer', es: 'Tráiler de gameplay' } },
-    { src: 'about_1.mp4', caption: { en: 'Kes takes a little break to relax before looking for more bugs', es: 'Kes se toma un ratito para relajarse antes de seguir buscando insectos' } },
-    { src: 'about_2.mp4', caption: { en: 'The photo minigame: shoot at just the right moment for the perfect picture', es: 'El minijuego de fotografía: dispara en el momento justo para lograr la foto perfecta' } },
-    { src: 'about_3.mp4', caption: { en: 'Travel to 7 different floating islands', es: 'Viaja a 7 islas flotantes distintas' } },
-    { src: 'about_4.mp4', caption: { en: 'Upgrade your camera gear in the online shop', es: 'Mejora tu equipo fotográfico en la tienda en línea' } },
-    { src: 'about_5.mp4', caption: { en: 'Customize your camp and Kes’s outfit', es: 'Personaliza tu campamento y el atuendo de Kes' } },
+    { src: 'about_2.mp4', caption: { en: 'The photo minigame: focus, then snap at the right moment', es: 'El minijuego de fotografía: enfoca y dispara en el momento justo' } },
+    { src: 'about_5.mp4', caption: { en: 'Customizing the camp and Kes’s outfit', es: 'Personalizando el campamento y el atuendo de Kes' } },
+    { src: 'about_4.mp4', caption: { en: 'The camera shop: cameras, film and lenses', es: 'La tienda de fotografía: cámaras, rollos y lentes' } },
+    { src: 'about_1.mp4', caption: { en: 'Kes rests at camp between photo hunts', es: 'Kes descansa en el campamento entre sesiones de fotos' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -40,40 +40,164 @@ export default {
     en: 'A cozy desktop companion about photographing bugs and crustaceans while you work or relax.',
     es: 'Un desktop companion acogedor sobre fotografiar insectos y crustáceos mientras trabajas o descansas.',
   },
+  // summary: "My role" in 1–2 sentences, ~35 words. Many reviewers only read this, so name the strongest work. **bold** works.
+  summary: {
+    en: 'I lead programming and technical design, and I run the 6-person team. I set up the **architecture**, wrote most of the **core systems**, designed the **economy model**, built **Noys Data** (a Google Sheets-to-Unity tool) and coded the **custom desktop window**.',
+    es: 'Lidero la programación y el diseño técnico, y dirijo al equipo de 6 personas. Definí la **arquitectura**, programé la mayoría de los **sistemas base**, diseñé el **modelo económico**, creé **Noys Data** (una herramienta de Google Sheets a Unity) y desarrollé la **ventana de escritorio**.',
+  },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '6 people', es: '6 personas' },
     platform: 'PC · Steam',
     format: { en: 'Idle · Desktop Companion', es: 'Idle · Desktop Companion' },
     status: { en: 'In development', es: 'En desarrollo' },
-    impact: { en: '', es: '' },
+    impact: { en: 'Selected for Game Conference MX, sponsored by Unity', es: 'Seleccionado para Game Conference MX, con el patrocinio de Unity' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Shutterbug Skies is a cozy idler, specifically a desktop companion: a game that keeps you company from a corner of your screen while you use your computer. You travel to floating islands to photograph bugs and crustaceans, and you can sell, collect or publicly display your photos.\n\nThe money you earn lets you upgrade your camera gear, unlocking new lenses and cameras to find rarer, more elusive bugs. You can also customize your camp to match your personality, with tents, cooking stations and outfits.\n\nThere are 7 islands, each with its own unique bugs, and more than 175 bugs to discover. It’s a perfect game to relax with, featuring nature sounds and a wide range of calm music you can choose to accompany your adventure.',
-    es: 'Shutterbug Skies es un cozy idler, en concreto un desktop companion: un juego que te acompaña desde una esquina de la pantalla mientras usas la computadora. Viajas a islas flotantes para fotografiar insectos y crustáceos, y puedes vender, coleccionar o exhibir públicamente tus fotos.\n\nCon el dinero que ganas mejoras tu equipo fotográfico y desbloqueas nuevos lentes y cámaras para encontrar insectos más raros y escurridizos. También puedes personalizar tu campamento a tu gusto, con casas de campaña, estaciones de cocina y atuendos.\n\nHay 7 islas, cada una con insectos únicos, y más de 175 insectos por descubrir. Es un juego perfecto para relajarse, con sonidos de la naturaleza y una gran variedad de música tranquila que puedes elegir para acompañar tu aventura.',
+    en: 'A cozy idle game that sits in a corner of your screen while you work. You travel to 7 floating islands to photograph more than 175 bugs and crustaceans, then sell or exhibit the photos to buy better cameras and decorate your camp.\n\nWe chose the genre after market research, looking for a niche on Steam that we could finish in 12 months at most.',
+    es: 'Un idle acogedor que vive en una esquina de tu pantalla mientras trabajas. Viajas a 7 islas flotantes para fotografiar más de 175 insectos y crustáceos, y luego vendes o exhibes las fotos para comprar mejores cámaras y decorar tu campamento.\n\nElegimos el género después de una investigación de mercado, buscando un nicho en Steam que pudiéramos terminar en 12 meses como máximo.',
   },
+  // Each highlight can have a visual: { src }, { code } or { diagram } (see parts.js → visualBlock)
   highlights: [
-    { type: 'decision', title: { en: 'A niche that fit us', es: 'Un nicho a nuestra medida' }, text: { en: 'We chose to make a cozy idler after extensive market research, to find the right niche on Steam that we could also develop in 12 months at most.', es: 'Elegimos hacer un cozy idler después de una investigación de mercado extensa, para encontrar un nicho adecuado en Steam que además pudiéramos desarrollar en 12 meses como máximo.' } },
-    { type: 'decision', title: { en: 'Pixel-perfect, corner-sized', es: 'Pixel perfect y a la medida de una esquina' }, text: { en: 'Our art is pixel-perfect, so it can only scale by whole multiples of its base resolution. Since a desktop companion has to sit comfortably in a corner of the screen, we chose a 240 × 144 px base, which gives us 2 comfortable sizes.', es: 'Nuestro arte es pixel perfect, así que solo puede escalarse en múltiplos enteros de su resolución base. Como un desktop companion debe caber cómodamente en una esquina de la pantalla, elegimos una base de 240 × 144 px, que nos da 2 tamaños muy cómodos.' } },
-    { type: 'challenge', title: { en: 'No two photos alike', es: 'Que ninguna foto se repita' }, text: { en: 'In a game about taking photos, the photos need to be very varied. We built a system that crops a random section of a background image much larger than the photo. Add the varying focus and position of each bug, and more than 175 bugs, and the same photo almost never happens twice.', es: 'En un juego sobre tomar fotos, es clave que las fotos sean muy variadas. Creamos un sistema que toma una sección al azar de una imagen de fondo mucho más grande que la foto. Si a eso le sumas el enfoque y la posición variables de cada insecto, y más de 175 insectos, es casi imposible que una foto se repita.' } },
-    { type: 'decision', title: { en: 'An economy built on a model, not on guesses', es: 'Una economía basada en un modelo, no en corazonadas' }, text: { en: 'I’m designing the economy around a reference player: how many hours they play, how often they step away and how long. From there, a model calculates the money earned per hour from each source (active play, the public exhibition, special orders, recipes and exchanging leaves), with a target share for each one. Each item’s price is the income the player has at that point, times how long we want them to wait for it, so progression is paced across about 80 hours.', es: 'Estoy diseñando la economía alrededor de unx jugadorx de referencia: cuántas horas juega, cada cuánto se ausenta y por cuánto tiempo. A partir de ahí, un modelo calcula el dinero que se gana por hora en cada fuente (juego activo, la exhibición pública, pedidos especiales, recetas y el intercambio de hojas), con una proporción objetivo para cada una. El precio de cada ítem es el ingreso que tiene lx jugadorx en ese momento por el tiempo que queremos que espere para comprarlo, así que el avance está medido a lo largo de unas 80 horas.' } },
-    { type: 'decision', title: { en: 'From Google Sheets to Unity in one click', es: 'De Google Sheets a Unity en un clic' }, text: { en: 'I built Noys Data, an editor tool that turns Google Sheets into game data. In each sheet, the first row names the fields and the second gives their types, from numbers and enums to sprites, Aseprite animations and colors. One click downloads the sheet and creates or updates the ScriptableObjects. About 20 kinds of data use it, from biomes and bugs to cameras, lenses and upgrades, so the team balances the game without touching Unity.', es: 'Creé Noys Data, una herramienta de editor que convierte hojas de Google Sheets en datos del juego. En cada hoja, la primera fila nombra los campos y la segunda indica sus tipos, desde números y enums hasta sprites, animaciones de Aseprite y colores. Con un clic, descarga la hoja y crea o actualiza los ScriptableObjects. Unos 20 tipos de datos la usan, desde biomas e insectos hasta cámaras, lentes y mejoras, así que el equipo balancea el juego sin tocar Unity.' } },
-    { type: 'challenge', title: { en: 'A window that lives on your desktop', es: 'Una ventana que vive en tu escritorio' }, text: { en: 'A desktop companion can’t look like a normal game window. I wrote the Windows code that removes the title bar, adds a button to drag the game anywhere, and keeps the window inside the edges of each monitor.', es: 'Un desktop companion no puede verse como una ventana de juego normal. Escribí el código de Windows que quita la barra de título, agrega un botón para arrastrar el juego a cualquier parte y mantiene la ventana dentro de los bordes de cada monitor.' } },
-    { type: 'result', title: { en: 'Selected for Game Conference MX', es: 'Seleccionados para Game Conference MX' }, text: { en: 'We were selected to take part in Game Conference MX in Guadalajara, sponsored by Unity.', es: 'Nos seleccionaron para participar en Game Conference MX, en Guadalajara, con el patrocinio de Unity.' } },
+    {
+      type: 'decision',
+      title: { en: 'An economy built on a model, not on guesses', es: 'Una economía basada en un modelo, no en corazonadas' },
+      text: {
+        en: 'I’m modeling the economy around a reference player: how many hours they play, and how often and how long they step away. The model sets the hourly income of 5 sources, and each price is that income times how long the player should wait, so progression is paced across about 80 hours.',
+        es: 'Estoy modelando la economía alrededor de unx jugadorx de referencia: cuántas horas juega, y cada cuánto y por cuánto tiempo se ausenta. El modelo fija el ingreso por hora de 5 fuentes, y cada precio es ese ingreso por el tiempo que lx jugadorx debe esperar, así que el avance está medido a lo largo de unas 80 horas.',
+      },
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'Reference player', es: 'Jugadorx de referencia' }, text: { en: 'Hours played, and how often and how long they step away', es: 'Horas de juego, y cada cuánto y por cuánto tiempo se ausenta' } },
+          { title: { en: 'Income per hour', es: 'Ingreso por hora' }, text: { en: '5 sources, each with a target share', es: '5 fuentes, cada una con una proporción objetivo' } },
+          { title: { en: 'Price', es: 'Precio' }, text: { en: 'Income per hour × hours to wait', es: 'Ingreso por hora × horas de espera' } },
+          { title: { en: 'Pacing', es: 'Ritmo' }, text: { en: 'About 80 hours of progression', es: 'Unas 80 horas de avance' } },
+        ],
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'From Google Sheets to Unity in one click', es: 'De Google Sheets a Unity en un clic' },
+      text: {
+        en: 'I built Noys Data, an editor tool. The first row of a sheet names the fields and the second gives their types, from numbers and enums to sprites, Aseprite animations and colors. One click downloads the sheet and creates or updates the ScriptableObjects. About 20 kinds of data use it, so the team balances the game without opening Unity.',
+        es: 'Creé Noys Data, una herramienta de editor. La primera fila de una hoja nombra los campos y la segunda indica sus tipos, desde números y enums hasta sprites, animaciones de Aseprite y colores. Con un clic, descarga la hoja y crea o actualiza los ScriptableObjects. Unos 20 tipos de datos la usan, así que el equipo balancea el juego sin abrir Unity.',
+      },
+      visual: {
+        diagram: 'sheet',
+        rows: [
+          ['ID', 'CommonName', 'Biome', 'Sprite'],
+          ['string', 'string', 'enum', 'sprite'],
+          ['stag_beetle', 'European Stag Beetle', 'Forest', 'stag_beetle'],
+          ['…', '…', '…', '…'],
+        ],
+        rowLabels: [
+          { en: 'Field names', es: 'Nombres de los campos' },
+          { en: 'Types', es: 'Tipos' },
+          { en: 'One row per asset', es: 'Una fila por asset' },
+        ],
+        result: { title: 'BugSO_stag_beetle.asset', text: { en: 'One ScriptableObject per row', es: 'Un ScriptableObject por fila' } },
+        caption: { en: 'A simplified version of the bugs sheet', es: 'Una versión simplificada de la hoja de insectos' },
+      },
+    },
+    {
+      type: 'challenge',
+      title: { en: 'A window that lives on your desktop', es: 'Una ventana que vive en tu escritorio' },
+      text: {
+        en: 'A desktop companion can’t look like a normal game window. I used the Windows API to remove the title bar and borders, let players drag the game from a button, and keep the window inside the edges of whichever monitor it’s on.',
+        es: 'Un desktop companion no puede verse como una ventana de juego normal. Usé la API de Windows para quitar la barra de título y los bordes, dejar que lx jugadorx arrastre el juego desde un botón y mantener la ventana dentro de los bordes del monitor en el que esté.',
+      },
+      visual: {
+        code: {
+          en: `// Drag button: hand the drag to Windows, as if the player
+// grabbed a title bar the window no longer has
+public void OnPointerDown(PointerEventData eventData)
+{
+    IntPtr window = GetActiveWindow();
+    ReleaseCapture();
+    SendMessage(window, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+    WindowController.Instance.EnforceMonitorBounds();
+}
+
+// Keep the window inside its monitor's work area (no taskbar)
+IntPtr monitor = MonitorFromWindow(_windowHandle, MONITOR_DEFAULTTONEAREST);
+if (GetMonitorInfo(monitor, ref mi))
+{
+    if (x + _currentWindowWidth > mi.rcWork.Right)
+        x = mi.rcWork.Right - _currentWindowWidth;
+    if (x < mi.rcWork.Left)
+        x = mi.rcWork.Left;
+    // …and the same for y
+}
+SetWindowPos(_windowHandle, HWND_TOPMOST, x, y,
+             _currentWindowWidth, _currentWindowHeight, flags);`,
+          es: `// Botón para arrastrar: le pasa el arrastre a Windows, como si
+// se tomara una barra de título que la ventana ya no tiene
+public void OnPointerDown(PointerEventData eventData)
+{
+    IntPtr window = GetActiveWindow();
+    ReleaseCapture();
+    SendMessage(window, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+    WindowController.Instance.EnforceMonitorBounds();
+}
+
+// Mantiene la ventana dentro del área útil de su monitor
+IntPtr monitor = MonitorFromWindow(_windowHandle, MONITOR_DEFAULTTONEAREST);
+if (GetMonitorInfo(monitor, ref mi))
+{
+    if (x + _currentWindowWidth > mi.rcWork.Right)
+        x = mi.rcWork.Right - _currentWindowWidth;
+    if (x < mi.rcWork.Left)
+        x = mi.rcWork.Left;
+    // …y lo mismo para y
+}
+SetWindowPos(_windowHandle, HWND_TOPMOST, x, y,
+             _currentWindowWidth, _currentWindowHeight, flags);`,
+        },
+        caption: { en: 'From WindowDragHandler.cs and WindowController.cs, trimmed', es: 'De WindowDragHandler.cs y WindowController.cs, recortado' },
+      },
+    },
+    {
+      type: 'challenge',
+      title: { en: 'No two photos alike', es: 'Que ninguna foto se repita' },
+      text: {
+        en: 'Each photo is a 96 × 96 px window into a 512 × 512 px biome background, placed at random: about 174,000 possible crops per biome. Your minigame score (red, yellow or green) sets a range for the bug’s position and focus (3 levels), and the exact value is random within it. Add 25 bugs per biome, and the same photo almost never happens twice.',
+        es: 'Cada foto es una ventana de 96 × 96 px sobre un fondo de bioma de 512 × 512 px, colocada al azar: unos 174,000 encuadres posibles por bioma. Tu resultado en el minijuego (rojo, amarillo o verde) define un rango para la posición y el enfoque del insecto (3 niveles), y el valor exacto se elige al azar dentro de ese rango. Si sumas 25 insectos por bioma, es casi imposible que una foto se repita.',
+      },
+      visual: {
+        src: 'about_2.mp4',
+        alt: { en: 'The photo minigame: focusing the camera, snapping, and the resulting photo of a stag beetle', es: 'El minijuego de fotografía: enfocar la cámara, disparar y la foto resultante de un escarabajo ciervo' },
+        caption: { en: 'The photo minigame: focus, then snap at the right moment', es: 'El minijuego de fotografía: enfoca y dispara en el momento justo' },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Pixel-perfect, corner-sized', es: 'Pixel perfect y a la medida de una esquina' },
+      text: {
+        en: 'Pixel art only scales cleanly by whole numbers, and a desktop companion has to fit in a corner of the screen. So we chose a 240 × 144 px base: at ×2 and ×4 it gives a medium and a large window.',
+        es: 'El pixel art solo se escala bien en múltiplos enteros, y un desktop companion tiene que caber en una esquina de la pantalla. Por eso elegimos una base de 240 × 144 px: a ×2 y ×4 da una ventana mediana y una grande.',
+      },
+      visual: {
+        diagram: 'sizes',
+        screen: [1920, 1080],
+        base: [240, 144],
+        screenLabel: { en: 'Full HD screen', es: 'Pantalla Full HD' },
+        scales: [
+          { factor: 2, label: { en: 'Medium', es: 'Mediana' } },
+          { factor: 4, label: { en: 'Large', es: 'Grande' } },
+        ],
+      },
+    },
   ],
   whatIDid: [
-    { en: '**Managing a team of 6**: planning sprints and setting priorities', es: '**Gestiono un equipo de 6 personas**: planeo los sprints y defino prioridades' },
-    { en: '**Game design** with Rafa: mechanics, progression and economy', es: '**Diseño el juego** junto con Rafa: mecánicas, progresión y economía' },
-    { en: '**Systems programming** on a solid, flexible **architecture** that’s easy to iterate on', es: '**Programo los sistemas** sobre una **arquitectura** sólida y flexible, fácil de iterar' },
-    { en: 'The **core systems**: saving (with **Noys Save**, our open-source save system), game states, an economy editable from Google Sheets and the item shop', es: 'Implementé los **sistemas base**: guardado (con **Noys Save**, nuestro sistema de guardado de código abierto), estados del juego, economía editable desde Google Sheets y tienda de ítems' },
-    { en: 'The **photo minigame** and the system that makes **every photo unique**', es: 'Diseñé el **minijuego de fotografía** y el sistema que hace **única cada foto**' },
-    { en: 'The public exhibition’s **offline income**: it measures how long you were away and pays you, up to a cap you can upgrade', es: 'Los **ingresos offline** de la exhibición pública: mide cuánto tiempo estuviste fuera y te paga, hasta un límite que puedes mejorar' },
-    { en: 'An **Aseprite-to-Unity pipeline**, so animations come into the game without exporting animator controllers', es: 'Un **pipeline de Aseprite a Unity**, para que las animaciones entren al juego sin exportar animator controllers' },
-    { en: '**Lead UI/UX design**: most of the screens, and Juan’s art implemented in Unity', es: '**Lidero el diseño UI/UX**: diseñé la mayoría de las pantallas e implementé en Unity el arte de Juan' },
-    { en: '**Art direction**: visual style, palette, shape language, typography and feedback on Juan’s work', es: '**Dirijo el arte**: estilo visual, paleta, lenguaje de formas, tipografías y retroalimentación a Juan' },
+    { en: '**Game and economy design**: mechanics and progression with Rafa, plus an economy model that sets every price from how a reference player plays', es: '**Diseño de juego y economía**: mecánicas y progresión junto con Rafa, y un modelo económico que fija cada precio a partir de cómo juega unx jugadorx de referencia' },
+    { en: '**Tools**: Noys Data (Google Sheets → ScriptableObjects) and an Aseprite-to-Unity pipeline that brings animations in without exporting animator controllers', es: '**Herramientas**: Noys Data (Google Sheets → ScriptableObjects) y un pipeline de Aseprite a Unity que trae las animaciones sin exportar animator controllers' },
+    { en: '**Architecture**: the game’s systems talk through events with **Noys Comms** and save their state with **Noys Save**, our two open-source packages', es: '**Arquitectura**: los sistemas del juego se comunican por eventos con **Noys Comms** y guardan su estado con **Noys Save**, nuestros dos paquetes de código abierto' },
+    { en: '**Gameplay**: the photo minigame and the system that makes every photo unique', es: '**Gameplay**: el minijuego de fotografía y el sistema que hace única cada foto' },
+    { en: '**UI, art and team**: designed most screens and built them in Unity with Juan’s art, directed the art, and planned the team’s sprints', es: '**UI, arte y equipo**: diseñé la mayoría de las pantallas y las construí en Unity con el arte de Juan, dirigí el arte y planeé los sprints del equipo' },
   ],
-  tech: ['Unity', 'C#', 'Google Sheets', 'Aseprite', 'Wwise', 'Addressables', 'Noys Save', 'Noys Comms'], // chips, e.g. ['Unity', 'C#', 'Blender']
+  tech: ['Unity', 'C#', 'Windows API', 'Google Sheets', 'Aseprite', 'Wwise', 'Addressables', 'Noys Save', 'Noys Comms'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'Juan Téllez', role: { en: 'Art', es: 'Arte' } },
     { name: 'Rafa Arias', role: { en: 'Game design, programming (including the character AI and pathfinding), audio & music', es: 'Diseño de juego, programación (incluidos la IA del personaje y la búsqueda de rutas), audio y música' } },

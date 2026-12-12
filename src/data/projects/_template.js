@@ -35,6 +35,12 @@ export default {
     en: '',
     es: '',
   },
+  // summary: "My role" in 1–2 sentences, ~35 words, shown under the pitch. Many reviewers only read this,
+  // so name your strongest work. **bold** works.
+  summary: {
+    en: '',
+    es: '',
+  },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '', es: '' },
     platform: { en: '', es: '' },
@@ -48,7 +54,11 @@ export default {
     en: '',
     es: '',
   },
-  // type: 'challenge' · 'decision' · 'result' (see projects.js)
+  // type: 'challenge' · 'decision' · 'result' (see parts.js)
+  // Optional visual under a highlight's text, with an optional caption: { en, es }:
+  //   visual: { src: 'clip.mp4' or 'shot.png', alt: { en, es } }
+  //   visual: { code: '…' }                       a short code excerpt
+  //   visual: { diagram: 'flow' | 'sheet' | 'sizes', … }   see src/sheets/diagrams.js
   highlights: [
     { type: 'challenge', title: { en: '', es: '' }, text: { en: '', es: '' } },
     { type: 'decision', title: { en: '', es: '' }, text: { en: '', es: '' } },
