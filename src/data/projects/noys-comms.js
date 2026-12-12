@@ -238,7 +238,7 @@ public void SettingValue_DoesNotChangeInitialValue()
   ],
   whatIDid: [
     { en: 'The **architecture**: event channels, **Variables** and **RuntimeSets** as ScriptableObject assets, built on shared base classes', es: 'La **arquitectura**: canales de eventos, **Variables** y **RuntimeSets** como assets de tipo ScriptableObject, sobre clases base compartidas' },
-    { en: '**Components** that connect GameObjects without code: join a set while enabled, fill a Variable, or fire a UnityEvent when a channel is raised', es: '**Componentes** que conectan GameObjects sin código: entrar a un set mientras están activos, llenar una Variable o lanzar un UnityEvent cuando se lanza un canal' },
+    { en: '**Components** that connect GameObjects without code: join a set when enabled and leave it when disabled, fill a Variable, or fire a UnityEvent when a channel is raised', es: '**Componentes** que conectan GameObjects sin código: entrar a un set al activarse y salir al desactivarse, llenar una Variable o lanzar un UnityEvent cuando se lanza un canal' },
     { en: '**Custom Inspectors** to raise channels, edit live values, and copy or clear sets during Play', es: '**Inspectors personalizados** para lanzar canales, editar valores en vivo y copiar o vaciar sets durante el Play' },
     { en: 'An installable **Unity package**, with a sample scene, tests and full documentation', es: 'Un **paquete de Unity** instalable, con una escena de ejemplo, pruebas y documentación completa' },
   ],
