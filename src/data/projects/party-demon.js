@@ -14,8 +14,9 @@ export default {
   preview: 'preview.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
-    { src: 'https://www.youtube.com/watch?v=AR5354rR4b0', caption: { en: 'A short gameplay video', es: 'Un video corto del juego en acción' } },
+    { src: 'preview.mp4', caption: { en: 'Choosing cards, building the deck, drawing the path and playing traps', es: 'Elegir cartas, armar el mazo, trazar el camino y jugar trampas' } },
     { src: 'https://youtu.be/Q7G6yXLfwlY?si=bCXgqGln_UL2HlFR', caption: { en: 'Game trailer (Gamescom Latam 2025)', es: 'Tráiler del juego (Gamescom Latam 2025)' } },
+    { src: 'https://www.youtube.com/watch?v=AR5354rR4b0', caption: { en: 'A short gameplay video', es: 'Un video corto del juego en acción' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -32,8 +33,13 @@ export default {
   // ── Top of the side sheet ───────────────────────────────
   // pitch: ONE sentence, ~25 words: what the project is (your roles already show as chips above it)
   pitch: {
-    en: 'A tower defense deck-building game where you build your castle and defend it in real time with a deck full of traps, to protect Lady Demon’s birthday party from waves of humans.',
-    es: 'Un juego de defensa de torres y construcción de mazos en el que construyes tu castillo y lo defiendes en tiempo real con un mazo lleno de trampas, para proteger la fiesta de cumpleaños de Lady Demon de oleadas de humanos.',
+    en: 'A tower defense deck-builder: build a castle, draw the path the humans must walk, and stop them in real time with trap cards to save Lady Demon’s birthday party.',
+    es: 'Un tower defense con construcción de mazos: construye un castillo, traza el camino que recorrerán los humanos y detenlos en tiempo real con cartas de trampas para salvar la fiesta de cumpleaños de Lady Demon.',
+  },
+  // summary: "My role" in 1–2 sentences, ~35 words. Many reviewers only read this, so name the strongest work. **bold** works.
+  summary: {
+    en: 'As lead programmer, I wrote most of the game’s code: the **architecture**, the **wave tool**, **pathfinding**, the **deck and card systems**, most **trap effects** and the **save system**. I also co-designed the waves, the path mechanics and the traps.',
+    es: 'Como líder de programación, escribí la mayor parte del código del juego: la **arquitectura**, la **herramienta de oleadas**, el **pathfinding**, los **sistemas de mazo y cartas**, la mayoría de los **efectos de trampas** y el **sistema de guardado**. También codiseñé las oleadas, las mecánicas del camino y las trampas.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '10 people', es: '10 personas' },
@@ -45,36 +51,172 @@ export default {
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Party Demon was Crafted Mayhem’s first game, developed together with the Brazilian studio Barely Alive. It’s a tower defense deck-builder.\n\nFirst you buy rooms of different sizes in the shop, use them to build your castle and set the exact path the enemies will follow. Then, during each wave, you play trap cards in real time to block and take out the humans and protect your queen. There are many kinds of cards, each with its own effect.\n\nThe game puts a twist on the genre: most of the towers are temporary, and you place them in real time. As you play, you earn upgrades that let you carry more cards and place them faster in the castle’s rooms.',
-    es: 'Party Demon fue el primer videojuego de Crafted Mayhem, desarrollado en colaboración con el estudio brasileño Barely Alive. Es un juego de defensa de torres y construcción de mazos.\n\nPrimero compras cuartos de distintos tamaños en la tienda, construyes con ellos tu castillo y defines el camino exacto que recorrerán los enemigos. Después, durante cada oleada, usas cartas de trampas en tiempo real para bloquear y eliminar a los humanos y proteger a tu reina. Hay muchos tipos de cartas, cada una con un efecto distinto.\n\nEl juego le da un giro al género: la mayoría de las torres son temporales y se colocan en tiempo real. A lo largo de la partida obtienes mejoras para llevar más cartas y colocarlas más rápido en los cuartos del castillo.',
+    en: 'Party Demon was Crafted Mayhem’s first game, made with the Brazilian studio Barely Alive. Between waves, you buy rooms, build your castle and set the exact path the humans will walk. During a wave, you play trap cards in real time to stop them before they reach the party.\n\nIts twist on tower defense: most towers are temporary traps you place on the fly, and upgrades let you carry more cards and place them faster.',
+    es: 'Party Demon fue el primer juego de Crafted Mayhem, hecho junto con el estudio brasileño Barely Alive. Entre oleadas compras cuartos, construyes tu castillo y defines el camino exacto que recorrerán los humanos. Durante cada oleada juegas cartas de trampas en tiempo real para detenerlos antes de que lleguen a la fiesta.\n\nSu giro al tower defense: la mayoría de las torres son trampas temporales que colocas sobre la marcha, y las mejoras te dejan llevar más cartas y colocarlas más rápido.',
   },
+  // Each highlight can have a visual: { src }, { code } or { diagram } (see parts.js → visualBlock)
   highlights: [
     {
-      type: 'challenge',
-      title: { en: 'Many systems at once', es: 'Muchos sistemas a la vez' },
+      type: 'decision',
+      title: { en: 'A wave tool for the designers', es: 'Una herramienta de oleadas para el equipo de diseño' },
       text: {
-        en: 'Party Demon is a deeply systemic game: every enemy type, castle piece and trap has its own traits, and the way you combine pieces creates different effects. Making so many simultaneous interactions work was a big technical challenge, and one I really enjoyed solving.',
-        es: 'Party Demon es un juego muy sistémico: cada tipo de enemigo, cada pieza del castillo y cada trampa tiene sus propias características, y la combinación de piezas que colocas produce efectos distintos. Implementar tantas interacciones simultáneas fue un gran reto técnico, y disfruté mucho resolverlo.',
+        en: 'I co-designed and built the tool used to make every wave. A wave is an ordered list of fixed and random batches; each batch has enemies that always come, plus some picked at random from a pool. The Inspector flags setup mistakes, so designers could test ideas without waiting for a programmer.',
+        es: 'Codiseñé y programé la herramienta con la que se hizo cada oleada. Una oleada es una lista ordenada de grupos fijos y aleatorios; cada grupo tiene enemigos que siempre aparecen, más algunos elegidos al azar de una lista. El Inspector marca los errores de configuración, así que lxs diseñadorxs podían probar ideas sin esperar a unx programadorx.',
+      },
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'Wave', es: 'Oleada' }, text: { en: 'An ordered list of fixed and random batches', es: 'Una lista ordenada de grupos fijos y aleatorios' } },
+          { title: { en: 'Batch', es: 'Grupo' }, text: { en: 'Enemies that always come, plus N picked at random from a pool', es: 'Enemigos que siempre aparecen, más N elegidos al azar de una lista' } },
+          { title: { en: 'Spawns', es: 'Aparición' }, text: { en: 'A random gap between enemies, like 1–3 s', es: 'Una pausa al azar entre enemigos, como 1–3 s' } },
+          { title: { en: 'Rewards', es: 'Recompensas' }, text: { en: 'Gold, cards and upgrades when the wave ends', es: 'Oro, cartas y mejoras al terminar la oleada' } },
+        ],
       },
     },
     {
-      type: 'result',
-      title: { en: 'Freedom for the design team', es: 'Autonomía para el equipo de diseño' },
+      type: 'challenge',
+      title: { en: 'Enemies on a path the player draws', es: 'Enemigos en un camino que traza lx jugadorx' },
       text: {
-        en: 'The enemy wave systems I built let the game designers test their ideas quickly, without constantly needing a programmer.',
-        es: 'Los sistemas que implementé para generar oleadas de enemigos permitieron que lxs diseñadorxs de juego probaran sus ideas rápidamente, sin depender todo el tiempo de unx programadorx.',
+        en: 'Players draw the path the humans walk through the castle’s rooms, across several floors. I wrote how enemies follow it room by room and use doors to change floors. Some enemies wander off the path, and A* pathfinding brings them back around obstacles.',
+        es: 'Lx jugadorx traza el camino que recorren los humanos por los cuartos del castillo, en varios pisos. Programé cómo los enemigos lo siguen cuarto por cuarto y usan las puertas para cambiar de piso. Algunos enemigos se salen del camino, y el pathfinding con A* los regresa esquivando obstáculos.',
+      },
+      visual: {
+        code: {
+          en: `// Runs each time an enemy reaches its current destination
+public void ChooseNextPosition()
+{
+    // Going up or down: move to the matching door in the next room
+    if (_changingFloor) ChangeFloor();
+    // Just reached the center of the next room
+    else if (_agent.Destination ==
+             GetPositionWithOffset(_nextNode.Room.CenterBottom))
+    {
+        _currentNode = _nextNode;
+        if (_inMainPath && _agent.AgentData.MaybeLosesPath) MaybeGetLost();
+
+        _nextNode = GetNextNodeInPath(_currentNode);
+        // Off the main path: A* finds the way back
+        if (Pathfinding.NextNodeIsNull(_nextNode))
+        {
+            FindAPathTowardsTheMainPath();
+            _nextNode = GetNextNodeInPath(_currentNode);
+        }
+
+        // Next room is above or below: walk to this room's door first
+        if (Pathfinding.NextNodeIsUp(_currentNode, _nextNode) ||
+            Pathfinding.NextNodeIsDown(_currentNode, _nextNode))
+            _changingFloor = true;
+        // …otherwise keep walking left or right
+    }
+}`,
+          es: `// Se ejecuta cada vez que un enemigo llega a su destino actual
+public void ChooseNextPosition()
+{
+    // Sube o baja de piso: va a la puerta del siguiente cuarto
+    if (_changingFloor) ChangeFloor();
+    // Acaba de llegar al centro del siguiente cuarto
+    else if (_agent.Destination ==
+             GetPositionWithOffset(_nextNode.Room.CenterBottom))
+    {
+        _currentNode = _nextNode;
+        if (_inMainPath && _agent.AgentData.MaybeLosesPath) MaybeGetLost();
+
+        _nextNode = GetNextNodeInPath(_currentNode);
+        // Fuera del camino principal: A* encuentra cómo regresar
+        if (Pathfinding.NextNodeIsNull(_nextNode))
+        {
+            FindAPathTowardsTheMainPath();
+            _nextNode = GetNextNodeInPath(_currentNode);
+        }
+
+        // El siguiente cuarto está arriba o abajo: primero va a la puerta
+        if (Pathfinding.NextNodeIsUp(_currentNode, _nextNode) ||
+            Pathfinding.NextNodeIsDown(_currentNode, _nextNode))
+            _changingFloor = true;
+        // …si no, sigue caminando a la izquierda o a la derecha
+    }
+}`,
+        },
+        caption: { en: 'From PathFollower.cs, trimmed', es: 'De PathFollower.cs, recortado' },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Traps that do more than damage', es: 'Trampas que hacen más que dañar' },
+      text: {
+        en: 'I co-designed and built most trap and card effects: traps that cover a whole line or several rooms, traps that arm after a delay, traps placed in every room of a type, and a card that replays the last one played. Enemies react with 5 status effects: poison, burn, freeze, slow and wounded.',
+        es: 'Codiseñé y programé la mayoría de los efectos de trampas y cartas: trampas que cubren una línea completa o varios cuartos, trampas que se activan después de un tiempo, trampas que aparecen en todos los cuartos de un tipo y una carta que repite la última carta jugada. Los enemigos reaccionan con 5 estados alterados: veneno, quemadura, congelamiento, ralentización y herida.',
+      },
+      visual: {
+        src: 'traps.mp4',
+        alt: { en: 'Traps hitting a group of humans as they walk through the castle', es: 'Trampas golpeando a un grupo de humanos mientras recorren el castillo' },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Rooms that add up', es: 'Cuartos que suman' },
+      text: {
+        en: 'Rooms belong to sets. Each room adds points to its set, more if it’s rarer, and reaching a threshold switches on a stronger set bonus. It’s one of the systems behind the combos you build in your castle.',
+        es: 'Los cuartos pertenecen a colecciones. Cada cuarto suma puntos a su colección, más si es más raro, y al llegar a un umbral se activa un bono más fuerte. Es uno de los sistemas detrás de los combos que armas en tu castillo.',
+      },
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'Place a room', es: 'Colocas un cuarto' }, text: { en: 'It belongs to a set', es: 'Pertenece a una colección' } },
+          { title: { en: 'Points', es: 'Puntos' }, text: { en: 'Rarer rooms add more', es: 'Los cuartos más raros suman más' } },
+          { title: { en: 'Threshold', es: 'Umbral' }, text: { en: 'Each set has several levels', es: 'Cada colección tiene varios niveles' } },
+          { title: { en: 'Set bonus', es: 'Bono' }, text: { en: 'The highest level reached switches on', es: 'Se activa el nivel más alto alcanzado' } },
+        ],
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Systems that talk through events', es: 'Sistemas que se comunican por eventos' },
+      text: {
+        en: 'I set up the architecture so systems never reference each other directly. They talk through ScriptableObject event channels, shared variables and runtime sets, so a trap, the UI and the sound can react to the same event without knowing about each other. It’s the same approach behind our open-source Noys Comms.',
+        es: 'Definí la arquitectura para que los sistemas nunca se referencien directamente. Se comunican con canales de eventos, variables compartidas y runtime sets hechos con ScriptableObjects, así que una trampa, la UI y el sonido pueden reaccionar al mismo evento sin conocerse. Es el mismo enfoque detrás de Noys Comms, nuestro paquete de código abierto.',
+      },
+      visual: {
+        code: {
+          en: `// A ScriptableObject asset: any system can raise it, any other can listen.
+// The game has 23 typed channels (traps, cards, waves, rooms…)
+public class EventChannel<T> : DescriptionBaseSO
+{
+    public UnityAction<T> OnEventRaised;
+
+    [Button("Raise Event")]
+    public void RaiseEvent(T value)
+    {
+        if (OnEventRaised != null)
+            OnEventRaised.Invoke(value);
+    }
+}`,
+          es: `// Un ScriptableObject: cualquier sistema lo lanza y otro lo escucha.
+// El juego tiene 23 canales con tipo (trampas, cartas, oleadas, cuartos…)
+public class EventChannel<T> : DescriptionBaseSO
+{
+    public UnityAction<T> OnEventRaised;
+
+    [Button("Raise Event")]
+    public void RaiseEvent(T value)
+    {
+        if (OnEventRaised != null)
+            OnEventRaised.Invoke(value);
+    }
+}`,
+        },
+        caption: { en: 'From EventChannel.cs, trimmed', es: 'De EventChannel.cs, recortado' },
       },
     },
   ],
   whatIDid: [
-    { en: 'A system for **building your castle** dynamically with pieces bought in a shop', es: 'Un sistema para **construir tu castillo** de forma dinámica con piezas que compras en una tienda' },
-    { en: '**Dynamic pathfinding** from scratch, using **A***', es: '**Pathfinding dinámico** desde cero, con **A***' },
-    { en: 'A tool that lets game designers build **enemy waves**, combining **procedural** and **deterministic** systems', es: 'Una herramienta para que el equipo de diseño construyera **oleadas de enemigos**, combinando sistemas **procedurales** y **deterministas**' },
-    { en: 'The system for building and managing your **card deck**', es: 'El sistema para crear y gestionar tu **mazo de cartas**' },
-    { en: 'Most of the **card effects**', es: 'La mayoría de los **efectos de las cartas**' },
-    { en: 'Enemy **status effects** (burning, slowed, bleeding, etc.)', es: 'Los **estados alterados** de los enemigos (quemadura, ralentización, sangrado, etc.)' },
+    { en: '**Architecture**: event channels, shared variables and runtime sets that connect every system', es: '**Arquitectura**: canales de eventos, variables compartidas y runtime sets que conectan todos los sistemas' },
+    { en: '**Enemies and waves**: the wave tool, movement across floors, **A*** pathfinding and 5 status effects', es: '**Enemigos y oleadas**: la herramienta de oleadas, el movimiento entre pisos, el pathfinding con **A*** y 5 estados alterados' },
+    { en: '**Castle building**: the room shop, room placement and the path players draw through the castle', es: '**Construcción del castillo**: la tienda de cuartos, la colocación de cuartos y el camino que lxs jugadorxs trazan en el castillo' },
+    { en: '**Cards and traps**: the deck, hand, mana and recycling systems, and most trap and card effects', es: '**Cartas y trampas**: los sistemas de mazo, mano, maná y reciclaje, y la mayoría de los efectos de trampas y cartas' },
+    { en: '**Progression and game flow**: set collections, upgrades, rewards, the save system, game phases, dialogue and the tutorial', es: '**Progresión y flujo del juego**: colecciones, mejoras, recompensas, el sistema de guardado, las fases del juego, los diálogos y el tutorial' },
   ],
-  tech: ['Unity', 'C#'],                       // chips, e.g. ['Unity', 'C#', 'Blender']
+  tech: ['Unity', 'C#', 'Odin Inspector', 'Easy Save 3', 'FMOD', 'DOTween'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'André Ruiz', role: { en: 'Creative direction, game & system design, UI/UX', es: 'Dirección creativa, diseño de juego y de sistemas, UI/UX' } },
     { name: 'Henrique Rito', role: { en: 'Art, UI/UX', es: 'Arte, UI/UX' } },
