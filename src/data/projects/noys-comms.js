@@ -36,8 +36,8 @@ export default {
     es: 'Un paquete de Unity de código abierto que permite que los sistemas de un juego se comuniquen mediante assets en lugar de referencias directas, con herramientas de editor para conectar, probar y depurar cada conexión.',
   },
   summary: {
-    en: 'I designed and built it on my own: the **architecture** (event channels, Variables and RuntimeSets), the **code generators**, the **debugging tools** and **66 automated tests**. The same approach runs the architecture of Buriti, Party Demon, Extraction and Shutterbug Skies.',
-    es: 'Lo diseñé y programé por mi cuenta: la **arquitectura** (canales de eventos, Variables y RuntimeSets), los **generadores de código**, las **herramientas de depuración** y **66 pruebas automatizadas**. El mismo enfoque sostiene la arquitectura de Buriti, Party Demon, Extraction y Shutterbug Skies.',
+    en: 'I designed and built it on my own: the **architecture** (event channels, Variables and RuntimeSets), the **code generators**, the **debugging tools** and **66 automated tests**. The same approach runs the architecture of Luna, Buriti, Party Demon, Extraction and Shutterbug Skies.',
+    es: 'Lo diseñé y programé por mi cuenta: la **arquitectura** (canales de eventos, Variables y RuntimeSets), los **generadores de código**, las **herramientas de depuración** y **66 pruebas automatizadas**. El mismo enfoque sostiene la arquitectura de Luna, Buriti, Party Demon, Extraction y Shutterbug Skies.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: 'Solo', es: 'Individual' },
@@ -49,8 +49,8 @@ export default {
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Noys Comms is how the systems in Crafted Mayhem’s games talk to each other, and it’s now open source. I first used this approach, based on a talk by Ryan Hipple, in Buriti, a game jam game, and then in Party Demon. Over the following years I turned it into this package.\n\nIt has three building blocks, all ScriptableObject assets: event channels that carry an event, Variables that hold a shared value and announce its changes, and RuntimeSets that keep a list of objects, like the enemies alive right now.',
-    es: 'Noys Comms es la forma en que se comunican los sistemas de los juegos de Crafted Mayhem, y ahora es de código abierto. Usé este enfoque, basado en una charla de Ryan Hipple, por primera vez en Buriti, un juego de game jam, y después en Party Demon. En los años siguientes lo convertí en este paquete.\n\nTiene tres piezas, todas assets de tipo ScriptableObject: canales de eventos que transmiten un evento, Variables que guardan un valor compartido y avisan cuando cambia, y RuntimeSets que mantienen una lista de objetos, como los enemigos vivos en ese momento.',
+    en: 'Noys Comms is how the systems in Crafted Mayhem’s games talk to each other, and it’s now open source. I first used this approach, based on a talk by Ryan Hipple, in Luna, our final project at Vancouver Film School, and then in Buriti and Party Demon. Over the following years I turned it into this package.\n\nIt has three building blocks, all ScriptableObject assets: event channels that carry an event, Variables that hold a shared value and announce its changes, and RuntimeSets that keep a list of objects, like the enemies alive right now.',
+    es: 'Noys Comms es la forma en que se comunican los sistemas de los juegos de Crafted Mayhem, y ahora es de código abierto. Usé este enfoque, basado en una charla de Ryan Hipple, por primera vez en Luna, nuestro proyecto final en Vancouver Film School, y después en Buriti y Party Demon. En los años siguientes lo convertí en este paquete.\n\nTiene tres piezas, todas assets de tipo ScriptableObject: canales de eventos que transmiten un evento, Variables que guardan un valor compartido y avisan cuando cambia, y RuntimeSets que mantienen una lista de objetos, como los enemigos vivos en ese momento.',
   },
   // A short code example (shown after the description)
   code: {
@@ -207,10 +207,10 @@ public List<string> GetListenerDescriptions()
     },
     {
       type: 'result',
-      title: { en: 'Tested, and proven in four games', es: 'Probado, y en uso en cuatro juegos' },
+      title: { en: 'Tested, and proven in five games', es: 'Probado, y en uso en cinco juegos' },
       text: {
-        en: '66 automated tests cover the channels, Variables, sets, components and the code generators. The package runs Extraction and Shutterbug Skies, and the same approach ran Buriti and Party Demon.',
-        es: '66 pruebas automatizadas cubren los canales, las Variables, los sets, los componentes y los generadores de código. El paquete funciona en Extraction y Shutterbug Skies, y el mismo enfoque sostuvo Buriti y Party Demon.',
+        en: '66 automated tests cover the channels, Variables, sets, components and the code generators. The package runs Extraction and Shutterbug Skies, and the same approach ran Luna, Buriti and Party Demon.',
+        es: '66 pruebas automatizadas cubren los canales, las Variables, los sets, los componentes y los generadores de código. El paquete funciona en Extraction y Shutterbug Skies, y el mismo enfoque sostuvo Luna, Buriti y Party Demon.',
       },
       visual: {
         code: {
