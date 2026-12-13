@@ -14,15 +14,17 @@ export default {
   preview: 'preview.mp4',                   // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
-    { src: 'preview.mp4', caption: { en: 'A level morphing into the next one in the middle of a match', es: 'Un nivel transformándose en el siguiente en plena partida' } },
-    { src: 'https://youtu.be/l6F9ZjVlYG0', caption: { en: 'A full playthrough', es: 'Una partida completa' } },
+    { src: 'preview.mp4', caption: { en: 'A level morphing into another in the middle of a match', es: 'Un nivel transformándose en otro en plena partida' } },
+    { src: 'morph_pillars.mp4', caption: { en: 'Another random pair: a field of loose pillars rises into a walled arena', es: 'Otro par al azar: un campo de pilares sueltos se levanta y forma una arena amurallada' } },
+    { src: 'morph_arena.mp4', caption: { en: 'Two levels picked at random, morphing mid-match: the hills flatten and walls rise around the arena', es: 'Dos niveles elegidos al azar, transformándose en plena partida: las colinas se aplanan y se levantan muros alrededor de la arena' } },
     { src: 'spreadsheet_level.png', caption: { en: 'Hard level 3 in our level spreadsheet: each cell is a tile type and a height', es: 'El nivel difícil 3 en nuestra hoja de niveles: cada celda es un tipo de tile y una altura' } },
-    { src: 'screenshot_1.jpg', caption: { en: 'The starting hub, which doubles as a tutorial', es: 'El hub inicial, que también funciona como tutorial' } },
-    { src: 'screenshot_2.jpg', caption: { en: 'The start of a battle', es: 'El inicio de una batalla' } },
-    { src: 'screenshot_3.jpg', caption: { en: 'A character in “rage” mode, which lets them steal berries from the others', es: 'Uno de los personajes en modo “rage”, con el que puede robarles bayas a otrxs' } },
-    { src: 'screenshot_4.jpg', caption: { en: 'A level mid-transformation', es: 'Un nivel en plena transformación' } },
-    { src: 'screenshot_5.jpg', caption: { en: 'The crown you have to grab to end the battle', es: 'La corona que hay que recoger para terminar la batalla' } },
-    { src: 'screenshot_6.jpg', caption: { en: 'A level with a lava floor that makes you lose berries', es: 'Un nivel con piso de lava, que te hace perder bayas' } },
+    { src: 'rage.mp4', caption: { en: 'In “rage” mode, a gummy launches itself at the others and knocks their berries out of them', es: 'En modo “rage”, una gomita se lanza contra las demás y les saca las bayas a golpes' } },
+    { src: 'lava.mp4', caption: { en: 'Touching lava makes a gummy drop its berries', es: 'Al tocar la lava, una gomita suelta sus bayas' } },
+    { src: 'crown.mp4', caption: { en: 'The crown you have to grab to end the battle', es: 'La corona que hay que recoger para terminar la batalla' } },
+    { src: 'ragdoll_chaos.mp4', caption: { en: 'Late in the match: ragdoll fights, with berries and props everywhere', es: 'Al final de la partida: peleas entre ragdolls, con bayas y objetos por todas partes' } },
+    { src: 'lobby.mp4', caption: { en: 'The lobby: signs on the tiles tell players how each one feels (slippery, sticky, painful)', es: 'El lobby: unos letreros en los tiles dicen cómo se siente cada uno (resbaloso, pegajoso, doloroso)' } },
+    { src: 'victory.mp4', caption: { en: 'The last seconds of a match, then the podium', es: 'Los últimos segundos de una partida, y luego el podio' } },
+    { src: 'https://youtu.be/l6F9ZjVlYG0', caption: { en: 'A full playthrough', es: 'Una partida completa' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -43,8 +45,8 @@ export default {
     es: 'Un juego de arena en 3D, multijugador local, en el que gomitas con físicas de ragdoll se disputan bayas en escenarios que cambian de forma en tiempo real.',
   },
   summary: {
-    en: 'I programmed most of the game: the **spreadsheet pipeline** we used to build all 25 levels, the system that **morphs one level into the next**, the **local multiplayer** for 2–4 players, every **tile type**, and the **scoring and powers**. I also composed **all the music**.',
-    es: 'Programé la mayor parte del juego: el **flujo desde hojas de cálculo** con el que construimos los 25 niveles, el sistema que **transforma un nivel en el siguiente**, el **multijugador local** para 2 a 4 personas, todos los **tipos de tile** y el **sistema de puntos y poderes**. También compuse **toda la música**.',
+    en: 'I programmed most of the game: the **spreadsheet pipeline** we used to build all 25 levels, the system that **morphs any level into any other**, the **local multiplayer** for 2–4 players, every **tile type**, and the **scoring and powers**. I also composed **all the music**.',
+    es: 'Programé la mayor parte del juego: el **flujo desde hojas de cálculo** con el que construimos los 25 niveles, el sistema que **transforma cualquier nivel en cualquier otro**, el **multijugador local** para 2 a 4 personas, todos los **tipos de tile** y el **sistema de puntos y poderes**. También compuse **toda la música**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '5 people', es: '5 personas' },
@@ -99,8 +101,8 @@ export default {
       type: 'challenge',
       title: { en: 'Levels that morph mid-match', es: 'Niveles que se transforman en plena partida' },
       text: {
-        en: 'Every so often, the level turns into the next one while everyone keeps playing. The change had to look delicious and not break the physics, so only the tiles that differ between the two levels move or change type; the rest stay still under the players’ feet. The next level comes from a pool that moves from Easy to Hard as the match goes on, while berries and props spawn more and more often.',
-        es: 'Cada cierto tiempo, el nivel se convierte en el siguiente mientras todxs siguen jugando. El cambio tenía que verse delicioso y no romper la física, así que solo los tiles que cambian entre los dos niveles se mueven o cambian de tipo; el resto se queda quieto bajo lxs jugadorxs. El siguiente nivel sale de un grupo que pasa de Fácil a Difícil conforme avanza la partida, mientras las bayas y los objetos aparecen cada vez más seguido.',
+        en: 'Every so often, the level turns into another one while everyone keeps playing. The next level is picked at random from a pool that moves from Easy to Hard as the match goes on, so the morph had to work between any two of our levels. It also had to look delicious and not break the physics, so only the tiles that differ between the two levels move or change type; the rest stay still under the players’ feet. Meanwhile, berries and props spawn more and more often.',
+        es: 'Cada cierto tiempo, el nivel se convierte en otro mientras todxs siguen jugando. El siguiente nivel se elige al azar de un grupo que pasa de Fácil a Difícil conforme avanza la partida, así que la transformación tenía que funcionar entre cualquier par de nuestros niveles. Además tenía que verse deliciosa y no romper la física, así que solo los tiles que cambian entre los dos niveles se mueven o cambian de tipo; el resto se queda quieto bajo lxs jugadorxs. Mientras tanto, las bayas y los objetos aparecen cada vez más seguido.',
       },
       visual: {
         diagram: 'grid',
@@ -149,7 +151,7 @@ export default {
         en: 'I built the local multiplayer for 2 to 4 players, with controllers or keyboards. Players join in the lobby, which is our tutorial level: every tile type is there, so people learn how each one feels while they wait for the others.',
         es: 'Programé el multijugador local para 2 a 4 personas, con controles o teclados. Lxs jugadorxs se unen en el lobby, que es nuestro nivel tutorial: ahí están todos los tipos de tile, así que aprenden cómo se siente cada uno mientras esperan a lxs demás.',
       },
-      visual: { src: 'screenshot_1.jpg', caption: { en: 'The lobby, waiting for one more player', es: 'El lobby, esperando a una persona más' } },
+      visual: { src: 'lobby.mp4', caption: { en: 'Players joining the lobby, our tutorial level', es: 'Jugadorxs uniéndose en el lobby, nuestro nivel tutorial' } },
     },
     {
       type: 'decision',
@@ -162,7 +164,7 @@ export default {
   ],
   whatIDid: [
     { en: 'Designed and built the **level pipeline**: levels drawn in a spreadsheet and built by the game', es: 'Diseñé y construí el **flujo de niveles**: niveles dibujados en una hoja de cálculo y construidos por el juego' },
-    { en: 'The **morph system** that turns one level into the next in real time, with a pool of levels that gets harder as the match goes on', es: 'El **sistema de transformación** que convierte un nivel en el siguiente en tiempo real, con un grupo de niveles que se vuelve más difícil conforme avanza la partida' },
+    { en: 'The **morph system** that turns any level into any other in real time, with levels picked at random from a pool that gets harder as the match goes on', es: 'El **sistema de transformación** que convierte cualquier nivel en cualquier otro en tiempo real, con niveles elegidos al azar de un grupo que se vuelve más difícil conforme avanza la partida' },
     { en: '**Local multiplayer** for 2–4 players with controllers or keyboards, and the lobby', es: 'El **multijugador local** para 2 a 4 personas con controles o teclados, y el lobby' },
     { en: 'Every **tile type**: bouncy, sticky, slippery, portal, damage and random', es: 'Todos los **tipos de tile**: rebote, pegajoso, resbaloso, portal, daño y aleatorio' },
     { en: 'The **scoring** and the **powers** you get from candies, like the rage mode that lets you steal berries', es: 'El **sistema de puntos** y los **poderes** que dan los dulces, como el modo rage que permite robar bayas' },

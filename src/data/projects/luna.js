@@ -15,17 +15,17 @@ export default {
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
     { src: 'preview.mp4', caption: { en: 'Fighting a group of enemies in the Eclipse Trial', es: 'Peleando contra un grupo de enemigos en la Prueba del Eclipse' } },
-    { src: 'https://youtu.be/s1uMM31Fz4U', caption: { en: 'A playthrough of the whole game', es: 'Una partida completa del juego' } },
-    { src: 'screenshot_1.jpg', caption: { en: 'Fighting in the pit of the Eclipse Trial', es: 'Combate en el foso de la Prueba del Eclipse' } },
-    { src: 'screenshot_3.jpg', caption: { en: 'Escaping from a tank enemy in the Root Trial', es: 'Huyendo de un enemigo tanque en la Prueba de la Raíz' } },
+    { src: 'eclipse_walls.mp4', caption: { en: 'The Eclipse Trial: two rings of walls start turning and closing in', es: 'La Prueba del Eclipse: dos anillos de muros empiezan a girar y a cerrarse' } },
+    { src: 'trial_complete.mp4', caption: { en: 'Breaking the last core ends the Heart Trial', es: 'Romper el último núcleo termina la Prueba del Corazón' } },
+    { src: 'fervor_empower.mp4', caption: { en: 'In the Fervor Trial, a core can’t be broken while its empowered enemy is alive. Kill the enemy and the core loses its shield', es: 'En la Prueba del Fervor, un núcleo no se puede romper mientras su enemigo potenciado siga vivo. Al vencerlo, el núcleo pierde su escudo' } },
+    { src: 'panzer_stomp.mp4', caption: { en: 'A Panzer stomps, then spikes burst out of the floor around it', es: 'Un Panzer pisotea y luego salen picos del suelo a su alrededor' } },
+    { src: 'enemies_spawn.mp4', caption: { en: 'A new group of enemies spawns in the Heart Trial', es: 'Aparece un nuevo grupo de enemigos en la Prueba del Corazón' } },
     { src: 'ai_scarecrow.png', caption: { en: 'The Scarecrow’s state machine, from our design documents', es: 'La máquina de estados del Scarecrow, de nuestros documentos de diseño' } },
-    { src: 'ai_panzer.png', caption: { en: 'The Panzer’s state machine, from our design documents', es: 'La máquina de estados del Panzer, de nuestros documentos de diseño' } },
-    { src: 'screenshot_2.jpg', caption: { en: 'Overview of the Eclipse Trial', es: 'Vista general de la Prueba del Eclipse' } },
-    { src: 'screenshot_4.jpg', caption: { en: 'Waiting for an enemy to lose its armor in the Fervor Trial', es: 'Esperando a que un enemigo pierda su armadura en la Prueba del Fervor' } },
-    { src: 'screenshot_5.jpg', caption: { en: 'Unlocking the Chakra Pulse skill', es: 'Desbloqueando la habilidad Chakra Pulse' } },
-    { src: 'screenshot_6.jpg', caption: { en: 'Overview of the Heart Trial', es: 'Vista general de la Prueba del Corazón' } },
-    { src: 'screenshot_7.jpg', caption: { en: 'Practicing the three-hit combo on training scarecrows', es: 'Practicando el combo de tres golpes con espantapájaros de entrenamiento' } },
-    { src: 'ai_voodoo_doll.png', caption: { en: 'An early design of the Voodoo Doll’s state machine. In the final game, it teleports away instead of raising a shield', es: 'Un diseño temprano de la máquina de estados del Voodoo Doll. En el juego final, se teletransporta en lugar de levantar un escudo' } },
+    { src: 'heart_intro.mp4', caption: { en: 'The camera sweeps over the Heart Trial before it starts', es: 'La cámara recorre la Prueba del Corazón antes de empezar' } },
+    { src: 'warmup.mp4', caption: { en: 'Warming up: dashing, then the three-hit combo on training scarecrows', es: 'Calentamiento: el dash y luego el combo de tres golpes con espantapájaros de entrenamiento' } },
+    { src: 'chakra_pulse.mp4', caption: { en: 'Learning Chakra Pulse on Voodoo Doll dummies', es: 'Aprendiendo Chakra Pulse con muñecos de Voodoo Doll' } },
+    { src: 'cyclone.mp4', caption: { en: 'Learning Cyclone: Luna spins and pulls in the wooden Panzers', es: 'Aprendiendo Cyclone: Luna gira y atrae a los Panzers de madera' } },
+    { src: 'https://youtu.be/s1uMM31Fz4U', caption: { en: 'A playthrough of the whole game', es: 'Una partida completa del juego' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -120,7 +120,7 @@ export default {
         ],
         rows: [
           [{ en: 'Heart', es: 'Corazón' }, 'Scarecrow', { en: 'Fight waves and break cores in turns', es: 'Pelear contra oleadas y romper núcleos por turnos' }],
-          [{ en: 'Fervor', es: 'Fervor' }, 'Voodoo Doll', { en: 'Cores empower the enemy with the most health of the weakest type: ×1.5 size, health, damage and speed', es: 'Los núcleos potencian al enemigo con más salud del tipo más débil: ×1.5 tamaño, salud, daño y velocidad' }],
+          [{ en: 'Fervor', es: 'Fervor' }, 'Voodoo Doll', { en: 'Cores empower the enemy with the most health of the weakest type: ×1.5 size, health, damage and speed. The core can’t be broken until that enemy dies', es: 'Los núcleos potencian al enemigo con más salud del tipo más débil: ×1.5 tamaño, salud, daño y velocidad. El núcleo no se puede romper hasta que ese enemigo muere' }],
           [{ en: 'Root', es: 'Raíz' }, 'Panzer', { en: 'Snow slows Luna and shortens her dash; each core destroyed clears a zone', es: 'La nieve frena a Luna y acorta su dash; cada núcleo destruido despeja una zona' }],
           [{ en: 'Eclipse', es: 'Eclipse' }, { en: 'All of them', es: 'Todos' }, { en: 'Two rings of walls turn in opposite directions; when they close, an Eclipse wave spawns, and the cycle speeds up', es: 'Dos anillos de muros giran en sentidos opuestos; cuando se cierran, aparece una oleada Eclipse, y el ciclo se acelera' }],
         ],
@@ -130,8 +130,8 @@ export default {
       type: 'challenge',
       title: { en: 'Enemies that fight as a group', es: 'Enemigos que pelean en grupo' },
       text: {
-        en: 'I co-designed each enemy’s state machine (the flowcharts are in the gallery) and built them, then made them fight together: only a few attack at once, Scarecrows take turns, and Voodoo Dolls flank Luna or hide behind Panzers. After playtests, I made Voodoo Dolls teleport faster and stopped Scarecrows from hitting Luna while she fights another one.',
-        es: 'Codiseñé la máquina de estados de cada enemigo (los diagramas están en la galería) y los programé, y luego los hice pelear juntos: solo unos cuantos atacan a la vez, los Scarecrows se turnan y los Voodoo Dolls flanquean a Luna o se esconden detrás de los Panzers. Después de las pruebas con jugadorxs, hice que los Voodoo Dolls se teletransportaran más rápido y evité que los Scarecrows golpearan a Luna mientras pelea con otro.',
+        en: 'I co-designed each enemy’s state machine (the Scarecrow’s flowchart is in the gallery) and built them, then made them fight together: only a few attack at once, Scarecrows take turns, and Voodoo Dolls flank Luna or hide behind Panzers. After playtests, I made Voodoo Dolls teleport faster and stopped Scarecrows from hitting Luna while she fights another one.',
+        es: 'Codiseñé la máquina de estados de cada enemigo (el diagrama del Scarecrow está en la galería) y los programé, y luego los hice pelear juntos: solo unos cuantos atacan a la vez, los Scarecrows se turnan y los Voodoo Dolls flanquean a Luna o se esconden detrás de los Panzers. Después de las pruebas con jugadorxs, hice que los Voodoo Dolls se teletransportaran más rápido y evité que los Scarecrows golpearan a Luna mientras pelea con otro.',
       },
       visual: {
         diagram: 'table',

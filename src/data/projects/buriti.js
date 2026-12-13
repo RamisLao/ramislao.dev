@@ -13,9 +13,12 @@ export default {
   cover: 'main.jpg',                           // card image, 16:9
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
+    { src: 'card_attack.mp4', caption: { en: 'Dragging a card onto an enemy to attack it', es: 'Arrastrar una carta sobre un enemigo para atacarlo' } },
+    { src: 'battle_won.mp4', caption: { en: 'Winning a battle: you pick one of three new cards, and the grove turns green again', es: 'Ganar una batalla: eliges una de tres cartas nuevas y el palmar vuelve a ponerse verde' } },
+    { src: 'enemy_turn.mp4', caption: { en: 'Ending the turn: the enemy hits back and a new hand is drawn', es: 'Terminar el turno: el enemigo devuelve el golpe y se roba una mano nueva' } },
+    { src: 'three_enemies.mp4', caption: { en: 'A fight against three enemies, choosing which one each card hits', es: 'Una pelea contra tres enemigos, eligiendo a cuál golpea cada carta' } },
+    { src: 'explore.mp4', caption: { en: 'Exploring the palm tree grove', es: 'Explorando el palmar' } },
     { src: 'screenshot_1.jpg', caption: { en: 'Some of Master Buriti’s cards', es: 'Algunas de las cartas del Maestro Buriti' } },
-    { src: 'screenshot_3.jpg', caption: { en: 'A card battle in the middle of the grove', es: 'Una batalla de cartas en medio del palmar' } },
-    { src: 'screenshot_2.jpg', caption: { en: 'Exploring the palm tree grove', es: 'Explorando el palmar' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────

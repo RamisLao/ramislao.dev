@@ -15,13 +15,17 @@ export default {
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
     { src: 'preview.mp4', caption: { en: 'The ending: with every machine off, the mantises come for you', es: 'El final: con todas las máquinas apagadas, las mantis vienen por ti' } },
-    { src: 'machine_off.mp4', caption: { en: 'Turning off a machine. Each one you switch off hurts you and slows you down', es: 'Apagar una máquina. Cada una que apagas te lastima y te vuelve más lentx' } },
-    { src: 'drawer_key.mp4', caption: { en: 'Dragging a drawer open with the mouse to find a key', es: 'Abrir un cajón arrastrando el mouse para encontrar una llave' } },
+    { src: 'machine_off.mp4', caption: { en: 'Opening a cabinet and turning off the machine inside. Each one you switch off hurts you: the light turns cold and the colors split', es: 'Abrir un gabinete y apagar la máquina de adentro. Cada una que apagas te lastima: la luz se vuelve fría y los colores se separan' } },
     { src: 'main_tv.mp4', caption: { en: 'The cables lead to the main TV, which shows your heartbeat. It won’t turn off while other machines are still on', es: 'Los cables llevan a la tele principal, que muestra tu ritmo cardíaco. No se apaga mientras sigan encendidas otras máquinas' } },
+    { src: 'reading.mp4', caption: { en: 'Reading a drawing: the world goes black and white and out of focus, while the page stays sharp', es: 'Leer un dibujo: el mundo se vuelve blanco y negro y se desenfoca, mientras la hoja sigue nítida' } },
+    { src: 'wardrobe.mp4', caption: { en: 'Dragging a wardrobe open with the mouse', es: 'Abrir un ropero arrastrando el mouse' } },
+    { src: 'drawer_key.mp4', caption: { en: 'Dragging a drawer open with the mouse to find a key', es: 'Abrir un cajón arrastrando el mouse para encontrar una llave' } },
+    { src: 'kitchen.mp4', caption: { en: 'In the kitchen, the machine in the fridge won’t turn off yet, and there’s a valve on the pipes to turn', es: 'En la cocina, la máquina del refri todavía no se apaga, y hay una válvula que girar en las tuberías' } },
+    { src: 'radio.mp4', caption: { en: 'Pressing the radio’s buttons', es: 'Presionar los botones del radio' } },
+    { src: 'window.mp4', caption: { en: 'What’s going on outside the kitchen?', es: '¿Qué está pasando fuera de la cocina?' } },
+    { src: 'mantis.mp4', caption: { en: 'Something in the bedroom doorway', es: 'Algo en la puerta del cuarto' } },
     { src: 'https://www.youtube.com/watch?v=I2VMwEIasUI', caption: { en: 'A playthrough of the whole game', es: 'Una partida completa del juego' } },
     { src: 'screenshot_1.jpg', caption: { en: 'Are mantises really a person’s best friend?', es: '¿De verdad las mantis son las mejores amigas de las personas?' } },
-    { src: 'screenshot_2.jpg', caption: { en: 'Following the colored cables to untangle the mystery', es: 'Sigue los cables de colores para desenredar el misterio' } },
-    { src: 'screenshot_3.jpg', caption: { en: 'What’s going on outside the kitchen?', es: '¿Qué está pasando fuera de la cocina?' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -64,8 +68,8 @@ export default {
       type: 'decision',
       title: { en: 'The house is you', es: 'La casa eres tú' },
       text: {
-        en: 'The heartbeat you hear through the whole game is your own, and in a way the house is your body. Every machine you turn off hurts you, and I designed and built how that feels: you get slower, the camera shakes harder, and the screen bends and turns cold. When the last machine stops, the mantises appear and consume you with light.',
-        es: 'El latido que escuchas durante todo el juego es el tuyo, y de cierta forma la casa es tu cuerpo. Cada máquina que apagas te lastima, y diseñé y programé cómo se siente: te vuelves más lentx, la cámara tiembla más y la pantalla se deforma y se enfría. Cuando se detiene la última máquina, aparecen las mantis y te consumen con luz.',
+        en: 'The heartbeat you hear through the whole game is your own, and in a way the house is your body. Every machine you turn off hurts you, and I designed and built how that feels: you get slower, the camera shakes harder, and the screen bends and turns cold. When the last machine stops, your captors come for you.',
+        es: 'El latido que escuchas durante todo el juego es el tuyo, y de cierta forma la casa es tu cuerpo. Cada máquina que apagas te lastima, y diseñé y programé cómo se siente: te vuelves más lentx, la cámara tiembla más y la pantalla se deforma y se enfría. Cuando se detiene la última máquina, tus captorxs vienen por ti.',
       },
       visual: {
         diagram: 'table',
@@ -155,14 +159,6 @@ _targetVelocity = mouseX * (_negateMouse ? -1 : 1) * _movementSpeed;
 _currentVelocity = Mathf.Lerp(_currentVelocity, _targetVelocity,
     Time.deltaTime * _acceleration);`,
         },
-      },
-    },
-    {
-      type: 'challenge',
-      title: { en: 'A one-month plan', es: 'Un plan de un mes' },
-      text: {
-        en: 'We first planned the game for one month. It took about three, so we kept cutting and reshaping the original idea to finish it, instead of letting it grow.',
-        es: 'Al principio planeamos el juego para un mes. Nos tomó unos tres, así que fuimos recortando y ajustando la idea original para terminarlo, en lugar de dejar que creciera.',
       },
     },
   ],

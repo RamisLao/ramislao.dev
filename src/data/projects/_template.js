@@ -14,6 +14,7 @@ export default {
   //   A 640 px copy named main-sm.jpg next to it is what phones download (without it, they get main.jpg).
   // preview: 'clip.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
+  //   After adding files, run `npm run thumbs`: it makes the small <name>-thumb.jpg shown in the thumbnail strip.
   media: [
     // { src: 'screenshot_1.png', caption: { en: '', es: '' } },
   ],

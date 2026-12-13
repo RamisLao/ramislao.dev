@@ -15,8 +15,12 @@ export default {
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
     { src: 'preview.mp4', caption: { en: 'Choosing cards, building the deck, drawing the path and playing traps', es: 'Elegir cartas, armar el mazo, trazar el camino y jugar trampas' } },
+    { src: 'path_floors.mp4', caption: { en: 'A guest follows the path you drew through the castle, room by room', es: 'Unx invitadx sigue el camino que trazaste por el castillo, cuarto por cuarto' } },
+    { src: 'busy_wave.mp4', caption: { en: 'A busy wave: enemies and guests on the path while you play traps', es: 'Una oleada intensa: enemigos e invitadxs en el camino mientras juegas trampas' } },
+    { src: 'wave_choice.mp4', caption: { en: 'Choosing the next wave: each one shows its enemies and its rewards', es: 'Elegir la siguiente oleada: cada una muestra sus enemigos y sus recompensas' } },
+    { src: 'room_sets.mp4', caption: { en: 'Placing rooms: the Torture set appears and starts counting toward its bonus', es: 'Colocar cuartos: aparece la colección Tortura y empieza a sumar hacia su bono' } },
+    { src: 'wave_complete.mp4', caption: { en: 'Winning a wave and getting its rewards', es: 'Ganar una oleada y recibir sus recompensas' } },
     { src: 'https://youtu.be/Q7G6yXLfwlY?si=bCXgqGln_UL2HlFR', caption: { en: 'Game trailer (Gamescom Latam 2025)', es: 'Tráiler del juego (Gamescom Latam 2025)' } },
-    { src: 'https://www.youtube.com/watch?v=AR5354rR4b0', caption: { en: 'A short gameplay video', es: 'Un video corto del juego en acción' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────

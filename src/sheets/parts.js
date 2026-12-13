@@ -337,11 +337,21 @@ window.addEventListener('message', (e) => {
 const IG_ICON =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>';
 
+/** A local file's small thumbnail made by `npm run thumbs`: clip.mp4 → clip-thumb.jpg (null for web links). */
+const thumbSrc = (src) => (/^(https?:)?\/\//.test(src) ? null : src.replace(/\.\w+([?#].*)?$/, '-thumb.jpg'));
+
 function thumbHTML(m) {
   if (m.type === 'youtube') {
     return `<img src="https://img.youtube.com/vi/${esc(m.id)}/mqdefault.jpg" alt=""><span class="thumb-play" aria-hidden="true">▶</span>`;
   }
   if (m.type === 'instagram') return `<span class="thumb-instagram">${IG_ICON}</span>`;
+  const small = thumbSrc(m.src);
+  if (small) return `<img src="${esc(small)}" alt="" loading="lazy" decoding="async" data-thumb>`;
+  return fullThumbHTML(m);
+}
+
+/** Without a small thumbnail: the file itself (a video's first frame, or the full image). */
+function fullThumbHTML(m) {
   if (m.type === 'loop') {
     // First frame as a still preview (#t=0.1 makes browsers show a frame instead of black)
     return `<video src="${esc(m.src)}#t=0.1" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>`;
@@ -407,16 +417,42 @@ export function mountGallery(container, rawMedia, base) {
   const stage = container.querySelector('.gallery-stage');
   if (!stage || !media.length) return;
   const thumbs = [...container.querySelectorAll('[data-media]')];
+  const captionEl = container.querySelector('.gallery-caption');
+  const anyCaption = media.some((m) => tr(m.caption));
   let index = 0;
+
+  // Keep the caption as tall as the longest one in this gallery, so switching items
+  // never moves the thumbnails. Re-measured when the width changes (and once fonts load).
+  if (captionEl && anyCaption) {
+    let lastWidth = 0;
+    const reserve = () => {
+      const width = captionEl.clientWidth;
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      const shown = captionEl.textContent;
+      captionEl.style.minHeight = '';
+      let tallest = 0;
+      media.forEach((m) => {
+        captionEl.textContent = tr(m.caption);
+        tallest = Math.max(tallest, captionEl.offsetHeight);
+      });
+      captionEl.textContent = shown;
+      captionEl.style.minHeight = `${tallest}px`;
+    };
+    new ResizeObserver(reserve).observe(captionEl);
+    document.fonts?.ready.then(() => {
+      lastWidth = 0;
+      reserve();
+    });
+  }
 
   // Show item i in the sheet's stage, with the fullscreen button in its corner
   const showInSheet = (i) => {
     index = i;
     stage.innerHTML = frameHTML(media[i]);
-    const captionEl = container.querySelector('.gallery-caption');
     if (captionEl) {
       captionEl.textContent = tr(media[i].caption);
-      captionEl.hidden = !captionEl.textContent;
+      captionEl.hidden = !anyCaption; // an item without a caption keeps the space, so nothing jumps
     }
     const frame = stage.querySelector('.media-frame');
     frame.insertAdjacentHTML(
@@ -434,6 +470,15 @@ export function mountGallery(container, rawMedia, base) {
   thumbs.forEach((btn) => {
     const i = Number(btn.dataset.media);
     const m = media[i];
+    // No small thumbnail yet (npm run thumbs not run)? Fall back to the file itself.
+    btn.querySelector('img[data-thumb]')?.addEventListener(
+      'error',
+      () => {
+        btn.innerHTML = fullThumbHTML(m);
+        if (!m.ratio) fitToMedia(btn.querySelector('img, video'), btn);
+      },
+      { once: true }
+    );
     if ((m.type === 'image' || m.type === 'loop') && !m.ratio) fitToMedia(btn.querySelector('img, video'), btn);
     btn.addEventListener('click', () => showInSheet(i));
   });
