@@ -39,13 +39,13 @@ export default {
     es: 'Un juego 2D de exploración y construcción de mazos hecho en 48 horas, en el que un espíritu del bosque combate una maldición para salvar un palmar sagrado.',
   },
   summary: {
-    en: 'I was one of the two programmers and wrote most of the game: the **card game** (deck, hand, mana and the cards designers filled in), the **turn-based combat** with block and **five status effects**, the **enemies** that show their next move, and the flow that **joins exploring and fighting**. I also set up the **event channels** that let eight people work in one project.',
-    es: 'Fui unx de lxs dos programadorxs y escribí la mayor parte del juego: el **juego de cartas** (mazo, mano, maná y las cartas que llenaba el equipo de diseño), el **combate por turnos** con bloqueo y **cinco efectos de estado**, los **enemigos** que muestran su siguiente movimiento y el flujo que **une la exploración con las peleas**. También armé los **canales de eventos** que permitieron que ocho personas trabajaran en un mismo proyecto.',
+    en: 'I was one of the two programmers and wrote most of the game: the **card game**, the **turn-based combat** with **five status effects**, the **enemies** that show their next move, and the flow that **joins exploring and fighting**. I also set up the **event channels** that let eight people work in one project.',
+    es: 'Fui unx de lxs dos programadorxs y escribí la mayor parte del juego: el **juego de cartas**, el **combate por turnos** con **cinco efectos de estado**, los **enemigos** que muestran su siguiente movimiento y el flujo que **une la exploración con las peleas**. También armé los **canales de eventos** que permitieron que ocho personas trabajaran en un mismo proyecto.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '8 people', es: '8 personas' },
     platform: 'PC (Windows) · itch.io',
-    format: { en: 'Game jam · 48 hours', es: 'Game jam · 48 horas' },
+    format: { en: 'Deck-building · Game jam', es: 'Deck-building · Game jam' },
     status: { en: 'Released', es: 'Publicado' },
     impact: { en: '2nd place, GameJamPlus 22/23 regional phase', es: '2.º lugar, fase regional de GameJamPlus 22/23' },
   },
@@ -140,18 +140,6 @@ public class CardData : ScriptableObject
       },
     },
     {
-      type: 'decision',
-      title: { en: 'Two ways to play a card', es: 'Dos formas de jugar una carta' },
-      text: {
-        en: 'A card aimed at one enemy draws a line from the card to your mouse, and the enemy under it turns red. A card that hits Buriti or every enemy is dragged instead. Letting go over your hand puts the card back, and a card you can’t pay for doesn’t move at all.',
-        es: 'Una carta que apunta a un enemigo dibuja una línea de la carta al mouse, y el enemigo debajo se pone rojo. Una carta que afecta a Buriti o a todos los enemigos se arrastra. Si la sueltas sobre tu mano, la carta regresa, y una carta que no puedes pagar ni siquiera se mueve.',
-      },
-      visual: {
-        src: 'card_attack.mp4',
-        caption: { en: 'Aiming a card at an enemy with the line', es: 'Apuntando una carta a un enemigo con la línea' },
-      },
-    },
-    {
       type: 'challenge',
       title: { en: 'From walking to fighting', es: 'De caminar a pelear' },
       text: {
@@ -183,7 +171,6 @@ public class CardData : ScriptableObject
           { title: { en: 'Your turn starts', es: 'Empieza tu turno' }, text: { en: 'The hand draws 5 cards, mana refills, saplings hit, and enemies pick their move.', es: 'La mano roba 5 cartas, el maná se llena, los retoños golpean y los enemigos eligen su movimiento.' } },
           { title: { en: 'You end the turn', es: 'Terminas el turno' }, text: { en: 'The hand is discarded, and Exposed and Protected lose a point.', es: 'La mano se descarta, y Expuesto y Protegido pierden un punto.' } },
           { title: { en: 'Enemy turn', es: 'Turno enemigo' }, text: { en: 'Saplings hit the enemies, then each one plays its card.', es: 'Los retoños golpean a los enemigos y luego cada uno juega su carta.' } },
-          { title: { en: 'Fight ends', es: 'Termina la pelea' }, text: { en: 'When the last enemy dies, the grove heals and the card choice opens.', es: 'Cuando muere el último enemigo, el palmar sana y se abre la elección de carta.' } },
         ],
       },
     },
@@ -194,7 +181,6 @@ public class CardData : ScriptableObject
     { en: 'Made **data-driven cards** that designers created in the Inspector, for Buriti and for every enemy', es: 'Hice **cartas basadas en datos** que el equipo de diseño creaba desde el Inspector, para Buriti y para cada enemigo' },
     { en: 'Programmed the **enemies**: they play from their own decks and **show their next move**', es: 'Programé a los **enemigos**: juegan con sus propios mazos y **muestran su siguiente movimiento**' },
     { en: '**Joined exploring and fighting**: the camera, Buriti walking to its spot, the grove turning green, and **picking one of three new cards** after each win', es: '**Uní la exploración con las peleas**: la cámara, Buriti caminando a su lugar, el palmar volviéndose verde y la **elección de una de tres cartas nuevas** después de cada victoria' },
-    { en: 'Made the **two ways to play a card**: an aim line for single targets and dragging for the rest', es: 'Hice las **dos formas de jugar una carta**: una línea para apuntar a un objetivo y arrastrar para lo demás' },
     { en: 'Set up the **event channels and shared variables**, and the **test scenes** for deck-building and combat', es: 'Armé los **canales de eventos y las variables compartidas**, y las **escenas de prueba** de construcción de mazos y combate' },
     { en: 'Hooked up the **music** and the **sound effects** of Buriti and the enemies', es: 'Conecté la **música** y los **efectos de sonido** de Buriti y los enemigos' },
   ],

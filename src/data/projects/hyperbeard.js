@@ -47,15 +47,15 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people', es: '3 personas' },
     platform: { en: 'Web app + Unity tools', es: 'App web + herramientas en Unity' },
-    format: { en: 'Internal tool for QA and live ops', es: 'Herramienta interna para QA y live ops' },
+    format: { en: 'Internal tool · QA and live ops', es: 'Uso interno · QA y live ops' },
     status: { en: 'Live', es: 'En línea' },
     impact: { en: 'Used by QA, player support and social media', es: 'La usan QA, atención a jugadorxs y redes sociales' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Hyper Cheats is a web app I developed for Hyperbeard, a Mexican video game studio. It makes the tools the studio uses to test and debug its games far easier to use, along with the system it uses to give players gift codes.\n\nIts core is the code batch: a list of changes to a game’s variables and calls to its methods. Codes are made from batches in bulk, and each one has a total use limit, a per-player limit and an expiry date, and is either public or limited to certain groups. Codes can also travel inside push notifications, sent through Firebase to selected devices, a group, or every device at the studio. The platform also manages users, groups and devices, snapshots (“photographs” of a game’s state at a specific moment) and macros (recorded sequences of a player’s actions).\n\nI also reviewed every game the studio had shipped in the last 10 years, such as Kleptocats and Clawbert: I cleaned up their code and made sure Hyper Cheats worked in each one.',
-    es: 'Hyper Cheats es una aplicación web que desarrollé para Hyperbeard, un estudio mexicano de videojuegos. Hace mucho más fáciles de usar las herramientas con las que el estudio prueba y depura sus juegos, al igual que el sistema con el que entrega códigos de regalo a sus jugadorxs.\n\nSu núcleo es el code batch: una lista de cambios a las variables de un juego y de llamadas a sus métodos. Los códigos se crean en lote a partir de los batches, y cada uno tiene un límite total de usos, un límite por jugadorx y una fecha de vencimiento, y es público o limitado a ciertos grupos. Los códigos también pueden viajar dentro de notificaciones push, enviadas con Firebase a dispositivos seleccionados, a un grupo o a todos los dispositivos del estudio. La plataforma también gestiona usuarixs, grupos y dispositivos, snapshots (“fotografías” del estado de un juego en un momento específico) y macros (secuencias grabadas de las acciones de unx jugadorx).\n\nTambién revisé todos los juegos que el estudio había publicado en los últimos 10 años, como Kleptocats y Clawbert: limpié su código y me aseguré de que Hyper Cheats funcionara en cada uno.',
+    en: 'Hyper Cheats is a web app I developed for Hyperbeard, a Mexican video game studio. It makes the tools the studio uses to test and debug its games far easier to use, along with the system it uses to give players gift codes.\n\nIts core is the code batch: a list of changes to a game’s variables and calls to its methods. Codes are made from batches in bulk, with use limits, an expiry date and the groups that can use them, and they can also travel inside push notifications sent through Firebase. The platform also manages users, groups and devices, snapshots (“photographs” of a game’s state at a specific moment) and macros (recorded sequences of a player’s actions).',
+    es: 'Hyper Cheats es una aplicación web que desarrollé para Hyperbeard, un estudio mexicano de videojuegos. Hace mucho más fáciles de usar las herramientas con las que el estudio prueba y depura sus juegos, al igual que el sistema con el que entrega códigos de regalo a sus jugadorxs.\n\nSu núcleo es el code batch: una lista de cambios a las variables de un juego y de llamadas a sus métodos. Los códigos se crean en lote a partir de los batches, con límites de uso, una fecha de vencimiento y los grupos que pueden usarlos, y también pueden viajar dentro de notificaciones push enviadas con Firebase. La plataforma también gestiona usuarixs, grupos y dispositivos, snapshots (“fotografías” del estado de un juego en un momento específico) y macros (secuencias grabadas de las acciones de unx jugadorx).',
   },
   highlights: [
     {
@@ -102,8 +102,8 @@ export default {
       type: 'challenge',
       title: { en: 'Codes that survive game updates', es: 'Códigos que sobreviven a las actualizaciones' },
       text: {
-        en: 'Every new build of a game uploads its variables and methods from Unity, and each one has a version. When a game redeems a code, the server first looks for a batch made for that exact build. If there isn’t one, it can use a batch from another build, as long as every variable and method it touches is unchanged. So a “give coins” batch keeps working across updates until the coins variable changes. Codes made for all games work in every game, and a game’s own codes come first.',
-        es: 'Cada nueva versión de un juego sube sus variables y métodos desde Unity, y cada uno tiene una versión. Cuando un juego canjea un código, el servidor primero busca un batch hecho para esa versión exacta. Si no lo hay, puede usar un batch de otra versión, siempre que todas las variables y métodos que toca sigan iguales. Así, un batch de “dar monedas” sigue funcionando entre actualizaciones hasta que cambie la variable de las monedas. Los códigos hechos para todos los juegos funcionan en cada juego, y los códigos propios de un juego van primero.',
+        en: 'Every new build of a game uploads its variables and methods from Unity, and each one has a version. When a game redeems a code, the server first looks for a batch made for that exact build. If there isn’t one, it can use a batch from another build, as long as every variable and method it touches is unchanged. So a “give coins” batch keeps working across updates until the coins variable changes.',
+        es: 'Cada nueva versión de un juego sube sus variables y métodos desde Unity, y cada uno tiene una versión. Cuando un juego canjea un código, el servidor primero busca un batch hecho para esa versión exacta. Si no lo hay, puede usar un batch de otra versión, siempre que todas las variables y métodos que toca sigan iguales. Así, un batch de “dar monedas” sigue funcionando entre actualizaciones hasta que cambie la variable de las monedas.',
       },
       visual: {
         diagram: 'flow',
@@ -131,14 +131,11 @@ export default {
         ],
         rows: [
           [{ en: 'Admin', es: 'Admin' }, { en: 'Full', es: 'Completo' }, { en: 'Manage everything: users, roles, groups and games', es: 'Gestionar todo: usuarixs, roles, grupos y juegos' }],
-          [{ en: 'QA programming leader', es: 'Líder de QA programación' }, { en: 'Full', es: 'Completo' }, { en: 'Snapshots and macros; the users and devices of the other teams; the logs', es: 'Snapshots y macros; lxs usuarixs y dispositivos de los otros equipos; los logs' }],
+          [{ en: 'QA programming leader', es: 'Líder de QA programación' }, { en: 'Full', es: 'Completo' }, { en: 'Snapshots, macros and the logs; the other teams’ users and devices', es: 'Snapshots, macros y los logs; lxs usuarixs y dispositivos de los otros equipos' }],
+          [{ en: 'Social media and player support leaders', es: 'Líderes de redes sociales y de atención a jugadorxs' }, { en: 'Full', es: 'Completo' }, { en: 'Their team’s users and devices', es: 'Lxs usuarixs y dispositivos de su equipo' }],
           [{ en: 'QA programmer', es: 'QA programación' }, { en: 'Full', es: 'Completo' }, { en: 'Snapshots and macros', es: 'Snapshots y macros' }],
-          [{ en: 'Social media leader', es: 'Líder de redes sociales' }, { en: 'Full', es: 'Completo' }, { en: 'Their team’s users and devices', es: 'Lxs usuarixs y dispositivos de su equipo' }],
-          [{ en: 'Social media', es: 'Redes sociales' }, { en: 'Simple', es: 'Simple' }, '—'],
-          [{ en: 'Player support leader', es: 'Líder de atención a jugadorxs' }, { en: 'Full', es: 'Completo' }, { en: 'Their team’s users and devices', es: 'Lxs usuarixs y dispositivos de su equipo' }],
-          [{ en: 'Player support', es: 'Atención a jugadorxs' }, { en: 'Simple', es: 'Simple' }, '—'],
-          [{ en: 'New user', es: 'Usuarix nuevx' }, { en: 'View only', es: 'Solo ver' }, '—'],
-          [{ en: 'General', es: 'General' }, { en: 'View only', es: 'Solo ver' }, '—'],
+          [{ en: 'Social media, player support', es: 'Redes sociales, atención a jugadorxs' }, { en: 'Simple', es: 'Simple' }, '—'],
+          [{ en: 'New user, general', es: 'Usuarix nuevx, general' }, { en: 'View only', es: 'Solo ver' }, '—'],
         ],
       },
     },

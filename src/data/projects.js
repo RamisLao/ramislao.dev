@@ -14,7 +14,8 @@
  *
  * ── All available fields ─────────────────────────────────────────────
  * id        unique, no spaces (also a good name for the image folder)
- * title     project name
+ * title     project name (the full one, shown in the side sheet)
+ * cardTitle a shorter name for the card (optional), e.g. 'Shutterbug Skies'
  * type      a key from taxonomy.js → projectTypes
  * roles     keys from taxonomy.js → roles
  * start     first year
@@ -71,6 +72,10 @@
  *             They must go INSIDE facts: { … } to show up:
  *               facts: { team: …, platform: …, format: …, status: …, impact: … }
  *             each value is text or { en, es }. "impact" (numbers, results) gets a full row.
+ *             "format" also shows on the card, so all formats follow one rule: two parts,
+ *             what it is · its key trait, each starting with a capital letter
+ *             (e.g. 'Tower defense · Deck-building'). Don't repeat the type or the engine,
+ *             which the card already shows, and keep it short enough for one line.
  *
  * whatIDid    list of things you did — things you built or made, but also things like
  *             "Managed a team of 5" (shown as "What I did / Lo que hice").
@@ -108,27 +113,27 @@
 
 /**
  * The Projects section has two parts, each shown in the order written here:
- *   games   "Games & Interactive": games, game tools, and interactive work made with game engines
+ *   games   "Games & Tools": games, game tools, and interactive work made with game engines
  *   beyond  "Beyond Games": everything else
  * A project that isn't in either list is not shown.
  */
 export const games = [
-  'shutterbug-skies',
   'party-demon',
+  'shutterbug-skies',
+  'luna',
   'noys-save',
   'noys-comms',
-  'luna',
-  'gummy-clash',
   'extraction',
+  'gummy-clash',
   'buriti',
   'hyperbeard',
   'kambio',
   'catalyst',
-  'marakana-sports',
 ];
 
 export const beyond = [
   'yanga-casting',
+  'marakana-sports',
   'simplifai',
   'the-room-holds-time',
   'nectoma-community',

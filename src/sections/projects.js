@@ -5,7 +5,7 @@ import { projectCard } from '../components/projectCard.js';
 import { projectSheet } from '../sheets/projectSheet.js';
 
 /**
- * Projects, in two parts: "Games & Interactive" first, then "Beyond Games".
+ * Projects, in two parts: "Games & Tools" first, then "Beyond Games".
  * Each part lists its projects in the order set in data/projects.js.
  * On phones each part is a swipeable strip.
  */

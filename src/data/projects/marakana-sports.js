@@ -40,13 +40,13 @@ export default {
     es: 'Una app gamificada para iPhone en la que jugadorxs de futbol superaban retos físicos y mentales medidos con visión por computadora, competían en un ranking global y mostraban su talento a scouts.',
   },
   summary: {
-    en: 'As **CTO** of a five-person remote startup, I built the **iPhone app** in **Swift** and its **Node.js backend** on Google Cloud. With our machine learning lead, I moved **pose estimation onto the phone** and trained a **soccer ball detector** on data we collected ourselves. I also built **all three challenges** in the app, from the camera setup to the results, including the **reaction-time game**.',
-    es: 'Como **CTO** de una startup remota de cinco personas, construí la **app para iPhone** en **Swift** y su **backend en Node.js** sobre Google Cloud. Junto con la persona a cargo de machine learning, llevé la **estimación de pose al teléfono** y entrené un **detector de balones de futbol** con datos que recabamos nosotrxs. También construí **los tres retos** de la app, desde la preparación de la cámara hasta los resultados, incluido el **juego de tiempo de reacción**.',
+    en: 'As **CTO** of a five-person remote startup, I built the **iPhone app** in **Swift**, its **Node.js backend** on Google Cloud, and **all three challenges**, from the camera setup to the results. With our head of machine learning, I moved **pose estimation onto the phone** and trained a **soccer ball detector** on data we collected ourselves.',
+    es: 'Como **CTO** de una startup remota de cinco personas, construí la **app para iPhone** en **Swift**, su **backend en Node.js** sobre Google Cloud y **los tres retos**, desde la preparación de la cámara hasta los resultados. Junto con la persona a cargo de machine learning, llevé la **estimación de pose al teléfono** y entrené un **detector de balones de futbol** con datos que recabamos nosotrxs.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '5 people · remote, Mexico and the US', es: '5 personas · remoto, México y EE. UU.' },
     platform: { en: 'iPhone (iOS) · TestFlight', es: 'iPhone (iOS) · TestFlight' },
-    format: { en: 'Mobile app with computer vision', es: 'App móvil con visión por computadora' },
+    format: { en: 'Computer vision · Scouting', es: 'Visión artificial · Scouting' },
     status: { en: 'Tested on TestFlight · never released', es: 'Probada en TestFlight · nunca se lanzó' },
     impact: { en: 'Raised investment · tested with professional teams', es: 'Levantó inversión · se probó con equipos profesionales' },
   },
@@ -103,8 +103,8 @@ export default {
       type: 'decision',
       title: { en: 'A jump measured from one video', es: 'Un salto medido con un solo video' },
       text: {
-        en: 'The player leans the phone against a wall on the floor, steps back until they match a silhouette, and jumps after a countdown. Pose estimation follows their body through the video to measure the jump, and the result is compared with reference jumps, like Ronaldo’s and the average for different ages. They can then watch the jump again with the skeleton drawn on top. The algorithm that turns the pose into a height was written by someone else; I built everything around it, from the camera setup to the result and the replay.',
-        es: 'Lx jugadorx apoya el teléfono contra una pared en el piso, se aleja hasta coincidir con una silueta y salta después de una cuenta regresiva. La estimación de pose sigue su cuerpo a lo largo del video para medir el salto, y el resultado se compara con saltos de referencia, como el de Ronaldo y el promedio de distintas edades. Después puede volver a ver el salto con el esqueleto dibujado encima. El algoritmo que convierte la pose en una altura lo escribió otra persona; yo construí todo lo demás, desde la preparación de la cámara hasta el resultado y la repetición.',
+        en: 'The player leans the phone against a wall on the floor, steps back until they match a silhouette, and jumps after a countdown. Pose estimation follows their body through the video to measure the jump, and the result is compared with reference jumps, like Ronaldo’s and the average for different ages. They can then watch the jump again with the skeleton drawn on top. Someone else wrote the algorithm that turns the pose into a height; I built everything around it.',
+        es: 'Lx jugadorx apoya el teléfono contra una pared en el piso, se aleja hasta coincidir con una silueta y salta después de una cuenta regresiva. La estimación de pose sigue su cuerpo a lo largo del video para medir el salto, y el resultado se compara con saltos de referencia, como el de Ronaldo y el promedio de distintas edades. Después puede volver a ver el salto con el esqueleto dibujado encima. El algoritmo que convierte la pose en una altura lo escribió otra persona; yo construí todo lo demás.',
       },
       visual: {
         src: 'jump.mp4',
@@ -115,8 +115,8 @@ export default {
       type: 'challenge',
       title: { en: 'Counting juggles for you', es: 'Contar las dominadas por ti' },
       text: {
-        en: 'In the first version of the app, juggling was the main challenge, with levels and a ranking for each one. The detector we trained finds the ball in every frame, and an algorithm counts the juggles while a timer runs, so players only have to keep the ball up. The result shows their juggles per minute, their place in the global ranking and a ball-control score. The counting and ball-control algorithms were written by someone else; I built the rest of the challenge, from the levels to the live tracking on screen and the results.',
-        es: 'En la primera versión de la app, las dominadas eran el reto principal, con niveles y un ranking para cada uno. El detector que entrenamos encuentra el balón en cada cuadro, y un algoritmo cuenta las dominadas mientras corre el tiempo, así que lxs jugadorxs solo tienen que mantener el balón arriba. El resultado muestra sus dominadas por minuto, su lugar en el ranking global y un puntaje de control de balón. Los algoritmos de conteo y de control de balón los escribió otra persona; yo construí el resto del reto, desde los niveles hasta el seguimiento en vivo en pantalla y los resultados.',
+        en: 'In the first version of the app, juggling was the main challenge, with levels and a ranking for each one. The detector we trained finds the ball in every frame, and an algorithm counts the juggles while a timer runs, so players only have to keep the ball up. The result shows their juggles per minute, their place in the global ranking and a ball-control score. Someone else wrote the counting and ball-control algorithms; I built the rest of the challenge.',
+        es: 'En la primera versión de la app, las dominadas eran el reto principal, con niveles y un ranking para cada uno. El detector que entrenamos encuentra el balón en cada cuadro, y un algoritmo cuenta las dominadas mientras corre el tiempo, así que lxs jugadorxs solo tienen que mantener el balón arriba. El resultado muestra sus dominadas por minuto, su lugar en el ranking global y un puntaje de control de balón. Los algoritmos de conteo y de control de balón los escribió otra persona; yo construí el resto del reto.',
       },
       visual: {
         src: 'juggle_count.mp4',
@@ -135,21 +135,9 @@ export default {
         caption: { en: 'The game, and the result in milliseconds', es: 'El juego y el resultado en milisegundos' },
       },
     },
-    {
-      type: 'decision',
-      title: { en: 'A global ranking', es: 'Un ranking global' },
-      text: {
-        en: 'Every result fed a global ranking for its challenge, with search and a profile that shows each player’s best scores. The Node.js backend on Google Cloud kept accounts and rankings in PostgreSQL.',
-        es: 'Cada resultado alimentaba un ranking global de su reto, con búsqueda y un perfil que muestra los mejores puntajes de cada jugadorx. El backend en Node.js sobre Google Cloud guardaba las cuentas y los rankings en PostgreSQL.',
-      },
-      visual: {
-        src: 'ranking.mp4',
-        caption: { en: 'Searching the ranking and opening a profile (with test data)', es: 'Buscando en el ranking y abriendo un perfil (con datos de prueba)' },
-      },
-    },
   ],
   whatIDid: [
-    { en: 'As **CTO** of a five-person **remote team**, researched technologies and chose the best fit for our use case', es: 'Como **CTO** de un **equipo remoto** de cinco personas, investigué tecnologías y elegí las más adecuadas para nuestro caso de uso' },
+    { en: 'As **CTO** of a five-person **remote team**, chose the **tech stack** and led the technical work', es: 'Como **CTO** de un **equipo remoto** de cinco personas, elegí el **stack tecnológico** y dirigí el trabajo técnico' },
     { en: 'Pitched the project to investors to **raise funding** for the startup', es: 'Presenté el proyecto a inversionistas para **conseguir fondos** para la startup' },
     { en: 'Designed the **wireframes** for most of the app’s screens, based on an outside studio’s visual design', es: 'Diseñé los **wireframes** de la mayoría de las pantallas, a partir del diseño visual de un estudio externo' },
     { en: 'Built the **iPhone app** in **Swift** and the **backend** in **Node.js** on **Google Cloud**, with **PostgreSQL** for accounts and rankings', es: 'Construí la **app para iPhone** en **Swift** y el **backend** en **Node.js** sobre **Google Cloud**, con **PostgreSQL** para cuentas y rankings' },

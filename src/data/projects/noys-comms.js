@@ -42,15 +42,15 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: 'Solo', es: 'Individual' },
     platform: 'Unity 6',
-    format: { en: 'Unity package · Open source', es: 'Paquete de Unity · Código abierto' },
+    format: { en: 'Event system · Open source', es: 'Eventos · Código abierto' },
     status: { en: 'Released (v1.0)', es: 'Publicado (v1.0)' },
     impact: { en: 'Used in Shutterbug Skies and Extraction', es: 'En uso en Shutterbug Skies y Extraction' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Noys Comms is how the systems in Crafted Mayhem’s games talk to each other, and it’s now open source. I first used this approach, based on a talk by Ryan Hipple, in Luna, our final project at Vancouver Film School, and then in Buriti and Party Demon. Over the following years I turned it into this package.\n\nIt has three building blocks, all ScriptableObject assets: event channels that carry an event, Variables that hold a shared value and announce its changes, and RuntimeSets that keep a list of objects, like the enemies alive right now.',
-    es: 'Noys Comms es la forma en que se comunican los sistemas de los juegos de Crafted Mayhem, y ahora es de código abierto. Usé este enfoque, basado en una charla de Ryan Hipple, por primera vez en Luna, nuestro proyecto final en Vancouver Film School, y después en Buriti y Party Demon. En los años siguientes lo convertí en este paquete.\n\nTiene tres piezas, todas assets de tipo ScriptableObject: canales de eventos que transmiten un evento, Variables que guardan un valor compartido y avisan cuando cambia, y RuntimeSets que mantienen una lista de objetos, como los enemigos vivos en ese momento.',
+    en: 'Noys Comms is how the systems in Crafted Mayhem’s games talk to each other, and it’s now open source. The approach comes from a talk by Ryan Hipple. I first used it in Luna, at Vancouver Film School, and improved it game after game until it became this package.\n\nIt has three building blocks, all ScriptableObject assets: event channels that carry an event, Variables that hold a shared value and announce its changes, and RuntimeSets that keep a list of objects, like the enemies alive right now.',
+    es: 'Noys Comms es la forma en que se comunican los sistemas de los juegos de Crafted Mayhem, y ahora es de código abierto. El enfoque viene de una charla de Ryan Hipple. Lo usé por primera vez en Luna, en Vancouver Film School, y lo fui mejorando juego tras juego hasta convertirlo en este paquete.\n\nTiene tres piezas, todas assets de tipo ScriptableObject: canales de eventos que transmiten un evento, Variables que guardan un valor compartido y avisan cuando cambia, y RuntimeSets que mantienen una lista de objetos, como los enemigos vivos en ese momento.',
   },
   // A short code example (shown after the description)
   code: {
@@ -207,10 +207,10 @@ public List<string> GetListenerDescriptions()
     },
     {
       type: 'result',
-      title: { en: 'Tested, and proven in five games', es: 'Probado, y en uso en cinco juegos' },
+      title: { en: 'Covered by tests', es: 'Cubierto por pruebas' },
       text: {
-        en: '66 automated tests cover the channels, Variables, sets, components and the code generators. The package runs Extraction and Shutterbug Skies, and the same approach ran Luna, Buriti and Party Demon.',
-        es: '66 pruebas automatizadas cubren los canales, las Variables, los sets, los componentes y los generadores de código. El paquete funciona en Extraction y Shutterbug Skies, y el mismo enfoque sostuvo Luna, Buriti y Party Demon.',
+        en: '66 automated tests cover the channels, Variables, sets, components and the code generators.',
+        es: '66 pruebas automatizadas cubren los canales, las Variables, los sets, los componentes y los generadores de código.',
       },
       visual: {
         code: {

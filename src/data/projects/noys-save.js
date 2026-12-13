@@ -44,15 +44,15 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: 'Solo', es: 'Individual' },
     platform: 'Unity 6',
-    format: { en: 'Unity package · Open source', es: 'Paquete de Unity · Código abierto' },
+    format: { en: 'Save system · Open source', es: 'Guardado · Código abierto' },
     status: { en: 'Released (v1.0)', es: 'Publicado (v1.0)' },
     impact: { en: 'Used in Extraction and Shutterbug Skies', es: 'En uso en Extraction y Shutterbug Skies' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Noys Save is the save system in Crafted Mayhem’s games. I built it so designers could add and change save data without a programmer, and so a game update could never break a player’s save. Extraction was the first game to use it, then Shutterbug Skies, and it’s now open source under the MIT License.\n\nIt supports int, long, float, double, bool, string, DateTime, lists of numbers and text, and lists of your own [Serializable] classes.',
-    es: 'Noys Save es el sistema de guardado de los juegos de Crafted Mayhem. Lo hice para que lxs diseñadorxs pudieran agregar y cambiar datos de guardado sin unx programadorx, y para que una actualización nunca rompiera el guardado de nadie. Extraction fue el primer juego en usarlo, luego Shutterbug Skies, y ahora es de código abierto con licencia MIT.\n\nAcepta int, long, float, double, bool, string, DateTime, listas de números y de texto, y listas de tus propias clases [Serializable].',
+    en: 'Noys Save is the save system in Crafted Mayhem’s games. I built it so designers could add and change save data without a programmer, and so a game update could never break a player’s save. It’s now open source under the MIT License.\n\nIt supports int, long, float, double, bool, string, DateTime, lists of numbers and text, and lists of your own [Serializable] classes.',
+    es: 'Noys Save es el sistema de guardado de los juegos de Crafted Mayhem. Lo hice para que lxs diseñadorxs pudieran agregar y cambiar datos de guardado sin unx programadorx, y para que una actualización nunca rompiera el guardado de nadie. Ahora es de código abierto con licencia MIT.\n\nAcepta int, long, float, double, bool, string, DateTime, listas de números y de texto, y listas de tus propias clases [Serializable].',
   },
   // A short code example (shown after the description)
   code: {
@@ -159,10 +159,10 @@ await NoysSave.Instance.SaveAsync();`,
     },
     {
       type: 'result',
-      title: { en: 'Tested, and used in two games', es: 'Probado, y en uso en dos juegos' },
+      title: { en: 'Covered by tests', es: 'Cubierto por pruebas' },
       text: {
-        en: '80 automated tests cover value conversion, merging saves after updates and file handling, damaged files included. Noys Save runs in Extraction and Shutterbug Skies.',
-        es: '80 pruebas automatizadas cubren la conversión de valores, la fusión de guardados tras las actualizaciones y el manejo de archivos, incluidos los archivos dañados. Noys Save funciona en Extraction y Shutterbug Skies.',
+        en: '80 automated tests cover value conversion, merging saves after updates and file handling, damaged files included.',
+        es: '80 pruebas automatizadas cubren la conversión de valores, la fusión de guardados tras las actualizaciones y el manejo de archivos, incluidos los archivos dañados.',
       },
       visual: {
         code: {

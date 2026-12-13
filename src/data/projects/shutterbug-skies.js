@@ -2,6 +2,7 @@ export default {
   // ── Basics ──────────────────────────────────────────────
   id: 'shutterbug-skies',                      // = this file's name, no spaces
   title: 'Shutterbug Skies: Idle Camping',
+  cardTitle: 'Shutterbug Skies',               // the card shows this; the sheet shows the full title
   type: 'videogame',                           // a key from taxonomy.js → projectTypes
   roles: ['programmer', 'gameDesigner', 'uxDesigner', 'producer', 'artDirector'], // keys from taxonomy.js → roles
   start: 2026,
@@ -48,7 +49,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '6 people', es: '6 personas' },
     platform: 'PC · Steam',
-    format: { en: 'Idle · Desktop Companion', es: 'Idle · Desktop Companion' },
+    format: { en: 'Idle · Desktop companion', es: 'Idle · Compañero de escritorio' },
     status: { en: 'In development', es: 'En desarrollo' },
     impact: { en: 'Selected for Game Conference MX, sponsored by Unity', es: 'Seleccionado para Game Conference MX, con el patrocinio de Unity' },
   },

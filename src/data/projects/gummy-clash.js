@@ -51,7 +51,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '5 people', es: '5 personas' },
     platform: 'PC (Windows) · itch.io',
-    format: { en: '3D arena platformer · local multiplayer for 2–4', es: 'Plataformas y arena en 3D · multijugador local de 2 a 4' },
+    format: { en: 'Arena · Local multiplayer', es: 'Arena · Multijugador local' },
     status: { en: 'Released', es: 'Publicado' },
     impact: { en: '', es: '' },
   },
@@ -101,8 +101,8 @@ export default {
       type: 'challenge',
       title: { en: 'Levels that morph mid-match', es: 'Niveles que se transforman en plena partida' },
       text: {
-        en: 'Every so often, the level turns into another one while everyone keeps playing. The next level is picked at random from a pool that moves from Easy to Hard as the match goes on, so the morph had to work between any two of our levels. It also had to look delicious and not break the physics, so only the tiles that differ between the two levels move or change type; the rest stay still under the players’ feet. Meanwhile, berries and props spawn more and more often.',
-        es: 'Cada cierto tiempo, el nivel se convierte en otro mientras todxs siguen jugando. El siguiente nivel se elige al azar de un grupo que pasa de Fácil a Difícil conforme avanza la partida, así que la transformación tenía que funcionar entre cualquier par de nuestros niveles. Además tenía que verse deliciosa y no romper la física, así que solo los tiles que cambian entre los dos niveles se mueven o cambian de tipo; el resto se queda quieto bajo lxs jugadorxs. Mientras tanto, las bayas y los objetos aparecen cada vez más seguido.',
+        en: 'Every so often, the level turns into another one while everyone keeps playing. The next level is picked at random from a pool that moves from Easy to Hard as the match goes on, so the morph had to work between any two of our levels. It also had to look delicious and not break the physics, so only the tiles that differ between the two levels move or change type; the rest stay still under the players’ feet.',
+        es: 'Cada cierto tiempo, el nivel se convierte en otro mientras todxs siguen jugando. El siguiente nivel se elige al azar de un grupo que pasa de Fácil a Difícil conforme avanza la partida, así que la transformación tenía que funcionar entre cualquier par de nuestros niveles. Además tenía que verse deliciosa y no romper la física, así que solo los tiles que cambian entre los dos niveles se mueven o cambian de tipo; el resto se queda quieto bajo lxs jugadorxs.',
       },
       visual: {
         diagram: 'grid',
@@ -152,14 +152,6 @@ export default {
         es: 'Programé el multijugador local para 2 a 4 personas, con controles o teclados. Lxs jugadorxs se unen en el lobby, que es nuestro nivel tutorial: ahí están todos los tipos de tile, así que aprenden cómo se siente cada uno mientras esperan a lxs demás.',
       },
       visual: { src: 'lobby.mp4', caption: { en: 'Players joining the lobby, our tutorial level', es: 'Jugadorxs uniéndose en el lobby, nuestro nivel tutorial' } },
-    },
-    {
-      type: 'decision',
-      title: { en: 'Ragdoll chaos', es: 'El caos del ragdoll' },
-      text: {
-        en: 'We wanted the game to be funny and a little absurd, so the gummies are ragdolls, which make every move and hit a bit unpredictable. Yoshi and I built them together, working out each problem as it came up.',
-        es: 'Queríamos que el juego fuera divertido y un poco absurdo, así que las gomitas son ragdolls, que hacen cada movimiento y cada golpe un poco impredecible. Yoshi y yo las construimos juntxs, resolviendo cada problema conforme aparecía.',
-      },
     },
   ],
   whatIDid: [

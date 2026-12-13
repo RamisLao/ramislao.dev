@@ -48,7 +48,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '10 people', es: '10 personas' },
     platform: { en: 'PC (Windows)', es: 'PC (Windows)' },
-    format: { en: 'Tower defense · deck-building', es: 'Tower defense · construcción de mazos' },
+    format: { en: 'Tower defense · Deck-building', es: 'Tower defense · Deck-building' },
     status: { en: 'Released on Steam', es: 'Publicado en Steam' },
     impact: { en: 'Gamescom Latam 2025 Official Selection', es: 'Selección oficial de Gamescom Latam 2025' },
   },

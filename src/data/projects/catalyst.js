@@ -47,15 +47,15 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people · 3 months', es: '3 personas · 3 meses' },
     platform: { en: 'Custom-made hardware · 8 modules', es: 'Hardware hecho a la medida · 8 módulos' },
-    format: { en: 'Unity app + touchscreen table', es: 'App en Unity + mesa táctil' },
+    format: { en: 'Touch table · Trade fair', es: 'Mesa táctil · Feria industrial' },
     status: { en: 'Completed', es: 'Terminado' },
     impact: { en: 'Shown for 3 days at Hannover Messe 4.0 (2018), visited by Angela Merkel', es: 'Se presentó 3 días en Hannover Messe 4.0 (2018) y la visitó Angela Merkel' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Catalyst was a studio that made software and other projects for clients. A Mexican government institution hired us as part of the team that represented Mexico at Hannover Messe 4.0 in 2018, where Mexico was the partner country. Our part was a round touch table, 5 meters across, to show investment opportunities in Mexico’s industries.\n\nThe table had 8 modules, each one a touchscreen of its own. A visitor placed the piece of an industry, like energy or medical devices, on a module, and its section opened, with facts, photos, videos and contacts. They tapped buttons, dragged images and videos around, and pinched to open them. We built it in 3 months and ran it for the 3 days of the fair.',
-    es: 'Catalyst era un estudio que hacía software y otros proyectos para clientes. Una institución del gobierno mexicano nos contrató como parte del equipo que representó a México en Hannover Messe 4.0, en 2018, cuando México fue el país socio. Nuestra parte fue una mesa táctil redonda de 5 metros de diámetro, para mostrar oportunidades de inversión en las industrias de México.\n\nLa mesa tenía 8 módulos, y cada uno era una pantalla táctil independiente. Lx visitante colocaba la pieza de una industria, como energía o dispositivos médicos, en un módulo, y se abría su sección, con datos, fotos, videos y contactos. Podía tocar botones, arrastrar imágenes y videos, y pellizcar para abrirlos. La construimos en 3 meses y la operamos durante los 3 días de la feria.',
+    en: 'Catalyst was a studio that made software and other projects for clients. A Mexican government institution hired us as part of the team that represented Mexico at Hannover Messe 4.0 in 2018, where Mexico was the partner country. Our part was a round touch table, 5 meters across, to show investment opportunities in Mexico’s industries.\n\nEach of its 8 modules was a touchscreen of its own, where visitors explored an industry, like energy or medical devices, through facts, photos, videos and contacts. They tapped buttons, dragged images and videos around, and pinched to open them. We built it in 3 months and ran it for the 3 days of the fair.',
+    es: 'Catalyst era un estudio que hacía software y otros proyectos para clientes. Una institución del gobierno mexicano nos contrató como parte del equipo que representó a México en Hannover Messe 4.0, en 2018, cuando México fue el país socio. Nuestra parte fue una mesa táctil redonda de 5 metros de diámetro, para mostrar oportunidades de inversión en las industrias de México.\n\nCada uno de sus 8 módulos era una pantalla táctil independiente, donde lxs visitantes exploraban una industria, como energía o dispositivos médicos, con datos, fotos, videos y contactos. Podían tocar botones, arrastrar imágenes y videos, y pellizcar para abrirlos. La construimos en 3 meses y la operamos durante los 3 días de la feria.',
   },
   highlights: [
     {
@@ -110,18 +110,6 @@ export default {
       visual: {
         src: 'piece_menu.mp4',
         caption: { en: 'The industry’s menu opens around the piece', es: 'El menú de la industria se abre alrededor de la pieza' },
-      },
-    },
-    {
-      type: 'decision',
-      title: { en: 'Gestures everyone knows', es: 'Gestos que todxs conocen' },
-      text: {
-        en: 'The app used the gestures everyone knows from their phones: tap to press buttons, drag to move images and videos around the screen, and pinch to open them.',
-        es: 'La aplicación usaba los gestos que todxs conocen por sus teléfonos: tocar para presionar botones, arrastrar para mover imágenes y videos por la pantalla, y pellizcar para abrirlos.',
-      },
-      visual: {
-        src: 'video.mp4',
-        caption: { en: 'A video opening on a module', es: 'Un video abriéndose en un módulo' },
       },
     },
     {

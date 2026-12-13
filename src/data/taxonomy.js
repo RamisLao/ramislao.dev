@@ -24,7 +24,7 @@ export const roles = {
   // order in a project's file: closest to "Game Programmer & Technical Designer" first.
   programmer:      { en: 'Programming', es: 'Programación' },
   gameDesigner:    { en: 'Game Design', es: 'Diseño de juegos' },
-  uxDesigner:      { en: 'UI/UX Design', es: 'Diseño UI/UX' },
+  uxDesigner:      { en: 'UI/UX', es: 'UI/UX' },
   producer:        { en: 'Production', es: 'Producción' },
   artDirector:     { en: 'Art Direction', es: 'Dirección de arte' },
   graphicDesigner: { en: 'Graphic Design', es: 'Diseño gráfico' },

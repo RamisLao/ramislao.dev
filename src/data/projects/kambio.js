@@ -36,8 +36,8 @@ export default {
   // ── Top of the side sheet ───────────────────────────────
   // pitch: ONE sentence, ~25 words: what the project is (your roles already show as chips above it)
   pitch: {
-    en: 'A data-driven home configurator in Unreal Engine 5: customers explore a home in real time and customize it, and new homes are set up from spreadsheets and Data Assets, with no code.',
-    es: 'Un configurador de viviendas basado en datos, hecho en Unreal Engine 5: lxs clientes recorren una casa en tiempo real y la personalizan, y las nuevas viviendas se configuran con hojas de cálculo y Data Assets, sin código.',
+    en: 'A home configurator in Unreal Engine 5 where customers explore a home in real time and make it their own, and new homes are added with no code.',
+    es: 'Un configurador de viviendas en Unreal Engine 5 donde lxs clientes recorren una casa en tiempo real y la hacen suya, y las nuevas viviendas se agregan sin código.',
   },
   summary: {
     en: 'I led a team of three and built the whole app in **Unreal Engine 5** with **Blueprints**: a **data-driven configurator** where a new home is set up with **no code**, a **UI that builds itself** from Data Assets, the **cameras** behind configuring, exploring and the screensaver, and **Pixel Streaming** so it runs on **any device**.',
@@ -46,7 +46,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people', es: '3 personas' },
     platform: { en: 'Web app · any device', es: 'App web · cualquier dispositivo' },
-    format: { en: 'Architectural visualization tool', es: 'Herramienta de visualización arquitectónica' },
+    format: { en: 'Home configurator · Real time', es: 'Configurador · Tiempo real' },
     status: { en: 'Completed · not in production', es: 'Terminado · no está en producción' },
     impact: { en: '', es: '' },
   },
@@ -73,8 +73,8 @@ export default {
       type: 'decision',
       title: { en: 'Homes made of data', es: 'Viviendas hechas de datos' },
       text: {
-        en: 'Every mesh carries tags with the IDs of the option, section and ceiling it belongs to, and the app finds what to change by tag. The IDs are planned first in spreadsheets: one shared by every project for materials and selections, and one per home for its variations (like a different number of floors), sections, cameras and options. Ceiling tags let aerial views hide the ceilings. The tags also survive the Datasmith import, so they can be added in Archicad or 3ds Max.',
-        es: 'Cada malla lleva etiquetas con los IDs de la opción, la sección y el techo a los que pertenece, y la aplicación encuentra qué cambiar por etiqueta. Los IDs se planean primero en hojas de cálculo: una compartida por todos los proyectos para materiales y selecciones, y una por vivienda para sus variaciones (como un número distinto de pisos), secciones, cámaras y opciones. Las etiquetas de techo permiten ocultar los techos en las vistas aéreas. Además, las etiquetas sobreviven a la importación con Datasmith, así que se pueden añadir en Archicad o 3ds Max.',
+        en: 'Every mesh carries tags with the IDs of the option and section it belongs to, and the app finds what to change by tag. The IDs are planned first in spreadsheets: one shared by every project for materials, and one per home for its sections, cameras and options. The tags also survive the Datasmith import, so they can be added in Archicad or 3ds Max.',
+        es: 'Cada malla lleva etiquetas con los IDs de la opción y la sección a las que pertenece, y la aplicación encuentra qué cambiar por etiqueta. Los IDs se planean primero en hojas de cálculo: una compartida por todos los proyectos para los materiales, y una por vivienda para sus secciones, cámaras y opciones. Además, las etiquetas sobreviven a la importación con Datasmith, así que se pueden añadir en Archicad o 3ds Max.',
       },
       visual: {
         src: 'pipeline.jpg',
@@ -85,20 +85,8 @@ export default {
       type: 'decision',
       title: { en: 'A UI that builds itself', es: 'Una interfaz que se construye sola' },
       text: {
-        en: 'The configuration screens are generated from Data Assets every time the app starts. Each panel groups related choices, like the interior walls, and takes the camera to the best view for them: an orbit camera that circles the home, or a static one that can look around. Each choice lists its options, and one choice can drive several surfaces at once, like flat and grooved outside walls that share a color but need different materials.',
-        es: 'Las pantallas de configuración se generan a partir de Data Assets cada vez que inicia la aplicación. Cada panel agrupa decisiones relacionadas, como los muros interiores, y lleva la cámara a la mejor vista para ellas: una cámara orbital que gira alrededor de la casa, o una fija que puede mirar a su alrededor. Cada decisión tiene su lista de opciones, y una sola decisión puede controlar varias superficies a la vez, como los muros exteriores lisos y acanalados, que comparten color pero necesitan materiales distintos.',
-      },
-      visual: {
-        src: 'panel_tour.mp4',
-        caption: { en: 'Clicking Next: the camera moves to each panel’s view', es: 'Al hacer clic en Siguiente, la cámara se mueve a la vista de cada panel' },
-      },
-    },
-    {
-      type: 'decision',
-      title: { en: 'Four kinds of buttons', es: 'Cuatro tipos de botones' },
-      text: {
-        en: 'Every option in a panel is one of four types of buttons. Between them they cover every choice in the app, so a new home’s panels are just Data Assets that use them, with no new code.',
-        es: 'Cada opción de un panel es uno de cuatro tipos de botones. Entre los cuatro cubren todas las decisiones de la aplicación, así que los paneles de una nueva vivienda son solo Data Assets que los usan, sin código nuevo.',
+        en: 'The configuration screens are generated from Data Assets every time the app starts. Each panel groups related choices, like the interior walls, and takes the camera to the best view for them. Every option is one of four kinds of buttons, and between them they cover every choice in the app, so a new home’s panels are just Data Assets, with no new code.',
+        es: 'Las pantallas de configuración se generan a partir de Data Assets cada vez que inicia la aplicación. Cada panel agrupa decisiones relacionadas, como los muros interiores, y lleva la cámara a la mejor vista para ellas. Cada opción es uno de cuatro tipos de botones, y entre los cuatro cubren todas las decisiones de la aplicación, así que los paneles de una nueva vivienda son solo Data Assets, sin código nuevo.',
       },
       visual: {
         diagram: 'table',
@@ -140,8 +128,8 @@ export default {
       type: 'challenge',
       title: { en: 'Exploring without the cost', es: 'Explorar sin costo' },
       text: {
-        en: 'Exploration mode is a graph of cameras: each one knows which camera is in front, behind, to the left and to the right, and the user moves between them with a click. Only the active camera renders, which matters when every frame is rendered on a server and streamed, so extra cameras for exploring cost almost nothing. Cameras marked for the sequence also play in Enjoy mode, the screensaver. A map camera turns the level into a 2D minimap, hiding what doesn’t belong to the section you’re in.',
-        es: 'El modo de exploración es un grafo de cámaras: cada una sabe qué cámara tiene enfrente, detrás, a la izquierda y a la derecha, y la persona se mueve entre ellas con un clic. Solo la cámara activa renderiza, algo importante cuando cada cuadro se renderiza en un servidor y se transmite, así que las cámaras extra para explorar casi no cuestan. Las cámaras marcadas para la secuencia también se reproducen en el modo Enjoy, el protector de pantalla. Una cámara de mapa convierte el nivel en un minimapa 2D, y oculta lo que no pertenece a la sección en la que estás.',
+        en: 'Exploration mode is a graph of cameras: each one knows which camera is in front, behind, to the left and to the right, and the user moves between them with a click. Only the active camera renders, which matters when every frame is rendered on a server and streamed, so extra cameras for exploring cost almost nothing. Cameras marked for the sequence also play in Enjoy mode, the screensaver.',
+        es: 'El modo de exploración es un grafo de cámaras: cada una sabe qué cámara tiene enfrente, detrás, a la izquierda y a la derecha, y la persona se mueve entre ellas con un clic. Solo la cámara activa renderiza, algo importante cuando cada cuadro se renderiza en un servidor y se transmite, así que las cámaras extra para explorar casi no cuestan. Las cámaras marcadas para la secuencia también se reproducen en el modo Enjoy, el protector de pantalla.',
       },
       visual: {
         src: 'explore.mp4',
@@ -157,7 +145,7 @@ export default {
     { en: 'Set up **Pixel Streaming** and **Lumen** so the app looks real and runs on **any device**', es: 'Configuré **Pixel Streaming** y **Lumen** para que la aplicación se viera real y funcionara en **cualquier dispositivo**' },
     { en: 'Wrote **step-by-step documentation** for setting up a new home', es: 'Escribí la **documentación paso a paso** para configurar una nueva vivienda' },
   ],
-  tech: ['Unreal Engine 5', 'Blueprints', 'Pixel Streaming', 'Nanite + Lumen', 'Data Assets', 'Datasmith', 'Google Sheets', 'Trello'],                            // chips, e.g. ['Unity', 'C#', 'Blender']
+  tech: ['Unreal Engine 5', 'Blueprints', 'Pixel Streaming', 'Nanite + Lumen', 'Data Assets', 'Datasmith', 'Google Sheets'],                            // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'Jimena Fernández', role: { en: '3D modeling', es: 'Modelado 3D' } },
     { name: 'Adrián Regnier', role: { en: 'UI/UX design', es: 'Diseño UI/UX' } },

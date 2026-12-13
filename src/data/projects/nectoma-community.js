@@ -43,7 +43,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '6 people', es: '6 personas' },
     platform: { en: 'Instagram · WhatsApp', es: 'Instagram · WhatsApp' },
-    format: { en: '', es: '' },
+    format: { en: 'Community · Social media', es: 'Comunidad · Redes sociales' },
     status: { en: '', es: '' },
     impact: { en: '7,000 followers · 100+ events · thousands of attendees · 500-member community', es: '7000 seguidores · más de 100 eventos · miles de asistentes · comunidad de 500 miembrxs' },
   },

@@ -36,7 +36,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '2 people', es: '2 personas' },
     platform: 'Web',
-    format: { en: 'Web app with machine learning', es: 'Aplicación web con machine learning' },
+    format: { en: 'Machine learning · No code', es: 'Machine learning · Sin código' },
     status: { en: 'Completed · not in production', es: 'Terminado · no está en producción' },
     impact: { en: '', es: '' },
   },

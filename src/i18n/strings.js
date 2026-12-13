@@ -26,7 +26,7 @@ export const strings = {
     'hero.keyAdd': 'add',
     'hero.keyClear': 'clear',
 
-    'projects.games': 'Games & Interactive',
+    'projects.games': 'Games & Tools',
     'projects.gamesIntro': 'Games, tools for game teams, and interactive work built with game engines.',
     'projects.beyond': 'Beyond Games',
     'projects.beyondIntro': 'Platforms, apps and creative projects, from startups to communities.',
@@ -127,7 +127,7 @@ export const strings = {
     'hero.keyAdd': 'agregar',
     'hero.keyClear': 'vaciar',
 
-    'projects.games': 'Juegos y experiencias interactivas',
+    'projects.games': 'Juegos y herramientas',
     'projects.gamesIntro': 'Juegos, herramientas para equipos de videojuegos y experiencias interactivas hechas con motores de videojuegos.',
     'projects.beyond': 'Más allá de los juegos',
     'projects.beyondIntro': 'Plataformas, apps y proyectos creativos, de startups a comunidades.',

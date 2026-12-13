@@ -37,7 +37,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '2 people', es: '2 personas' },
     platform: { en: '', es: '' },
-    format: { en: 'Animation for live musicians', es: 'Animación para músicxs en vivo' },
+    format: { en: 'Animation · Live music', es: 'Animación · Música en vivo' },
     status: { en: 'Premiered', es: 'Estrenada' },
     impact: { en: 'Performed live in Amsterdam and The Hague', es: 'Interpretada en vivo en Ámsterdam y La Haya' },
   },

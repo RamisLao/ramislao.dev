@@ -52,7 +52,7 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '10 people (6 core + 4 external)', es: '10 personas (6 del equipo base + 4 externas)' },
     platform: 'PC (Windows) · itch.io',
-    format: { en: 'Roguelike hack-and-slash', es: 'Hack and slash roguelike' },
+    format: { en: 'Roguelike · Hack-and-slash', es: 'Roguelike · Hack and slash' },
     status: { en: 'Released', es: 'Publicado' },
     impact: { en: 'Winner of the Best Final Project award at Vancouver Film School', es: 'Ganador del premio a Mejor Proyecto Final de Vancouver Film School' },
   },
@@ -120,7 +120,7 @@ export default {
         ],
         rows: [
           [{ en: 'Heart', es: 'Corazón' }, 'Scarecrow', { en: 'Fight waves and break cores in turns', es: 'Pelear contra oleadas y romper núcleos por turnos' }],
-          [{ en: 'Fervor', es: 'Fervor' }, 'Voodoo Doll', { en: 'Cores empower the enemy with the most health of the weakest type: ×1.5 size, health, damage and speed. The core can’t be broken until that enemy dies', es: 'Los núcleos potencian al enemigo con más salud del tipo más débil: ×1.5 tamaño, salud, daño y velocidad. El núcleo no se puede romper hasta que ese enemigo muere' }],
+          [{ en: 'Fervor', es: 'Fervor' }, 'Voodoo Doll', { en: 'Each core empowers one enemy (×1.5 size, health, damage and speed) and can’t be broken until that enemy dies', es: 'Cada núcleo potencia a un enemigo (×1.5 tamaño, salud, daño y velocidad) y no se puede romper hasta que ese enemigo muere' }],
           [{ en: 'Root', es: 'Raíz' }, 'Panzer', { en: 'Snow slows Luna and shortens her dash; each core destroyed clears a zone', es: 'La nieve frena a Luna y acorta su dash; cada núcleo destruido despeja una zona' }],
           [{ en: 'Eclipse', es: 'Eclipse' }, { en: 'All of them', es: 'Todos' }, { en: 'Two rings of walls turn in opposite directions; when they close, an Eclipse wave spawns, and the cycle speeds up', es: 'Dos anillos de muros giran en sentidos opuestos; cuando se cierran, aparece una oleada Eclipse, y el ciclo se acelera' }],
         ],

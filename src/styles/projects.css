@@ -1,4 +1,4 @@
-/* ---------- Projects: "Games & Interactive", then "Beyond Games" ---------- */
+/* ---------- Projects: "Games & Tools", then "Beyond Games" ---------- */
 .section-projects {
   padding-top: clamp(20px, 3vw, 36px);
 }
@@ -133,10 +133,19 @@
   transform: scale(1.05);
 }
 
+/*
+ * Card text, from most to least important:
+ *   label    type · engine      small caps, soft
+ *   title                       largest, bold
+ *   format   what it is         medium, semibold, dark — reads with the title
+ *   details  years · studio,    small, regular, soft — one style for both lines
+ *            roles
+ * Spacing groups them: label / title + format / details.
+ */
 .card-body {
   padding: 18px 22px 22px;
   display: grid;
-  gap: 4px;
+  gap: 0;
 }
 .card-type {
   font-size: 0.78rem;
@@ -148,7 +157,8 @@
 .card-title {
   font-size: 1.45rem;
   font-weight: 700;
-  margin-top: 2px;
+  line-height: 1.15;
+  margin-top: 8px;
 }
 .card-button {
   all: unset;
@@ -165,16 +175,35 @@
   outline: 3px solid var(--accent-text);
   outline-offset: 3px;
 }
-.card-meta {
-  font-weight: 500;
-  font-size: 0.95rem;
+.card-format {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 4px;
+  white-space: nowrap; /* always one line: the formats are written to fit */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.card-studio {
+.card-meta,
+.card-roles {
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.45;
   color: var(--ink-soft);
+}
+.card-meta {
+  margin-top: 12px;
 }
 .card-roles {
-  font-size: 0.9rem;
-  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.card-role {
+  white-space: nowrap; /* a long role moves to the next line whole */
+}
+@media (max-width: 374px) { /* the narrowest phones: keep the format on one line, whole */
+  .card-format { font-size: 0.8rem; }
+  .card-meta,
+  .card-roles { font-size: 0.78rem; }
 }
 
 .empty-state {

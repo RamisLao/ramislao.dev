@@ -2,6 +2,7 @@ export default {
   // ── Basics ──────────────────────────────────────────────
   id: 'new-project',                           // = this file's name, no spaces
   title: 'New project',
+  // cardTitle: 'New project',               // shorter name for the card (optional); the sheet shows the full title
   type: 'videogame',                           // a key from taxonomy.js → projectTypes
   roles: ['programmer'],                       // keys from taxonomy.js → roles
   start: 2026,

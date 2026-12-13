@@ -8,6 +8,12 @@ import { resolveSrc } from '../sheets/parts.js';
 /** Name shown on the card next to the years: the org (or "Freelance" / "Independent"). */
 const cardOrg = (p) => orgName(p.org);
 
+/** What the project is (facts.format), shown on one line under the title. */
+const cardFormat = (p) => tr(p.facts?.format) || '';
+
+/** Cards show only the first roles (in the order of taxonomy.js); the sheet shows them all. */
+const CARD_ROLES = 3;
+
 const VIDEO = /\.(mp4|webm)(\?.*)?$/i;
 
 /**
@@ -40,10 +46,11 @@ export function projectCard(p) {
       <div class="card-body">
         <p class="card-type">${typeDot(p.type)}${esc(tr(projectTypes[p.type]))}${p.engine ? `<span class="card-engine"> · ${esc(p.engine)}</span>` : ''}</p>
         <h3 class="card-title">
-          <button type="button" class="card-button" data-project="${esc(p.id)}" aria-label="${esc(t('card.open', { title: p.title }))}">${esc(p.title)}</button>
+          <button type="button" class="card-button" data-project="${esc(p.id)}" aria-label="${esc(t('card.open', { title: p.title }))}">${esc(p.cardTitle || p.title)}</button>
         </h3>
+        ${cardFormat(p) ? `<p class="card-format" title="${esc(cardFormat(p))}">${esc(cardFormat(p))}</p>` : ''}
         <p class="card-meta">${esc(yearsLabel(p.start, p.end))}${cardOrg(p) ? `<span class="card-studio"> · ${esc(cardOrg(p))}</span>` : ''}</p>
-        <p class="card-roles">${roleLabels(p.roles).map((r) => esc(tr(r))).join(' · ')}</p>
+        <p class="card-roles">${roleLabels(p.roles).slice(0, CARD_ROLES).map((r) => `<span class="card-role">${esc(tr(r))}</span>`).join(' · ')}</p>
       </div>
     </article>`;
 }

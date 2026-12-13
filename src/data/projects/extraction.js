@@ -53,15 +53,15 @@ export default {
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people', es: '3 personas' },
     platform: 'PC (Windows) · itch.io',
-    format: { en: 'First-person psychological horror', es: 'Horror psicológico en primera persona' },
+    format: { en: 'Psychological horror · Short', es: 'Horror psicológico · Corto' },
     status: { en: 'Released', es: 'Publicado' },
     impact: { en: '', es: '' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Extraction is a short psychological horror game where you wake up in an unfamiliar apartment and explore it to find out why you’re there and who is holding you captive.\n\nIt was a short project we made to test our development pipeline and to finish some tools we’ve used in our later projects, such as Noys Save, our save system, and Noys Comms, our system for connecting game systems in Unity. Extraction was the first real game built on both.',
-    es: 'Extraction es un videojuego corto de horror psicológico en el que despiertas en un departamento desconocido y lo exploras para descubrir qué haces ahí y quién te tiene en cautiverio.\n\nFue un proyecto breve que hicimos para poner a prueba nuestro pipeline de desarrollo y terminar algunas herramientas que hemos usado en nuestros proyectos posteriores, como Noys Save, nuestro sistema de guardado, y Noys Comms, nuestro sistema para conectar los sistemas de un juego en Unity. Extraction fue el primer juego real hecho con ambos.',
+    en: 'Extraction is a short psychological horror game where you wake up in an unfamiliar apartment and explore it to find out why you’re there and who is holding you captive.\n\nWe made it as a short project to test our development pipeline and to finish the tools we use in our later games.',
+    es: 'Extraction es un videojuego corto de horror psicológico en el que despiertas en un departamento desconocido y lo exploras para descubrir qué haces ahí y quién te tiene en cautiverio.\n\nFue un proyecto breve para poner a prueba nuestro pipeline de desarrollo y terminar las herramientas que usamos en nuestros juegos posteriores.',
   },
   highlights: [
     {
@@ -163,7 +163,7 @@ _currentVelocity = Mathf.Lerp(_currentVelocity, _targetVelocity,
     },
   ],
   whatIDid: [
-    { en: 'Managed the **project**, planned each person’s **tasks** and made sure the game was **finished**', es: 'Gestioné el **proyecto**, planeé las **tareas** de cada persona y me aseguré de que el juego se **terminara**' },
+    { en: 'Led the **project**: planned everyone’s **tasks** and got the game **finished and released**', es: 'Dirigí el **proyecto**: planeé las **tareas** de cada persona y llevé el juego hasta **terminarlo y lanzarlo**' },
     { en: 'Designed the **narrative experience** and the **game mechanics** together with Rafa', es: 'Junto con Rafa, diseñé la **experiencia narrativa** y las **mecánicas** del juego' },
     { en: 'Designed and built the **damage system**: slower movement, stronger camera shake and screen distortion with every machine you turn off', es: 'Diseñé y programé el **sistema de daño**: movimiento más lento, más temblor de cámara y distorsión de pantalla con cada máquina que apagas' },
     { en: 'Programmed the **interaction system**, the **inspection view**, the **doors and drawers** and the **inventory** of keys', es: 'Programé el **sistema de interacción**, la **vista de inspección**, las **puertas y cajones** y el **inventario** de llaves' },
