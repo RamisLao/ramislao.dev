@@ -14,13 +14,13 @@ export default {
   preview: 'preview.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
+    { src: 'batch_full.mp4', caption: { en: 'Building a code batch in the full editor: picking a variable, its operation and its value', es: 'Armando un code batch en el editor completo: eligiendo una variable, su operación y su valor' } },
+    { src: 'batch_simple.mp4', caption: { en: 'Curating a variable with a friendly name and description, then using it as an action in the simple editor', es: 'Curando una variable con un nombre y una descripción fáciles de entender, y usándola después como acción en el editor simple' } },
+    { src: 'codes_generate.mp4', caption: { en: 'Generating five codes with a prefix, use limits and an expiry date, then exporting them as a CSV', es: 'Generando cinco códigos con un prefijo, límites de uso y fecha de vencimiento, y exportándolos como CSV' } },
     { src: 'https://youtu.be/jg1zoCG5wBg', caption: { en: 'A demo of the app', es: 'Demo de la aplicación' } },
     { src: '/media/projects/hyperbeard/screenshot_1.png', caption: { en: 'Creating a group, with its own color and icon', es: 'La creación de un grupo, con su propio color e ícono' } },
     { src: '/media/projects/hyperbeard/screenshot_2.png', caption: { en: 'The user list, with filters for name, role and group', es: 'La lista de usuarios, con filtros por nombre, rol y grupo' } },
     { src: '/media/projects/hyperbeard/screenshot_3.png', caption: { en: 'Creating a partial snapshot for a specific version of a game', es: 'La creación de un snapshot parcial para una versión específica de un juego' } },
-    { src: '/media/projects/hyperbeard/screenshot_4.png', caption: { en: 'Editing a code batch and choosing which groups can access it', es: 'La edición de un code batch y la elección de los grupos que tienen acceso a él' } },
-    { src: '/media/projects/hyperbeard/screenshot_5.png', caption: { en: 'Variables registered in the game, ready to use in code batches', es: 'Variables dadas de alta en el juego, listas para usarse en code batches' } },
-    { src: '/media/projects/hyperbeard/screenshot_6.png', caption: { en: 'The code batch editor: choosing which game variables a code changes', es: 'El editor de code batches: la elección de las variables del juego que modifica un código' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -62,8 +62,8 @@ export default {
       type: 'challenge',
       title: { en: 'Batches anyone can build', es: 'Batches que cualquiera puede armar' },
       text: {
-        en: 'Code batches had to be flexible enough that anyone could build one without a programmer around. The editor only offers the operations each data type allows, and it has two modes: social media and player support use the simple one, where they only fill in a batch’s values, while QA and the team leaders use the full one, where they pick the variables and methods.',
-        es: 'Los code batches debían ser lo bastante flexibles para que cualquiera pudiera armar uno sin tener cerca a unx programadorx. El editor solo ofrece las operaciones que permite cada tipo de dato, y tiene dos modos: redes sociales y atención a jugadorxs usan el simple, donde solo llenan los valores de un batch, mientras que QA y lxs líderes de equipo usan el completo, donde eligen las variables y los métodos.',
+        en: 'Code batches had to be flexible enough that anyone could build one without a programmer around. The editor only offers the operations each data type allows, and it has two modes. In the full one, QA and the team leaders pick variables and methods. They can also curate a game’s variables and methods, giving each one a friendly name, an icon and a description, and those become ready-made actions like “Add Hard Currency” or “Reset Hard Currency”. In the simple one, social media and player support just pick an action and fill in its value.',
+        es: 'Los code batches debían ser lo bastante flexibles para que cualquiera pudiera armar uno sin tener cerca a unx programadorx. El editor solo ofrece las operaciones que permite cada tipo de dato, y tiene dos modos. En el completo, QA y lxs líderes de equipo eligen variables y métodos. También pueden curar las variables y los métodos de un juego, dándole a cada uno un nombre fácil de entender, un ícono y una descripción, y así se convierten en acciones listas para usar, como “Add Hard Currency” o “Reset Hard Currency”. En el simple, redes sociales y atención a jugadorxs solo eligen una acción y llenan su valor.',
       },
       visual: {
         diagram: 'table',
@@ -186,7 +186,7 @@ router.use('/pushNotifications', require('./pushNotifications'));
   ],
   tech: ['React.js', 'Node.js', 'Express', 'MySQL', 'Unity', 'Firebase Cloud Messaging', 'JWT'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'Alison', role: { en: 'UI/UX design', es: 'Diseño de UI/UX' } },
-    { name: 'Héctor', role: { en: 'Unity programming, database management', es: 'Programación en Unity, gestión de bases de datos' } },
+    { name: 'Alison Rivero', role: { en: 'UI/UX design', es: 'Diseño de UI/UX' } },
+    { name: 'Héctor Reyes', role: { en: 'Unity programming, database management', es: 'Programación en Unity, gestión de bases de datos' } },
   ],
 };
