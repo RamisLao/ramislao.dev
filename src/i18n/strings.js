@@ -29,11 +29,11 @@ export const strings = {
     'projects.games': 'Games & Tools',
     'projects.gamesIntro': 'Games, tools for game teams, and interactive work built with game engines.',
     'projects.beyond': 'Beyond Games',
-    'projects.beyondIntro': 'Platforms, apps and creative projects, from startups to communities.',
+    'projects.beyondIntro': 'Leading teams, shipping products for clients and building interactive work outside of games.',
     'card.open': 'Open details for {title}',
 
     'teaching.title': 'Teaching',
-    'teaching.intro': 'Twenty years of teaching, from game development and data science to interpersonal skills, English and music: more than 1,000 students at universities, bootcamps, schools and workshops.',
+    'teaching.intro': 'I’ve taught game development at university level: AI for games, technical art in Unity and engine programming in C++ at SAE Institute, plus talks and classes for Vancouver Film School. Over twenty years I’ve also taught data science, interpersonal skills, English and music to more than 1,000 students.',
 
     'about.title': 'About',
     'about.skills': 'What I’m good at',
@@ -130,11 +130,11 @@ export const strings = {
     'projects.games': 'Juegos y herramientas',
     'projects.gamesIntro': 'Juegos, herramientas para equipos de videojuegos y experiencias interactivas hechas con motores de videojuegos.',
     'projects.beyond': 'Más allá de los juegos',
-    'projects.beyondIntro': 'Plataformas, apps y proyectos creativos, de startups a comunidades.',
+    'projects.beyondIntro': 'Liderar equipos, entregar productos a clientes y crear trabajo interactivo fuera de los videojuegos.',
     'card.open': 'Ver detalles de {title}',
 
     'teaching.title': 'Docencia',
-    'teaching.intro': 'Veinte años enseñando, del desarrollo de videojuegos y la ciencia de datos a las habilidades interpersonales, el inglés y la música: más de 1000 estudiantes en universidades, bootcamps, escuelas y talleres.',
+    'teaching.intro': 'He enseñado desarrollo de videojuegos a nivel universitario: IA para videojuegos, arte técnico en Unity y programación de motores en C++ en SAE Institute, además de conferencias y clases para Vancouver Film School. En veinte años también he enseñado ciencia de datos, habilidades interpersonales, inglés y música a más de 1000 estudiantes.',
 
     'about.title': 'Sobre mí',
     'about.skills': 'Lo que mejor hago',

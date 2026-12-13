@@ -40,8 +40,8 @@
             <ul class="nav-links">
               <li><a href="#home" data-i18n="nav.home">Home</a></li>
               <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-              <li><a href="#teaching" data-i18n="nav.teaching">Teaching</a></li>
               <li><a href="#about" data-i18n="nav.about">About</a></li>
+              <li><a href="#teaching" data-i18n="nav.teaching">Teaching</a></li>
               <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
           </nav>
@@ -100,7 +100,7 @@
           <p class="results-count" data-count="games"></p>
           <div class="project-grid" data-grid="games"></div>
 
-          <header class="projects-head is-beyond" style="--c: var(--secondary)">
+          <header id="projects-beyond" class="projects-head is-beyond" style="--c: var(--secondary)">
             <div class="projects-title">
               <span class="section-shape shape-ring" aria-hidden="true"></span>
               <h2 data-i18n="projects.beyond">Beyond Games</h2>
@@ -112,20 +112,8 @@
         </div>
       </section>
 
-      <!-- ============ TEACHING ============ -->
-      <section id="teaching" class="section section-tint">
-        <div class="container">
-          <header class="section-head" style="--c: var(--primary)">
-            <span class="section-shape shape-half" aria-hidden="true"></span>
-            <h2 data-i18n="teaching.title">Teaching</h2>
-            <p data-i18n="teaching.intro"></p>
-          </header>
-          <ul class="teach-list" data-teaching></ul>
-        </div>
-      </section>
-
       <!-- ============ ABOUT ============ -->
-      <section id="about" class="section">
+      <section id="about" class="section section-tint">
         <div class="container">
           <div class="about-intro">
             <figure class="about-photo" data-about-photo></figure>
@@ -162,6 +150,18 @@
               <div class="background" data-background></div>
             </div>
           </details>
+        </div>
+      </section>
+
+      <!-- ============ TEACHING ============ -->
+      <section id="teaching" class="section">
+        <div class="container">
+          <header class="section-head" style="--c: var(--primary)">
+            <span class="section-shape shape-half" aria-hidden="true"></span>
+            <h2 data-i18n="teaching.title">Teaching</h2>
+            <p data-i18n="teaching.intro"></p>
+          </header>
+          <ul class="teach-list" data-teaching></ul>
         </div>
       </section>
 

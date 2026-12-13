@@ -60,7 +60,13 @@ export function initAbout(root) {
     bio.innerHTML = tr(about.bio)
       .split(/\n\s*\n/)
       // **words** become highlighted keywords
-      .map((p) => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`)
+      // [text](#section) becomes a link to that part of the page
+      .map(
+        (p) =>
+          `<p>${esc(p)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\[(.+?)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>')}</p>`
+      )
       .join('');
 
     skills.innerHTML = about.skills
@@ -79,7 +85,7 @@ export function initAbout(root) {
         (g) => `
         <div class="software-group">
           <h4>${esc(tr(g.group))}</h4>
-          <ul class="tag-list">${g.items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+          <ul class="tag-list">${g.items.map((item) => `<li>${esc(tr(item))}</li>`).join('')}</ul>
         </div>`
       )
       .join('');

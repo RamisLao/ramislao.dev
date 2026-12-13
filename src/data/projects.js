@@ -132,11 +132,11 @@ export const games = [
 ];
 
 export const beyond = [
-  'yanga-casting',
   'marakana-sports',
-  'simplifai',
   'the-room-holds-time',
+  'yanga-casting',
   'nectoma-community',
+  'simplifai',
   // 'nectoma-branding',
 ];
 

@@ -24,32 +24,6 @@
 
 export const teaching = [
   {
-    id: 'sae',
-    institution: 'SAE Institute',
-    subject: { en: 'Game development', es: 'Desarrollo de videojuegos' },
-    start: 2022,
-    media: [
-    ],
-    description: {
-      en: 'I designed the curricula, created the materials and content, and taught 3 university courses in SAE Institute’s Game Design and Programming department.',
-      es: 'Diseñé los planes de estudio, elaboré los materiales y contenidos, e impartí 3 asignaturas universitarias en el departamento de Diseño y Programación de Videojuegos de SAE Institute.',
-    },
-    topics: [
-      { en: 'AI for games', es: 'Inteligencia artificial para videojuegos' },
-      { en: 'Technical art in Unity', es: 'Arte técnico en Unity' },
-      { en: 'Game engine programming in C++', es: 'Programación de motores de videojuegos en C++' },
-    ],
-    highlights: [
-      {
-        en: '',
-        es: '',
-      },
-    ],
-    links: [
-      { label: { en: 'SAE website', es: 'Sitio de SAE' }, url: 'https://mexico.sae.edu/' },
-    ],
-  },
-  {
     id: 'vfs',
     institution: 'Vancouver Film School',
     subject: { en: 'Game development and ethical AI', es: 'Desarrollo de videojuegos e IA ética' },
@@ -79,6 +53,32 @@ export const teaching = [
     ],
     links: [
       { label: { en: 'VFS website', es: 'Sitio de VFS' }, url: 'https://vfs.edu/' },
+    ],
+  },
+  {
+    id: 'sae',
+    institution: 'SAE Institute',
+    subject: { en: 'Game development', es: 'Desarrollo de videojuegos' },
+    start: 2022,
+    media: [
+    ],
+    description: {
+      en: 'I designed the curricula, created the materials and content, and taught 3 university courses in SAE Institute’s Game Design and Programming department.',
+      es: 'Diseñé los planes de estudio, elaboré los materiales y contenidos, e impartí 3 asignaturas universitarias en el departamento de Diseño y Programación de Videojuegos de SAE Institute.',
+    },
+    topics: [
+      { en: 'AI for games', es: 'Inteligencia artificial para videojuegos' },
+      { en: 'Technical art in Unity', es: 'Arte técnico en Unity' },
+      { en: 'Game engine programming in C++', es: 'Programación de motores de videojuegos en C++' },
+    ],
+    highlights: [
+      {
+        en: '',
+        es: '',
+      },
+    ],
+    links: [
+      { label: { en: 'SAE website', es: 'Sitio de SAE' }, url: 'https://mexico.sae.edu/' },
     ],
   },
   {

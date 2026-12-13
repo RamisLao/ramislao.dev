@@ -1,8 +1,25 @@
 .about-intro {
   display: grid;
   grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
-  gap: clamp(32px, 6vw, 80px);
-  align-items: center;
+  column-gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+/* The title, bio and CV button sit in the right column as separate rows,
+   so the photo can start level with the bio instead of the title */
+.about-intro > div {
+  display: contents;
+}
+.about-intro .section-head {
+  grid-column: 2;
+  grid-row: 1;
+}
+.about-bio,
+.about-cv {
+  grid-column: 2;
+}
+.about-photo {
+  grid-column: 1;
+  grid-row: 2 / span 2;
 }
 
 /* Arch-shaped photo frame */
@@ -293,8 +310,18 @@
 @media (max-width: 760px) {
   .about-intro {
     grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+  /* One column: photo first, then the title and the bio */
+  .about-intro .section-head,
+  .about-bio,
+  .about-cv,
+  .about-photo {
+    grid-column: 1;
+    grid-row: auto;
   }
   .about-photo {
+    order: -1;
     max-width: 320px;
   }
 }
