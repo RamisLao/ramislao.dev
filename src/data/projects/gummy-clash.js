@@ -45,8 +45,8 @@ export default {
     es: 'Un juego de arena en 3D, multijugador local, en el que gomitas con físicas de ragdoll se disputan bayas en escenarios que cambian de forma en tiempo real.',
   },
   summary: {
-    en: 'I programmed most of the game: the **spreadsheet pipeline** we used to build all 25 levels, the system that **morphs any level into any other**, the **local multiplayer** for 2–4 players, every **tile type**, and the **scoring and powers**. I also composed **all the music**.',
-    es: 'Programé la mayor parte del juego: el **flujo desde hojas de cálculo** con el que construimos los 25 niveles, el sistema que **transforma cualquier nivel en cualquier otro**, el **multijugador local** para 2 a 4 personas, todos los **tipos de tile** y el **sistema de puntos y poderes**. También compuse **toda la música**.',
+    en: 'I programmed most of the game, including the **spreadsheet level pipeline**, the system that **morphs any level into any other** and the **local multiplayer**. I designed **how the levels work**, co-designed the **main loop** and **mechanics** with André and the team, and composed **all the music**.',
+    es: 'Programé la mayor parte del juego, incluido el **flujo de niveles desde hojas de cálculo**, el sistema que **transforma cualquier nivel en cualquier otro** y el **multijugador local**. Diseñé **cómo funcionan los niveles**, codiseñé el **ciclo principal** y las **mecánicas** con André y el equipo, y compuse **toda la música**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '5 people', es: '5 personas' },

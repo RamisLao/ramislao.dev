@@ -9,12 +9,15 @@ export default {
   palette: 'secondary',                          // colors from config.js, used when there's no cover
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
-  cover: '/media/projects/the-room-holds-time/main.jpg', // card image, 16:9
+  cover: 'main.jpg', // card image, 16:9
   preview: 'preview.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
-    { src: 'https://youtu.be/mbVAtLoXAUk', caption: { en: 'The full piece, performed live at Splendor, a musical laboratory in Amsterdam', es: 'La pieza completa, interpretada en vivo en Splendor, un laboratorio musical en Ámsterdam' } },
-    { src: 'https://youtu.be/nkBVrR3qonk', caption: { en: 'The animation with the MIDI audio we used as a guide during development', es: 'La animación con el audio MIDI que usamos como guía durante el desarrollo' } },
+    { src: 'live.mp4', caption: { en: 'Catchpenny Ensemble playing from the video score at Splendor Amsterdam', es: 'Catchpenny Ensemble tocando con la partitura en video en Splendor Ámsterdam' } },
+    { src: 'notes.mp4', caption: { en: 'Notes turn orange as they cross the playing line, one row each for flute, clarinet and double bass', es: 'Las notas se vuelven naranjas al cruzar la línea de ejecución, una fila para flauta, clarinete y contrabajo' } },
+    { src: 'eyes_open.mp4', caption: { en: 'The baby wakes up: a white ellipse opens like eyes over the starry sky of a nap', es: 'El bebé despierta: una elipse blanca se abre como unos ojos sobre el cielo estrellado de la siesta' } },
+    { src: 'free_section.mp4', caption: { en: 'A nappy change begins: the textured background marks a free section, played without a strict score', es: 'Empieza un cambio de pañal: el fondo texturizado marca una sección libre, que se toca sin una partitura estricta' } },
+    { src: 'sleep.mp4', caption: { en: 'Sleep: long, slow notes over a starry sky', es: 'El sueño: notas largas y lentas sobre un cielo estrellado' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -25,35 +28,83 @@ export default {
   // steam: 'https://store.steampowered.com/app/…',
   // itch: 'https://….itch.io/…',
   links: [
+    { label: { en: 'Watch the full performance', es: 'Ver la interpretación completa' }, url: 'https://youtu.be/mbVAtLoXAUk' },
+    { label: { en: 'The piece on Jimena’s website', es: 'La pieza en el sitio de Jimena' }, url: 'https://www.jimenamaldonado.com/works/the-room-holds-time/' },
+    { label: { en: 'How Jimena composed it', es: 'Cómo la compuso Jimena' }, url: 'https://www.jimenamaldonado.com/research/the-room-holds-time/' },
     { label: { en: 'View the code on GitHub', es: 'Ver el código en GitHub' }, url: 'https://github.com/RamisLao/The_Room_Holds_Time' },
   ],
 
   // ── Top of the side sheet ───────────────────────────────
   // pitch: ONE sentence, ~25 words: what the project is (your roles already show as chips above it)
   pitch: {
-    en: 'An animation made in p5.js to accompany and guide a piece of music about motherhood, written for piano, clarinet, flute, double bass and percussion.',
-    es: 'Una animación hecha en p5.js, diseñada para acompañar y guiar una pieza musical sobre la maternidad, compuesta para piano, clarinete, flauta, contrabajo y percusión.',
+    en: 'A video score for a piece of music about caring for a baby: notes fly across the screen like in a rhythm game, cueing the musicians as they play live.',
+    es: 'Una partitura en video para una pieza musical sobre cuidar a un bebé: las notas cruzan la pantalla como en un juego de ritmo y le marcan a lxs músicxs cuándo tocar en vivo.',
+  },
+  summary: {
+    en: 'I designed the **visuals** and built the **video score** in **p5.js**. It turns the piece’s **MIDI files** into notes that reach a **playing line** at the exact moment to play, over backgrounds that follow the baby’s day.',
+    es: 'Diseñé los **visuales** y programé la **partitura en video** en **p5.js**. Convierte los **archivos MIDI** de la pieza en notas que llegan a una **línea de ejecución** en el momento exacto de tocarlas, sobre fondos que siguen el día del bebé.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '2 people', es: '2 personas' },
-    platform: { en: '', es: '' },
-    format: { en: 'Animation · Live music', es: 'Animación · Música en vivo' },
-    status: { en: 'Premiered', es: 'Estrenada' },
-    impact: { en: 'Performed live in Amsterdam and The Hague', es: 'Interpretada en vivo en Ámsterdam y La Haya' },
+    platform: { en: 'Projection', es: 'Proyección' },
+    format: { en: 'Video score · Live music', es: 'Partitura en video · Música en vivo' },
+    status: { en: 'Premiered October 17, 2025', es: 'Estrenada el 17 de octubre de 2025' },
+    impact: { en: 'Played live by Catchpenny Ensemble at Splendor Amsterdam', es: 'Interpretada en vivo por Catchpenny Ensemble en Splendor Ámsterdam' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Jimena Maldonado is a Mexican composer. For her piece The Room Holds Time, which portrays a day in her life raising her baby, she wanted an animation the musicians could play in sync with. I built it in p5.js: it follows the exact tempo of the piece and acts as a steady guide, showing each musician when to come in and how long each note lasts. It also sets the mood, accompanying the music with emotions expressed visually.',
-    es: 'Jimena Maldonado es una compositora mexicana. Para su pieza The Room Holds Time, que retrata un día de su vida criando a su bebé, quería una animación que permitiera a lxs músicxs tocar en sincronía con ella. La desarrollé en p5.js: sigue el tempo exacto de la pieza y funciona como una guía estable para que cada músicx sepa cuándo entrar y cuánto dura cada nota. Además, aporta ambientación, acompañando la música con emociones expresadas de forma visual.',
+    en: 'Jimena Maldonado is a Mexican composer. The Room Holds Time turns an average day of caring for her baby, built from months of tracking feeds, naps and diaper changes, into 11 minutes of music for flute, clarinet, double bass, piano and percussion. She asked me for a video score: an animation projected behind the ensemble that tells the musicians when to play.\n\nCatchpenny Ensemble premiered it at Splendor Amsterdam on October 17, 2025. Jimena’s website has more about the piece and how she composed it.',
+    es: 'Jimena Maldonado es una compositora mexicana. The Room Holds Time convierte un día promedio de cuidar a su bebé, construido a partir de meses de registrar tomas, siestas y cambios de pañal, en 11 minutos de música para flauta, clarinete, contrabajo, piano y percusión. Me pidió una partitura en video: una animación proyectada detrás del ensamble que le indica a lxs músicxs cuándo tocar.\n\nCatchpenny Ensemble la estrenó en Splendor Ámsterdam el 17 de octubre de 2025. El sitio de Jimena tiene más información sobre la pieza y sobre cómo la compuso.',
   },
   highlights: [
     {
       type: 'decision',
-      title: { en: 'A procedural animation', es: 'Una animación procedural' },
+      title: { en: 'A rhythm game for musicians', es: 'Un juego de ritmo para músicxs' },
       text: {
-        en: 'The animation is generated procedurally. Since it had to work as a precise guide for every note, animating it by hand would have taken far too long. Instead, I generated a JSON file with the start and end times of each note and used p5.js to build the animations in real time from that data.',
-        es: 'La animación se genera de forma procedural. Como debía funcionar como una guía precisa para cada nota, animarla a mano habría tomado demasiado tiempo. Por eso generé un archivo JSON con los tiempos de inicio y fin de cada nota y, con p5.js, creé las animaciones en tiempo real a partir de esos datos.',
+        en: 'Each row is an instrument: flute, clarinet and double bass, from top to bottom. Notes travel from right to left and are played the moment they touch the white playing line, where they turn orange; their length shows how long to hold them. The green planet on the right pulses with the tempo, so piano and percussion can follow it.',
+        es: 'Cada fila es un instrumento: flauta, clarinete y contrabajo, de arriba abajo. Las notas viajan de derecha a izquierda y se tocan en el momento en que tocan la línea blanca de ejecución, donde se vuelven naranjas; su largo indica cuánto sostenerlas. El planeta verde de la derecha pulsa con el tempo, para que el piano y la percusión puedan seguirlo.',
+      },
+      visual: {
+        src: 'notes.mp4',
+        caption: { en: 'Every note reaches the line at the exact moment to play it', es: 'Cada nota llega a la línea en el momento exacto de tocarla' },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'From MIDI to the screen', es: 'Del MIDI a la pantalla' },
+      text: {
+        en: 'Animating 11 minutes of notes by hand would have taken far too long and could never be exact. My p5.js code converts the piece’s MIDI files into JSON with the start and end of every note, then draws each one in the right place and with the right length.',
+        es: 'Animar a mano 11 minutos de notas habría tomado demasiado tiempo y nunca habría sido exacto. Mi código en p5.js convierte los archivos MIDI de la pieza en un JSON con el inicio y el fin de cada nota, y luego dibuja cada una en el lugar correcto y con el largo correcto.',
+      },
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'MIDI', es: 'MIDI' }, text: { en: 'One file per instrument, from the score', es: 'Un archivo por instrumento, a partir de la partitura' } },
+          { title: { en: 'JSON', es: 'JSON' }, text: { en: 'The start and end of every note', es: 'El inicio y el fin de cada nota' } },
+          { title: { en: 'p5.js', es: 'p5.js' }, text: { en: 'Draws each note in its row, with its length', es: 'Dibuja cada nota en su fila, con su largo' } },
+          { title: { en: 'Video', es: 'Video' }, text: { en: 'Recorded in 4K and projected live', es: 'Grabado en 4K y proyectado en vivo' } },
+        ],
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Backgrounds that tell the baby’s day', es: 'Fondos que cuentan el día del bebé' },
+      text: {
+        en: 'A starry sky is the baby sleeping, and a white ellipse opening is the baby’s eyes after a nap. Textured backgrounds are nappy changes, free sections where the musicians play without a strict score. Navy is the baby feeding and awake.',
+        es: 'Un cielo estrellado es el bebé durmiendo, y una elipse blanca que se abre son sus ojos al despertar de la siesta. Los fondos texturizados son los cambios de pañal, secciones libres en las que lxs músicxs tocan sin una partitura estricta. El azul marino es el bebé comiendo y despierto.',
+      },
+      visual: {
+        src: 'eyes_open.mp4',
+        caption: { en: 'The baby’s eyes opening after a nap', es: 'Los ojos del bebé abriéndose después de la siesta' },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'A timer that doesn’t keep time', es: 'Un cronómetro que no lleva el tiempo' },
+      text: {
+        en: 'The timer at the top tells the musicians where they are in the piece, but on purpose it doesn’t march with the tempo. The mismatch adds some confusion, a way of talking about how hard it is to care for a child.',
+        es: 'El cronómetro de arriba le indica a lxs músicxs en qué parte de la pieza están, pero a propósito no avanza al ritmo del tempo. El desfase agrega algo de confusión, una forma de hablar de lo difícil que es cuidar a una criatura.',
       },
     },
     {
@@ -66,13 +117,15 @@ export default {
     },
   ],
   whatIDid: [
-    { en: 'A **musical analysis** of the piece to fully understand its structure', es: '**Análisis musical** de la pieza para comprender a fondo su estructura' },
-    { en: 'A **visual design** that reflects the narrative and **emotional weight** of the piece', es: '**Diseño visual** que refleja la narrativa y la **carga emocional** de la pieza' },
-    { en: 'An **animation** that clearly shows the **tempo**, each instrument’s entrances and the length of every note', es: '**Animación** que muestra con claridad el **tempo**, las entradas de cada instrumento y la duración de cada nota' },
-    { en: 'A high-resolution **final video**, projected while the piece is performed', es: '**Video final** en alta resolución, para proyectarse mientras se interpreta la pieza' },
+    { en: 'Analyzed the **music** to understand the piece’s structure', es: 'Analicé la **música** para comprender la estructura de la pieza' },
+    { en: 'Designed the **visual language**: a row per instrument, the **playing line**, the **pulsing planet** and a background for each part of the baby’s day', es: 'Diseñé el **lenguaje visual**: una fila por instrumento, la **línea de ejecución**, el **planeta que pulsa** y un fondo para cada parte del día del bebé' },
+    { en: 'Built the **MIDI-to-JSON** conversion and the **p5.js** animation that draws every note from it', es: 'Programé la conversión de **MIDI a JSON** y la animación en **p5.js** que dibuja cada nota a partir de ella' },
+    { en: 'A **rehearsal version** with a MIDI rendering of the score, for the musicians and for my own work', es: 'Una **versión de ensayo** con una interpretación MIDI de la partitura, para lxs músicxs y para mi propio trabajo' },
+    { en: 'The **4K final video**, projected behind the ensemble', es: 'El **video final en 4K**, proyectado detrás del ensamble' },
   ],
-  tech: ['p5.js'],                             // chips, e.g. ['Unity', 'C#', 'Blender']
+  tech: ['p5.js', 'JavaScript', 'MIDI'],       // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'Jimena Maldonado', role: { en: 'Music composition', es: 'Composición musical' } },
+    { name: 'Jimena Maldonado', role: { en: 'Composition', es: 'Composición' } },
+    { name: 'Catchpenny Ensemble', role: { en: 'Performance', es: 'Interpretación' } },
   ],
 };

@@ -47,8 +47,8 @@ export default {
     es: 'Un juego corto de horror psicológico en primera persona en el que despiertas en cautiverio en un departamento desconocido.',
   },
   summary: {
-    en: 'I led the project and programmed most of the game: the **interaction system**, the **doors and drawers** you drag with the mouse, the **inspection view**, the **inventory**, and the **damage system** that makes every machine you turn off hurt you. It was also the first game built on our packages **Noys Save** and **Noys Comms**.',
-    es: 'Dirigí el proyecto y programé la mayor parte del juego: el **sistema de interacción**, las **puertas y cajones** que arrastras con el mouse, la **vista de inspección**, el **inventario** y el **sistema de daño** que hace que cada máquina que apagas te lastime. También fue el primer juego hecho con nuestros paquetes **Noys Save** y **Noys Comms**.',
+    en: 'I led the project and programmed most of the game: the **interaction system**, the **inspection view**, the **inventory** and the **damage system** that makes every machine you turn off hurt you. I also designed the **narrative** and the **mechanics** with Rafa.',
+    es: 'Dirigí el proyecto y programé la mayor parte del juego: el **sistema de interacción**, la **vista de inspección**, el **inventario** y el **sistema de daño** que hace que cada máquina que apagas te lastime. También diseñé la **narrativa** y las **mecánicas** junto con Rafa.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people', es: '3 personas' },

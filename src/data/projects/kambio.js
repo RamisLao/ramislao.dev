@@ -40,8 +40,8 @@ export default {
     es: 'Un configurador de viviendas en Unreal Engine 5 donde lxs clientes recorren una casa en tiempo real y la hacen suya, y las nuevas viviendas se agregan sin código.',
   },
   summary: {
-    en: 'I led a team of three and built the whole app in **Unreal Engine 5** with **Blueprints**: a **data-driven configurator** where a new home is set up with **no code**, a **UI that builds itself** from Data Assets, the **cameras** behind configuring, exploring and the screensaver, and **Pixel Streaming** so it runs on **any device**.',
-    es: 'Coordiné a un equipo de tres personas y construí toda la aplicación en **Unreal Engine 5** con **Blueprints**: un **configurador basado en datos** en el que una nueva vivienda se configura **sin código**, una **interfaz que se construye sola** a partir de Data Assets, las **cámaras** detrás de la configuración, la exploración y el protector de pantalla, y **Pixel Streaming** para usarla desde **cualquier dispositivo**.',
+    en: 'I led a team of three and built the whole app in **Unreal Engine 5** with **Blueprints**: a **data-driven configurator** where a new home is set up with **no code**, a **UI that builds itself** from Data Assets, and **Pixel Streaming** so it runs on **any device**.',
+    es: 'Coordiné a un equipo de tres personas y construí toda la aplicación en **Unreal Engine 5** con **Blueprints**: un **configurador basado en datos** en el que una nueva vivienda se configura **sin código**, una **interfaz que se construye sola** a partir de Data Assets, y **Pixel Streaming** para usarla desde **cualquier dispositivo**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people', es: '3 personas' },

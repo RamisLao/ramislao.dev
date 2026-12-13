@@ -1,7 +1,7 @@
 import { t, tr } from '../i18n/index.js';
 import { esc, yearsLabel, accentOf, orgInfo, orgOf, orgName, orgLabel } from '../utils/dom.js';
 import { projectTypes, roleLabels, typeDot } from '../data/taxonomy.js';
-import { section, pitchBlock, summaryBlock, factsBlock, textBlock, codeBlock, listBlock, highlightsBlock, creditsBlock, techBlock, tagList, galleryHTML, mountGallery } from './parts.js';
+import { section, pitchBlock, summaryBlock, factsBlock, textBlock, codeBlock, listBlock, highlightsBlock, creditsBlock, techBlock, galleryHTML, mountGallery } from './parts.js';
 
 /** Each project's own image folder: plain filenames in cover/media are looked up here. */
 export const projectFolder = (p) => `/media/projects/${p.id}/`;
@@ -65,7 +65,7 @@ function linkButtons(p) {
 
 /**
  * Side-sheet content for a project. Section order is set here:
- * title → badges → role chips → pitch → my role → gallery → key facts → links → what I did → highlights → code example → about the project → tools & tech → credits
+ * badges → title → pitch → my role (role chips + summary) → gallery → key facts → links → what I did → highlights → code example → about the project → tools & tech → credits
  * (everything is always visible; nothing is folded)
  */
 export function projectSheet(p) {
@@ -83,9 +83,8 @@ export function projectSheet(p) {
           ${badges ? `<div class="sheet-badges">${badges}</div>` : ''}
         </div>
         <h2 id="sheet-title">${esc(p.title)}</h2>
-        ${tagList(roleLabels(p.roles).map((r) => tr(r)))}
         ${pitchBlock(p.pitch)}
-        ${summaryBlock(p.summary)}
+        ${summaryBlock(p.summary, roleLabels(p.roles).map((r) => tr(r)))}
       </header>
       ${galleryHTML(media, { seed: p.id, palette: p.palette, base })}
       ${factsBlock(p.facts)}

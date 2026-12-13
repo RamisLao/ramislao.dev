@@ -40,8 +40,8 @@ export default {
     es: 'Una app gamificada para iPhone en la que jugadorxs de futbol superaban retos físicos y mentales medidos con visión por computadora, competían en un ranking global y mostraban su talento a scouts.',
   },
   summary: {
-    en: 'As **CTO** of a five-person remote startup, I built the **iPhone app** in **Swift**, its **Node.js backend** on Google Cloud, and **all three challenges**, from the camera setup to the results. With our head of machine learning, I moved **pose estimation onto the phone** and trained a **soccer ball detector** on data we collected ourselves.',
-    es: 'Como **CTO** de una startup remota de cinco personas, construí la **app para iPhone** en **Swift**, su **backend en Node.js** sobre Google Cloud y **los tres retos**, desde la preparación de la cámara hasta los resultados. Junto con la persona a cargo de machine learning, llevé la **estimación de pose al teléfono** y entrené un **detector de balones de futbol** con datos que recabamos nosotrxs.',
+    en: 'As **CTO** of a five-person remote startup, I built the **iPhone app** in **Swift**, its **Node.js backend** and **all three challenges**, and moved **pose estimation onto the phone** with our machine learning lead. I also designed the **wireframes** and turned a reaction-time test into a **soccer game**.',
+    es: 'Como **CTO** de una startup remota de cinco personas, construí la **app para iPhone** en **Swift**, su **backend en Node.js** y **los tres retos**, y llevé la **estimación de pose al teléfono** junto con la persona a cargo de machine learning. También diseñé los **wireframes** y convertí una prueba de tiempo de reacción en un **juego de futbol**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '5 people · remote, Mexico and the US', es: '5 personas · remoto, México y EE. UU.' },

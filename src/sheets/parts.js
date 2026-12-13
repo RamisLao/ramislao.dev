@@ -126,10 +126,14 @@ export function pitchBlock(pitch) {
   return text ? `<p class="sheet-pitch">${esc(text)}</p>` : '';
 }
 
-/** "My role" in one or two sentences, under the pitch: what a reviewer should remember. **words** turn bold. */
-export function summaryBlock(summary) {
+/**
+ * "My role", under the pitch: the role chips, then one or two sentences that cover each of them
+ * (what a reviewer should remember). **words** turn bold. Shows whichever of the two exists.
+ */
+export function summaryBlock(summary, roles = []) {
   const text = tr(summary);
-  return text ? `<p class="sheet-summary"><span class="sheet-summary-label">${esc(t('sheet.summary'))}</span> ${withBold(text)}</p>` : '';
+  if (!text && !roles.length) return '';
+  return `<div class="sheet-summary"><p class="sheet-summary-label">${esc(t('sheet.summary'))}</p>${roles.length ? tagList(roles) : ''}${text ? `<p class="sheet-summary-text">${withBold(text)}</p>` : ''}</div>`;
 }
 
 /** Key facts at a glance: { team: …, platform: …, … } → small labelled tiles (unknown keys are skipped). */
@@ -265,8 +269,13 @@ function loopVideoHTML(m) {
   return `<video src="${esc(m.src)}" ${play} muted loop playsinline preload="auto" ${label}></video>`;
 }
 
-function frameHTML(m) {
-  const ratio = m.ratio ? `style="--r:${m.ratio.toFixed(4)}"` : '';
+/**
+ * The frame for one media item. `known` is a shape already measured for it (from its
+ * thumbnail or an earlier visit), so the frame starts at the right size instead of 16:9.
+ */
+function frameHTML(m, known) {
+  const r = m.ratio || known;
+  const ratio = r ? `style="--r:${r.toFixed(4)}"` : '';
   const loading = (m.type === 'image' || m.type === 'loop') && !m.ratio ? ' is-loading' : '';
   let inner;
   if (m.type === 'loop') {
@@ -359,14 +368,17 @@ function fullThumbHTML(m) {
   return `<img src="${esc(m.src)}" alt="" loading="lazy">`;
 }
 
-/** When an image or video loads, set its frame / thumbnail to the file's real shape. */
-function fitToMedia(el, target) {
+/** When an image or video loads, set its frame / thumbnail to the file's real shape (and report it). */
+function fitToMedia(el, target, onRatio) {
   if (!el) return;
   const isVideo = el.tagName === 'VIDEO';
   const apply = () => {
     const w = isVideo ? el.videoWidth : el.naturalWidth;
     const h = isVideo ? el.videoHeight : el.naturalHeight;
-    if (w && h) target.style.setProperty('--r', (w / h).toFixed(4));
+    if (w && h) {
+      target.style.setProperty('--r', (w / h).toFixed(4));
+      onRatio?.(w / h);
+    }
     target.classList.remove('is-loading');
   };
   const ready = isVideo ? el.readyState >= 1 : el.complete;
@@ -406,10 +418,10 @@ const EXPAND_ICON =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 
 /** Fit a freshly rendered frame to its file's shape (or scale an Instagram embed). */
-function fitFrame(frame) {
+function fitFrame(frame, onRatio) {
   if (frame?.dataset.kind === 'instagram') return fitInstagram(frame);
   const el = frame?.querySelector('img, video');
-  if (el && frame.classList.contains('is-loading')) fitToMedia(el, frame);
+  if (el && frame.classList.contains('is-loading')) fitToMedia(el, frame, onRatio);
 }
 
 export function mountGallery(container, rawMedia, base) {
@@ -420,6 +432,16 @@ export function mountGallery(container, rawMedia, base) {
   const captionEl = container.querySelector('.gallery-caption');
   const anyCaption = media.some((m) => tr(m.caption));
   let index = 0;
+
+  // Each item's shape, once known (from its thumbnail or from showing it), so a frame
+  // is built at its final size instead of starting at 16:9 and resizing when the file loads
+  const ratios = media.map((m) => m.ratio || null);
+  const knownRatio = (i) => {
+    if (ratios[i]) return ratios[i];
+    const fromThumb = parseFloat(thumbs[i]?.style.getPropertyValue('--r'));
+    return fromThumb > 0 ? fromThumb : null;
+  };
+  const remember = (i) => (r) => (ratios[i] = r);
 
   // Keep the caption as tall as the longest one in this gallery, so switching items
   // never moves the thumbnails. Re-measured when the width changes (and once fonts load).
@@ -449,7 +471,7 @@ export function mountGallery(container, rawMedia, base) {
   // Show item i in the sheet's stage, with the fullscreen button in its corner
   const showInSheet = (i) => {
     index = i;
-    stage.innerHTML = frameHTML(media[i]);
+    stage.innerHTML = frameHTML(media[i], knownRatio(i));
     if (captionEl) {
       captionEl.textContent = tr(media[i].caption);
       captionEl.hidden = !anyCaption; // an item without a caption keeps the space, so nothing jumps
@@ -459,7 +481,7 @@ export function mountGallery(container, rawMedia, base) {
       'beforeend',
       `<button type="button" class="media-expand" aria-label="${esc(t('sheet.fullscreen'))}" title="${esc(t('sheet.fullscreen'))}">${EXPAND_ICON}</button>`
     );
-    fitFrame(frame);
+    fitFrame(frame, remember(i));
     thumbs.forEach((b) => b.classList.toggle('active', Number(b.dataset.media) === i));
   };
   showInSheet(0);
@@ -475,11 +497,11 @@ export function mountGallery(container, rawMedia, base) {
       'error',
       () => {
         btn.innerHTML = fullThumbHTML(m);
-        if (!m.ratio) fitToMedia(btn.querySelector('img, video'), btn);
+        if (!m.ratio) fitToMedia(btn.querySelector('img, video'), btn, (r) => (ratios[i] ||= r));
       },
       { once: true }
     );
-    if ((m.type === 'image' || m.type === 'loop') && !m.ratio) fitToMedia(btn.querySelector('img, video'), btn);
+    if ((m.type === 'image' || m.type === 'loop') && !m.ratio) fitToMedia(btn.querySelector('img, video'), btn, (r) => (ratios[i] ||= r));
     btn.addEventListener('click', () => showInSheet(i));
   });
 
@@ -492,8 +514,8 @@ export function mountGallery(container, rawMedia, base) {
       count: media.length,
       index,
       render: (i, lbStage) => {
-        lbStage.innerHTML = frameHTML(media[i]);
-        fitFrame(lbStage.querySelector('.media-frame'));
+        lbStage.innerHTML = frameHTML(media[i], knownRatio(i));
+        fitFrame(lbStage.querySelector('.media-frame'), remember(i));
       },
       caption: (i) => tr(media[i].caption),
       onChange: (i) => (lastSeen = i),

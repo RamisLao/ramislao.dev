@@ -45,8 +45,8 @@ export default {
     es: 'Una plataforma web para gestionar proyectos de casting, desde la creación de convocatorias hasta la generación de entregables para clientes.',
   },
   summary: {
-    en: 'With a team of three, we built Wayob in six months to replace the tool Yanga Casting had used for years. I ran the **client research**, designed the **user flows** for five roles, the **wireframes**, the **branding** and **every screen**, planned the **sprints**, designed the **database**, fine-tuned the UI in **CSS** and reworked parts of the **React** frontend.',
-    es: 'Con un equipo de tres personas, construimos Wayob en seis meses para reemplazar la herramienta que Yanga Casting llevaba años usando. Realicé la **investigación con el cliente**, diseñé los **flujos de usuario** de cinco roles, los **wireframes**, el **branding** y **todas las vistas**, planeé los **sprints**, diseñé la **base de datos**, pulí la interfaz en **CSS** y rehíce partes del frontend en **React**.',
+    en: 'In a team of three, we built Wayob in six months. I ran the **client research**, designed the **user flows**, the **branding** and **every screen**, planned the **sprints**, designed the **database** and reworked parts of the **React** frontend.',
+    es: 'En un equipo de tres personas, construimos Wayob en seis meses. Realicé la **investigación con el cliente**, diseñé los **flujos de usuario**, el **branding** y **todas las vistas**, planeé los **sprints**, diseñé la **base de datos** y rehíce partes del frontend en **React**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people · 6 months', es: '3 personas · 6 meses' },

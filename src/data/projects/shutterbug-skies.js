@@ -43,8 +43,8 @@ export default {
   },
   // summary: "My role" in 1–2 sentences, ~35 words. Many reviewers only read this, so name the strongest work. **bold** works.
   summary: {
-    en: 'I lead programming and technical design, and I run the 6-person team. I set up the **architecture**, wrote most of the **core systems**, designed the **economy model**, built **Noys Data** (a Google Sheets-to-Unity tool) and coded the **custom desktop window**.',
-    es: 'Lidero la programación y el diseño técnico, y dirijo al equipo de 6 personas. Definí la **arquitectura**, programé la mayoría de los **sistemas base**, diseñé el **modelo económico**, creé **Noys Data** (una herramienta de Google Sheets a Unity) y desarrollé la **ventana de escritorio**.',
+    en: 'I lead programming and technical design, and I run the 6-person team. I set up the **architecture**, wrote most of the **core systems**, designed the **economy model**, built **Noys Data** (a Google Sheets-to-Unity tool) and coded the **custom desktop window**. I also designed most of the **UI** and directed the **art**.',
+    es: 'Lidero la programación y el diseño técnico, y dirijo al equipo de 6 personas. Definí la **arquitectura**, programé la mayoría de los **sistemas base**, diseñé el **modelo económico**, creé **Noys Data** (una herramienta de Google Sheets a Unity) y desarrollé la **ventana de escritorio**. También diseñé la mayor parte de la **interfaz** y dirigí el **arte**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '6 people', es: '6 personas' },

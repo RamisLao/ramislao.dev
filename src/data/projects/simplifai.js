@@ -37,8 +37,8 @@ export default {
     es: 'Una aplicación web que permitía a pequeñas y medianas empresas entrenar redes neuronales y hacer predicciones con solo subir una hoja de cálculo, sin escribir código.',
   },
   summary: {
-    en: 'I designed the **UI/UX** and built the **entire frontend** in **HTML, CSS and jQuery**, including **live D3.js charts** that show every network as it trains, updated through **websockets**.',
-    es: 'Diseñé la **UI/UX** y construí **todo el frontend** en **HTML, CSS y jQuery**, incluidas **gráficas en vivo con D3.js** que muestran cada red mientras se entrena, actualizadas con **websockets**.',
+    en: 'I designed the **UI/UX** and the **visual style**, and built the **entire frontend** in **HTML, CSS and jQuery**, including **live D3.js charts** that show every network as it trains, updated through **websockets**.',
+    es: 'Diseñé la **UI/UX** y el **estilo visual**, y construí **todo el frontend** en **HTML, CSS y jQuery**, incluidas **gráficas en vivo con D3.js** que muestran cada red mientras se entrena, actualizadas con **websockets**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '2 people', es: '2 personas' },
@@ -109,7 +109,7 @@ export default {
     },
   ],
   whatIDid: [
-    { en: 'Designed the **UI/UX** of the whole app, from the upload to the predictions', es: 'Diseñé la **UI/UX** de toda la app, desde la subida del archivo hasta las predicciones' },
+    { en: 'Designed the **UI/UX** and **visual style** of the whole app, from the upload to the predictions', es: 'Diseñé la **UI/UX** y el **estilo visual** de toda la app, desde la subida del archivo hasta las predicciones' },
     { en: 'Built the **entire frontend** in **HTML**, **CSS** and **jQuery**', es: 'Construí **todo el frontend** en **HTML**, **CSS** y **jQuery**' },
     { en: 'Drew **live D3.js charts** of every network’s **training**, updated through **websockets**', es: 'Dibujé **gráficas en vivo con D3.js** del **entrenamiento** de cada red, actualizadas con **websockets**' },
     { en: 'Built the **API calls** to retrieve saved models and **run predictions** on new data', es: 'Construí las **llamadas a la API** para recuperar modelos guardados y **hacer predicciones** con datos nuevos' },
