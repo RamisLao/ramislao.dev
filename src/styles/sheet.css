@@ -68,10 +68,11 @@
   margin-bottom: 28px;
   padding-right: 56px;
 }
+/* Small uppercase labels (this kicker, "My role", fact names, highlight types) all share one style */
 .sheet-kicker {
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -172,7 +173,7 @@
   border-radius: 10px;
   background: color-mix(in srgb, var(--ink) 6%, transparent);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .tech-list li::before {
   content: '';
@@ -347,7 +348,7 @@
   margin: 10px auto 0;
   max-width: 60ch;
   text-align: center;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--ink-soft);
 }
@@ -421,12 +422,12 @@
 
 /* ---------- Content sections ---------- */
 .sheet-section {
-  padding: 24px 0;
+  padding: 32px 0;
   border-top: 1px solid var(--line);
 }
 .sheet-section h3 {
-  font-size: 1.25rem;
-  margin-bottom: 12px;
+  font-size: 1.45rem;
+  margin-bottom: 16px;
 }
 .sheet-section p + p {
   margin-top: 12px;
@@ -492,7 +493,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 0 24px;
+  margin: 0 0 28px;
 }
 .fact {
   flex: 1 1 150px;
@@ -503,7 +504,7 @@
 .fact dt {
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -586,7 +587,7 @@
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   column-gap: 16px;
-  padding-bottom: 22px;
+  padding-bottom: 32px;
 }
 .highlight:last-child {
   padding-bottom: 0;
@@ -639,9 +640,10 @@
 }
 .highlight-title {
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 4px;
+  line-height: 1.25;
+  margin-bottom: 6px;
 }
 .highlight-body p + p {
   margin-top: 10px;
@@ -669,8 +671,8 @@
   margin-bottom: 4px;
   color: var(--secondary);
   font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -688,7 +690,8 @@
 }
 .highlight-visual figcaption {
   margin-top: 6px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 
@@ -872,7 +875,10 @@
   display: flex;
   align-items: flex-start;
   padding: 6px 8px;
+  /* only top and left: right and bottom sit on the screen's own edge, which would look thicker there */
   border: 2px solid var(--ink);
+  border-right: 0;
+  border-bottom: 0;
   border-radius: 4px 0 0 0;
   line-height: 1.2;
 }
@@ -930,31 +936,36 @@
   color: var(--secondary);
   background: color-mix(in srgb, var(--secondary) 10%, var(--surface));
 }
+/* The first column labels each row */
 .dgm-table td:first-child {
-  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
-  font-size: 0.8rem;
+  font-weight: 700;
   white-space: nowrap;
 }
+/* …or, with mono: true, holds code (types, identifiers) */
+.dgm-table.is-mono td:first-child {
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+/* Toned cells: the background (and red text for drop) carries the meaning, so the weight stays regular */
 .dgm-table .dgm-keep {
-  font-weight: 700;
   background: color-mix(in srgb, var(--secondary) 12%, var(--surface));
 }
 .dgm-table .dgm-add {
-  font-weight: 700;
   background: var(--accent-soft);
 }
 .dgm-table .dgm-drop {
-  font-weight: 700;
   color: var(--primary);
   background: color-mix(in srgb, var(--primary) 8%, var(--surface));
 }
 @media (max-width: 640px) {
   .dgm-table {
     font-size: 0.78rem;
+    hyphens: auto; /* where the browser can, long words break instead of widening a narrow table */
   }
   .dgm-table th,
   .dgm-table td {
-    padding: 4px 6px;
+    padding: 4px 5px;
   }
   .dgm-table td:first-child {
     font-size: 0.74rem;
@@ -979,7 +990,7 @@
 }
 .dgm-map figcaption {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 0.875rem;
   text-align: center;
   color: var(--ink-soft, #6b5b55);
 }
@@ -1029,7 +1040,7 @@
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 12px;
+  font-size: 0.85rem;
 }
 .dgm-tile-legend li {
   display: flex;
@@ -1041,7 +1052,7 @@
 }
 .dgm-note {
   margin: 8px 0 0;
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--ink-soft, #6b5b55);
 }
 @media (max-width: 640px) {

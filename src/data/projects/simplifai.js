@@ -13,7 +13,10 @@ export default {
   preview: 'preview.mp4',                   // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
-    { src: 'https://www.youtube.com/watch?v=6FYEMpUmDBY', caption: { en: 'A walkthrough of the app', es: 'Un recorrido por la aplicación' } },
+    { src: 'train.mp4', caption: { en: 'Training, sped up: each line is one network’s loss as it learns', es: 'El entrenamiento, acelerado: cada línea es la pérdida de una red mientras aprende' } },
+    { src: 'upload_define.mp4', caption: { en: 'Uploading a spreadsheet and checking the columns and types the app detected', es: 'Subir una hoja de cálculo y revisar las columnas y los tipos que detectó la app' } },
+    { src: 'infer.mp4', caption: { en: 'Filling in new data and running a prediction', es: 'Llenar datos nuevos y hacer una predicción' } },
+    { src: 'model_ready.jpg', caption: { en: 'Each trained model gets an ID, to use it again later, through the API or from Google Sheets', es: 'Cada modelo entrenado recibe un ID para volver a usarlo después, con la API o desde Google Sheets' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -30,30 +33,88 @@ export default {
   // ── Top of the side sheet ───────────────────────────────
   // pitch: ONE sentence, ~25 words: what the project is (your roles already show as chips above it)
   pitch: {
-    en: 'A web app that let small and medium-sized businesses train neural networks and make predictions just by uploading a spreadsheet.',
-    es: 'Una aplicación web que permitía a pequeñas y medianas empresas entrenar redes neuronales y hacer predicciones con solo subir una hoja de cálculo.',
+    en: 'A web app that let small and medium-sized businesses train neural networks and make predictions just by uploading a spreadsheet, without writing any code.',
+    es: 'Una aplicación web que permitía a pequeñas y medianas empresas entrenar redes neuronales y hacer predicciones con solo subir una hoja de cálculo, sin escribir código.',
+  },
+  summary: {
+    en: 'I designed the **UI/UX** and built the **entire frontend** in **HTML, CSS and jQuery**, including **live D3.js charts** that show every network as it trains, updated through **websockets**.',
+    es: 'Diseñé la **UI/UX** y construí **todo el frontend** en **HTML, CSS y jQuery**, incluidas **gráficas en vivo con D3.js** que muestran cada red mientras se entrena, actualizadas con **websockets**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '2 people', es: '2 personas' },
     platform: 'Web',
     format: { en: 'Machine learning · No code', es: 'Machine learning · Sin código' },
-    status: { en: 'Completed · not in production', es: 'Terminado · no está en producción' },
+    status: { en: 'Working prototype · never launched', es: 'Prototipo funcional · nunca se lanzó' },
     impact: { en: '', es: '' },
   },
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Simple Predict was a web app with one very clear goal: to make neural networks and their predictive power accessible to people with no training in math or programming. It was built for small and medium-sized businesses that wanted to use that power to manage their inventory better, forecast sales, or model any other problem with dependent and independent variables.\n\nTo use it, you just uploaded an Excel or .csv file. The system automatically identified the variables and their data types, and then you chose which one or ones were dependent. From there, it automatically trained many neural networks with different architectures to find the best fit for your problem, and gave you an interface to make predictions on new data with the chosen network.',
-    es: 'Simple Predict era una aplicación web con un objetivo muy claro: hacer que las redes neuronales y su poder predictivo fueran accesibles para personas sin formación en matemáticas ni en programación. Estaba pensada para pequeñas y medianas empresas que quisieran aprovechar ese poder para gestionar mejor sus inventarios, predecir sus ventas o modelar cualquier otro problema con variables dependientes e independientes.\n\nPara usarla, bastaba con subir un archivo de Excel o .csv. El sistema identificaba automáticamente las variables y sus tipos de datos, y luego tú elegías cuál o cuáles eran las dependientes. A partir de ahí, entrenaba automáticamente muchas redes neuronales con arquitecturas distintas para encontrar la más adecuada para tu problema, y te daba una interfaz para hacer predicciones con datos nuevos usando la red elegida.',
+    en: 'SimplifAI was a startup that wanted to make neural networks accessible to small and medium-sized businesses, so they could forecast sales, manage their inventory or predict anything else in their data. Neural networks were becoming common, but using them meant knowing at least some Python or R. Simple Predict skipped the code: you uploaded a spreadsheet, it found a network architecture that worked for your data, and it gave you an interface to make predictions.\n\nAndrés Páez built the machine learning and the backend, and I built the frontend. We ran out of money and couldn’t find investors, so the project ended before it had any users.',
+    es: 'SimplifAI era una startup que quería hacer accesibles las redes neuronales para pequeñas y medianas empresas, para que pudieran predecir sus ventas, gestionar su inventario o predecir cualquier otra cosa en sus datos. Las redes neuronales empezaban a ser comunes, pero usarlas requería saber al menos un poco de Python o R. Simple Predict se saltaba el código: subías una hoja de cálculo, encontraba una arquitectura de red que funcionara con tus datos y te daba una interfaz para hacer predicciones.\n\nAndrés Páez construyó el machine learning y el backend, y yo construí el frontend. Nos quedamos sin dinero y no encontramos inversionistas, así que el proyecto terminó antes de tener usuarixs.',
   },
   highlights: [
-    { type: 'decision', title: { en: '', es: '' }, text: { en: 'I did the UI/UX design and built the entire frontend with HTML, CSS and jQuery. I also used D3.js to create charts that showed the neural networks’ training process and their predictive power.', es: 'Hice el diseño UI/UX e implementé todo el frontend con HTML, CSS y jQuery. También usé D3.js para crear gráficas que mostraban el proceso de entrenamiento de las redes neuronales y su poder predictivo.' } },
+    {
+      type: 'decision',
+      title: { en: 'Four steps, no code', es: 'Cuatro pasos, sin código' },
+      text: {
+        en: 'The app walks users through four steps, shown in a bar at the top of every screen. None of them asks for code or math.',
+        es: 'La app guía a lxs usuarixs por cuatro pasos, que se muestran en una barra arriba de cada pantalla. Ninguno pide código ni matemáticas.',
+      },
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'Upload', es: 'Subir' }, text: { en: 'An Excel or .csv file', es: 'Un archivo de Excel o .csv' } },
+          { title: { en: 'Define', es: 'Definir' }, text: { en: 'Check the columns and the types the app detected', es: 'Revisar las columnas y los tipos que detectó la app' } },
+          { title: { en: 'Train', es: 'Entrenar' }, text: { en: '20 networks with different architectures; the best one is kept', es: '20 redes con arquitecturas distintas; se queda la mejor' } },
+          { title: { en: 'Infer', es: 'Inferir' }, text: { en: 'Fill in new data and get a prediction', es: 'Llenar datos nuevos y obtener una predicción' } },
+        ],
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'The spreadsheet defines the problem', es: 'La hoja de cálculo define el problema' },
+      text: {
+        en: 'After the upload, the app shows every column it found and the data type it detected for each one. Users mark what they want to predict in the spreadsheet itself, by starting that column’s name with output_.',
+        es: 'Después de subir el archivo, la app muestra cada columna que encontró y el tipo de dato que detectó para cada una. Lxs usuarixs marcan lo que quieren predecir en la misma hoja de cálculo, haciendo que el nombre de esa columna empiece con output_.',
+      },
+      visual: {
+        src: 'upload_define.mp4',
+        caption: { en: 'From the upload to the detected columns and types', es: 'De la subida del archivo a las columnas y tipos detectados' },
+      },
+    },
+    {
+      type: 'challenge',
+      title: { en: 'Watching 20 networks learn', es: 'Ver aprender a 20 redes' },
+      text: {
+        en: 'The backend trains 20 networks with different architectures, one after another, and keeps the one with the lowest loss. I drew each network’s loss curve with D3.js while it trained, with the updates arriving through websockets. A progress bar counts how many models are left.',
+        es: 'El backend entrena 20 redes con arquitecturas distintas, una tras otra, y se queda con la de menor pérdida. Dibujé la curva de pérdida de cada red con D3.js mientras se entrenaba, con las actualizaciones llegando por websockets. Una barra de progreso cuenta cuántos modelos faltan.',
+      },
+      visual: {
+        src: 'train.mp4',
+        caption: { en: 'Five minutes of training, sped up', es: 'Cinco minutos de entrenamiento, acelerados' },
+      },
+    },
+    {
+      type: 'result',
+      title: { en: 'A model you can keep using', es: 'Un modelo que puedes seguir usando' },
+      text: {
+        en: 'Each trained model is saved with an ID. Users can retrieve it later to make predictions without training it again, or use it directly from Google Sheets. Andrés built the backend for this; I built the screens and the API calls from the frontend.',
+        es: 'Cada modelo entrenado se guarda con un ID. Lxs usuarixs pueden recuperarlo después para hacer predicciones sin volver a entrenarlo, o usarlo directamente desde Google Sheets. Andrés construyó el backend para esto; yo construí las pantallas y las llamadas a la API desde el frontend.',
+      },
+      visual: {
+        src: 'infer.mp4',
+        caption: { en: 'Filling in new data and running a prediction', es: 'Llenar datos nuevos y hacer una predicción' },
+      },
+    },
   ],
   whatIDid: [
-    { en: 'The app’s **entire frontend**, designed and built', es: 'Diseñé e implementé **todo el frontend** de la aplicación' },
-    { en: '**D3.js charts** that made the neural networks’ **training visible**', es: 'Creé **gráficas con D3.js** para hacer visible el **entrenamiento** de las redes neuronales' },
+    { en: 'Designed the **UI/UX** of the whole app, from the upload to the predictions', es: 'Diseñé la **UI/UX** de toda la app, desde la subida del archivo hasta las predicciones' },
+    { en: 'Built the **entire frontend** in **HTML**, **CSS** and **jQuery**', es: 'Construí **todo el frontend** en **HTML**, **CSS** y **jQuery**' },
+    { en: 'Drew **live D3.js charts** of every network’s **training**, updated through **websockets**', es: 'Dibujé **gráficas en vivo con D3.js** del **entrenamiento** de cada red, actualizadas con **websockets**' },
+    { en: 'Built the **API calls** to retrieve saved models and **run predictions** on new data', es: 'Construí las **llamadas a la API** para recuperar modelos guardados y **hacer predicciones** con datos nuevos' },
   ],
-  tech: ['HTML', 'CSS', 'jQuery', 'D3.js'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
+  tech: ['HTML', 'CSS', 'jQuery', 'D3.js', 'WebSockets'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'Andrés Páez', role: { en: 'Machine learning engineering, backend', es: 'Ingeniería de machine learning, backend' } },
   ],

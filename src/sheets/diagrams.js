@@ -16,8 +16,9 @@ import { esc } from '../utils/dom.js';
  *   { diagram: 'sizes', screen: [1920, 1080], base: [240, 144], scales: [{ factor: 2, label }, …], screenLabel }
  *       Windows drawn to scale in the corner of a screen.
  *
- *   { diagram: 'table', head: [label, …], rows: [[cell, …], …] }
+ *   { diagram: 'table', head: [label, …], rows: [[cell, …], …], mono: true }
  *       A plain table. A cell can be a label, or { v: label, tone: 'keep' | 'add' | 'drop' } to color it.
+ *       The first column labels each row (bold); mono: true shows it in the code font, for types or identifiers.
  *
  *   { diagram: 'grid', codes: true, grids: [{ label, rows: ['e0 s1 b4 …', …], from: 0 }, …], legend: [{ code, label }], note }
  *       Tile maps from a level spreadsheet. Each cell is a type letter and a height (b4 = type b, height 4);
@@ -73,10 +74,10 @@ function cell(c, tag) {
   return `<${tag}${tone}>${text(toned ? c.v : c)}</${tag}>`;
 }
 
-function table({ head = [], rows = [] }) {
+function table({ head = [], rows = [], mono = false }) {
   const thead = head.length ? `<thead><tr>${head.map((h) => cell(h, 'th')).join('')}</tr></thead>` : '';
   const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => cell(c, 'td')).join('')}</tr>`).join('')}</tbody>`;
-  return `<div class="dgm-table-scroll"><table class="dgm-table">${thead}${tbody}</table></div>`;
+  return `<div class="dgm-table-scroll"><table class="dgm-table${mono ? ' is-mono' : ''}">${thead}${tbody}</table></div>`;
 }
 
 function tile(code, same) {

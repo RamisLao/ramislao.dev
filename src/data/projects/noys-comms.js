@@ -127,6 +127,7 @@ public class ScoreKeeper : MonoBehaviour
       },
       visual: {
         diagram: 'table',
+        mono: true,
         head: [
           { en: 'You type', es: 'Escribes' },
           { en: 'It generates', es: 'Genera' },

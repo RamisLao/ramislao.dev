@@ -67,6 +67,7 @@ export default {
       },
       visual: {
         diagram: 'table',
+        mono: true,
         head: [
           { en: 'Data type', es: 'Tipo de dato' },
           { en: 'Operations the editor offers', es: 'Operaciones que ofrece el editor' },
