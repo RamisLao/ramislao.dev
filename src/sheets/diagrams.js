@@ -18,6 +18,11 @@ import { esc } from '../utils/dom.js';
  *
  *   { diagram: 'table', head: [label, …], rows: [[cell, …], …] }
  *       A plain table. A cell can be a label, or { v: label, tone: 'keep' | 'add' | 'drop' } to color it.
+ *
+ *   { diagram: 'grid', codes: true, grids: [{ label, rows: ['e0 s1 b4 …', …], from: 0 }, …], legend: [{ code, label }], note }
+ *       Tile maps from a level spreadsheet. Each cell is a type letter and a height (b4 = type b, height 4);
+ *       higher tiles are drawn darker. With `from`, cells equal to that grid fade out, so only the changes stand out.
+ *       `codes` prints each cell's code; without it the codes are still in the page, just hidden from view.
  */
 
 const text = (value) => esc(tr(value) ?? '');
@@ -74,7 +79,32 @@ function table({ head = [], rows = [] }) {
   return `<div class="dgm-table-scroll"><table class="dgm-table">${thead}${tbody}</table></div>`;
 }
 
-const KINDS = { flow, sheet, sizes, table };
+function tile(code, same) {
+  const m = /^([a-z])(\d)$/.exec(code ?? '');
+  const type = m ? m[1] : 'e';
+  const h = m ? Number(m[2]) : 0;
+  return `<span class="dgm-tile dgm-t-${type}${same ? ' is-same' : ''}" style="--h:${h}">${esc(code ?? '')}</span>`;
+}
+
+function grid({ grids = [], legend = [], note, codes = false }) {
+  const parsed = grids.map((g) => g.rows.map((r) => r.trim().split(/\s+/)));
+  const maps = grids
+    .map((g, i) => {
+      const base = Number.isInteger(g.from) ? parsed[g.from] : null;
+      const cols = Math.max(...parsed[i].map((r) => r.length));
+      const cells = parsed[i].flatMap((row, r) => row.map((c, k) => tile(c, base && base[r]?.[k] === c))).join('');
+      const map = `<figure class="dgm-map"><div class="dgm-tiles" style="--cols:${cols}">${cells}</div>${tr(g.label) ? `<figcaption>${text(g.label)}</figcaption>` : ''}</figure>`;
+      return i ? `<div class="dgm-arrow" aria-hidden="true">→</div>${map}` : map;
+    })
+    .join('');
+  const keys = legend.length
+    ? `<ul class="dgm-tile-legend">${legend.map((l) => `<li><span class="dgm-tile dgm-t-${esc(l.code)}" style="--h:1">${esc(l.code)}</span>${text(l.label)}</li>`).join('')}</ul>`
+    : '';
+  const foot = tr(note) ? `<p class="dgm-note">${text(note)}</p>` : '';
+  return `<div class="dgm-maps${codes ? ' show-codes' : ''}">${maps}</div>${keys}${foot}`;
+}
+
+const KINDS = { flow, sheet, sizes, table, grid };
 
 export function diagramHTML(visual) {
   const draw = KINDS[visual?.diagram];

@@ -14,7 +14,9 @@ export default {
   preview: 'preview.mp4',                   // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
+    { src: 'preview.mp4', caption: { en: 'A level morphing into the next one in the middle of a match', es: 'Un nivel transformándose en el siguiente en plena partida' } },
     { src: 'https://youtu.be/l6F9ZjVlYG0', caption: { en: 'A full playthrough', es: 'Una partida completa' } },
+    { src: 'spreadsheet_level.png', caption: { en: 'Hard level 3 in our level spreadsheet: each cell is a tile type and a height', es: 'El nivel difícil 3 en nuestra hoja de niveles: cada celda es un tipo de tile y una altura' } },
     { src: 'screenshot_1.jpg', caption: { en: 'The starting hub, which doubles as a tutorial', es: 'El hub inicial, que también funciona como tutorial' } },
     { src: 'screenshot_2.jpg', caption: { en: 'The start of a battle', es: 'El inicio de una batalla' } },
     { src: 'screenshot_3.jpg', caption: { en: 'A character in “rage” mode, which lets them steal berries from the others', es: 'Uno de los personajes en modo “rage”, con el que puede robarles bayas a otrxs' } },
@@ -40,8 +42,12 @@ export default {
     en: 'A local multiplayer 3D arena game where ragdoll gummies fight over berries on stages that change shape in real time.',
     es: 'Un juego de arena en 3D, multijugador local, en el que gomitas con físicas de ragdoll se disputan bayas en escenarios que cambian de forma en tiempo real.',
   },
+  summary: {
+    en: 'I programmed most of the game: the **spreadsheet pipeline** we used to build all 25 levels, the system that **morphs one level into the next**, the **local multiplayer** for 2–4 players, every **tile type**, and the **scoring and powers**. I also composed **all the music**.',
+    es: 'Programé la mayor parte del juego: el **flujo desde hojas de cálculo** con el que construimos los 25 niveles, el sistema que **transforma un nivel en el siguiente**, el **multijugador local** para 2 a 4 personas, todos los **tipos de tile** y el **sistema de puntos y poderes**. También compuse **toda la música**.',
+  },
   facts: {                                     // small tiles under the media; empty ones are hidden
-    team: { en: '4 people', es: '4 personas' },
+    team: { en: '5 people', es: '5 personas' },
     platform: 'PC (Windows) · itch.io',
     format: { en: '3D arena platformer · local multiplayer for 2–4', es: 'Plataformas y arena en 3D · multijugador local de 2 a 4' },
     status: { en: 'Released', es: 'Publicado' },
@@ -55,45 +61,119 @@ export default {
   },
   highlights: [
     {
-      type: 'challenge',
-      title: { en: 'Morphing levels', es: 'Niveles que se transforman' },
+      type: 'decision',
+      title: { en: 'Levels from a spreadsheet', es: 'Niveles desde una hoja de cálculo' },
       text: {
-        en: 'The biggest and most interesting challenge was building the system that morphs one level into another. The transition had to feel natural, look delicious and not interfere with the game’s physics. I made the tiles shared by the current level and the next one stay in place, and only the different ones transform, so the game keeps a certain stability while you play.',
-        es: 'El reto más grande e interesante fue implementar el sistema que transforma un nivel en otro. La transición debía sentirse natural, ser deliciosa a la vista y no interferir con la física del juego. Lo resolví haciendo que los tiles que comparten el nivel actual y el siguiente permanezcan en su lugar y solo se transformen los distintos; así, el juego conserva cierta estabilidad mientras juegas.',
+        en: 'We needed to design and test levels fast, so I built a pipeline where each level is a 9×13 block of cells in a spreadsheet. Each cell holds a tile type and a height: b3 is a bouncy tile at height 3, and e0 is a hole. The game builds the level from the sheet, so a change in the sheet was ready to play in Unity. We made 24 levels this way, in three difficulties, plus the lobby.',
+        es: 'Necesitábamos diseñar y probar niveles rápido, así que construí un flujo en el que cada nivel es un bloque de 9×13 celdas en una hoja de cálculo. Cada celda guarda un tipo de tile y una altura: b3 es un tile de rebote a altura 3, y e0 es un hueco. El juego construye el nivel desde la hoja, así que un cambio en la hoja quedaba listo para jugar en Unity. Así hicimos 24 niveles, en tres dificultades, más el lobby.',
       },
+      visual: {
+        diagram: 'grid',
+        codes: true,
+        grids: [{
+          label: { en: 'Easy level 1, cell by cell, as it is in the spreadsheet', es: 'El nivel fácil 1, celda por celda, como está en la hoja de cálculo' },
+          rows: [
+            'e0 e0 e0 y3 y3 y3 y3 b3 b3 b3 e0 e0 e0',
+            'e0 e0 y3 y2 y2 y2 b2 b2 b2 b2 b3 e0 e0',
+            'e0 y3 y2 y2 y1 y1 y1 b1 b1 b2 b2 b3 e0',
+            'y3 y2 y2 y1 y1 y1 b1 b1 b1 b1 b1 b2 b3',
+            'y3 s2 y2 s1 y1 s1 p1 t1 b1 t1 b1 t2 b3',
+            's3 s2 s2 s1 s1 s1 t1 t1 t1 t1 t1 t2 t3',
+            'e0 s3 s2 s2 s1 s1 s1 t1 t1 t2 t2 t3 e0',
+            'e0 e0 s3 s2 s2 s2 t2 t2 t2 t2 t3 e0 e0',
+            'e0 e0 e0 s3 s3 s3 s3 t3 t3 t3 e0 e0 e0',
+          ],
+        }],
+        legend: [
+          { code: 's', label: { en: 'Standard', es: 'Normal' } },
+          { code: 'b', label: { en: 'Bouncy', es: 'Rebote' } },
+          { code: 't', label: { en: 'Sticky', es: 'Pegajoso' } },
+          { code: 'y', label: { en: 'Slippery', es: 'Resbaloso' } },
+          { code: 'p', label: { en: 'Portal', es: 'Portal' } },
+          { code: 'd', label: { en: 'Damage', es: 'Daño' } },
+        ],
+        note: { en: 'Darker tiles are higher, from 1 to 4. Empty cells are holes.', es: 'Los tiles más oscuros están más altos, de 1 a 4. Las celdas vacías son huecos.' },
+      },
+    },
+    {
+      type: 'challenge',
+      title: { en: 'Levels that morph mid-match', es: 'Niveles que se transforman en plena partida' },
+      text: {
+        en: 'Every so often, the level turns into the next one while everyone keeps playing. The change had to look delicious and not break the physics, so only the tiles that differ between the two levels move or change type; the rest stay still under the players’ feet. The next level comes from a pool that moves from Easy to Hard as the match goes on, while berries and props spawn more and more often.',
+        es: 'Cada cierto tiempo, el nivel se convierte en el siguiente mientras todxs siguen jugando. El cambio tenía que verse delicioso y no romper la física, así que solo los tiles que cambian entre los dos niveles se mueven o cambian de tipo; el resto se queda quieto bajo lxs jugadorxs. El siguiente nivel sale de un grupo que pasa de Fácil a Difícil conforme avanza la partida, mientras las bayas y los objetos aparecen cada vez más seguido.',
+      },
+      visual: {
+        diagram: 'grid',
+        grids: [
+          {
+            label: { en: 'Easy level 8', es: 'Nivel fácil 8' },
+            rows: [
+              'e0 e0 e0 s1 s1 b1 b1 b1 s1 s1 e0 e0 e0',
+              'e0 e0 s1 s1 b1 s2 s2 s2 b1 s1 s1 e0 e0',
+              'e0 s1 s1 b1 s2 s2 b2 s2 s2 b1 s1 s1 e0',
+              's1 s1 b1 s2 s2 b2 s3 b2 s2 s2 b1 s1 s1',
+              'b1 b1 s2 s2 b2 s3 s3 s3 b2 s2 s2 b1 b1',
+              's4 s2 s2 b2 s3 s3 b3 s3 s3 b2 s2 s2 s4',
+              'e0 s4 b2 s3 s3 b3 s4 b3 s3 s3 b2 s4 e0',
+              'e0 e0 s4 s3 b3 s4 s4 s4 b3 s3 s4 e0 e0',
+              'e0 e0 e0 s4 s4 s4 s4 s4 s4 s4 e0 e0 e0',
+            ],
+          },
+          {
+            label: { en: 'Medium level 7: faded tiles stay in place', es: 'Nivel medio 7: los tiles tenues no se mueven' },
+            from: 0,
+            rows: [
+              'e0 e0 e0 s1 s1 s1 s1 s1 s1 s1 e0 e0 e0',
+              'e0 e0 s1 s1 s1 b2 b2 b2 s1 s1 s1 e0 e0',
+              'e0 s1 s1 s1 b2 b2 b2 b2 b2 s1 s1 s1 e0',
+              's1 s1 b2 b2 b2 b2 s3 b2 b2 b2 b2 s1 s1',
+              's4 b2 b2 b2 b2 s3 s3 s3 b2 b2 b2 b2 s4',
+              's4 s3 s3 s3 s3 s3 s3 s3 s3 s3 s3 s3 s4',
+              'e0 s4 s3 s3 s3 s3 s4 s3 s3 s3 s3 s4 e0',
+              'e0 e0 s4 s3 s3 s4 s4 s4 s3 s3 s4 e0 e0',
+              'e0 e0 e0 s4 s4 s4 s4 s4 s4 s4 e0 e0 e0',
+            ],
+          },
+        ],
+        legend: [
+          { code: 's', label: { en: 'Standard', es: 'Normal' } },
+          { code: 'b', label: { en: 'Bouncy', es: 'Rebote' } },
+        ],
+        note: { en: 'In this change, 52 of the 93 tiles stay where they are.', es: 'En este cambio, 52 de los 93 tiles se quedan donde están.' },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'A lobby you can play in', es: 'Un lobby en el que se puede jugar' },
+      text: {
+        en: 'I built the local multiplayer for 2 to 4 players, with controllers or keyboards. Players join in the lobby, which is our tutorial level: every tile type is there, so people learn how each one feels while they wait for the others.',
+        es: 'Programé el multijugador local para 2 a 4 personas, con controles o teclados. Lxs jugadorxs se unen en el lobby, que es nuestro nivel tutorial: ahí están todos los tipos de tile, así que aprenden cómo se siente cada uno mientras esperan a lxs demás.',
+      },
+      visual: { src: 'screenshot_1.jpg', caption: { en: 'The lobby, waiting for one more player', es: 'El lobby, esperando a una persona más' } },
     },
     {
       type: 'decision',
       title: { en: 'Ragdoll chaos', es: 'El caos del ragdoll' },
       text: {
-        en: 'We wanted a game that was really fun and absurd. That’s why we chose ragdoll physics, which add a certain amount of randomness to movements and attacks.',
-        es: 'Queríamos que el juego fuera muy divertido y absurdo. Por eso decidimos usar físicas de ragdoll, que añaden cierto grado de aleatoriedad a los movimientos y los ataques.',
-      },
-    },
-    {
-      type: 'decision',
-      title: { en: 'Levels from a spreadsheet', es: 'Niveles desde una hoja de cálculo' },
-      text: {
-        en: 'It was very important to make designing and testing new levels super easy, so we could iterate quickly. So I built a system to create the levels in Google Sheets and then simply test them in Unity.',
-        es: 'Era muy importante que diseñar y probar niveles nuevos fuera súper fácil, para iterar rápidamente. Por eso creé un sistema para diseñar los niveles en Google Sheets y después solo probarlos en Unity.',
+        en: 'We wanted the game to be funny and a little absurd, so the gummies are ragdolls, which make every move and hit a bit unpredictable. Yoshi and I built them together, working out each problem as it came up.',
+        es: 'Queríamos que el juego fuera divertido y un poco absurdo, así que las gomitas son ragdolls, que hacen cada movimiento y cada golpe un poco impredecible. Yoshi y yo las construimos juntxs, resolviendo cada problema conforme aparecía.',
       },
     },
   ],
   whatIDid: [
-    { en: 'Programmed **most of the game’s systems** in **Unity**', es: 'Programé **la mayoría de los sistemas** del juego en **Unity**' },
-    { en: 'Built a system that **morphs one level into another** in real time', es: 'Desarrollé un sistema que **transforma un nivel en otro** en tiempo real' },
-    { en: 'Created a **level-building tool** driven by **Google Sheets**', es: 'Creé una **herramienta para construir niveles** desde una hoja de cálculo de **Google Sheets**' },
-    { en: 'Implemented the characters’ **ragdoll physics**', es: 'Implementé las **físicas de ragdoll** de los personajes' },
-    { en: 'Programmed the **local multiplayer**', es: 'Programé el **multijugador local**' },
-    { en: 'Implemented the **scoring system** and the **special powers** you get by collecting candies', es: 'Implementé el **sistema de puntos** y los **poderes especiales** que se obtienen al recoger dulces' },
-    { en: 'Programmed the special **physical effects** of each **floor type**', es: 'Programé los **efectos físicos** especiales de cada **tipo de suelo**' },
-    { en: 'Composed **all of the game’s music**', es: 'Compuse **toda la música** del juego' },
-    { en: 'Integrated the **audio** into the game', es: 'Integré el **audio** en el juego' },
+    { en: 'Designed and built the **level pipeline**: levels drawn in a spreadsheet and built by the game', es: 'Diseñé y construí el **flujo de niveles**: niveles dibujados en una hoja de cálculo y construidos por el juego' },
+    { en: 'The **morph system** that turns one level into the next in real time, with a pool of levels that gets harder as the match goes on', es: 'El **sistema de transformación** que convierte un nivel en el siguiente en tiempo real, con un grupo de niveles que se vuelve más difícil conforme avanza la partida' },
+    { en: '**Local multiplayer** for 2–4 players with controllers or keyboards, and the lobby', es: 'El **multijugador local** para 2 a 4 personas con controles o teclados, y el lobby' },
+    { en: 'Every **tile type**: bouncy, sticky, slippery, portal, damage and random', es: 'Todos los **tipos de tile**: rebote, pegajoso, resbaloso, portal, daño y aleatorio' },
+    { en: 'The **scoring** and the **powers** you get from candies, like the rage mode that lets you steal berries', es: 'El **sistema de puntos** y los **poderes** que dan los dulces, como el modo rage que permite robar bayas' },
+    { en: 'Built the **ragdoll** gummies together with Yoshi', es: 'Construí las gomitas con **ragdoll** junto con Yoshi' },
+    { en: 'Composed **all of the game’s music** and integrated the **audio**', es: 'Compuse **toda la música** del juego e integré el **audio**' },
   ],
   tech: ['Unity', 'C#', 'Google Sheets'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'André Ruiz', role: { en: 'Project Manager / System Designer', es: 'Gestión del proyecto / Diseño de sistemas' } },
-    { name: 'Yoshimaro Ikeguchi', role: { en: 'Technical Artist / Level Designer', es: 'Arte técnico / Diseño de niveles' } },
+    { name: 'Yoshimaro Ikeguchi', role: { en: 'Programmer / Technical Artist / Level Designer', es: 'Programación / Arte técnico / Diseño de niveles' } },
     { name: 'Jimena Fernández', role: { en: 'Character Artist / Environment Artist', es: 'Arte de personajes / Arte de entornos' } },
+    { name: 'Braulio Perez', role: { en: 'Level Designer / Programmer / Artist', es: 'Diseño de niveles / Programación / Arte' } },
   ],
 };

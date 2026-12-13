@@ -36,7 +36,7 @@ export default {
   // steam: 'https://store.steampowered.com/app/…',
   itch: 'https://vfs-gdpg.itch.io/luna',
   links: [
-    // { label: { en: '…', es: '…' }, url: 'https://…' },
+    { label: { en: 'The package this approach became: Noys Comms', es: 'El paquete en el que se convirtió este enfoque: Noys Comms' }, url: 'https://github.com/Noys-Studio/Noys-Comms' },
   ],
 
   // ── Top of the side sheet ───────────────────────────────

@@ -26,6 +26,7 @@ export default {
   itch: 'https://ssaannttiibb.itch.io/buriti',
   links: [
     { label: { en: 'View the code on GitHub', es: 'Ver el código en GitHub' }, url: 'https://github.com/RamisLao/OffsiteGames_GameJamPlus' },
+    { label: { en: 'The package this approach became: Noys Comms', es: 'El paquete en el que se convirtió este enfoque: Noys Comms' }, url: 'https://github.com/Noys-Studio/Noys-Comms' },
   ],
 
   // ── Top of the side sheet ───────────────────────────────
