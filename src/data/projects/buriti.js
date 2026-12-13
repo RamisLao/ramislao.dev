@@ -38,6 +38,10 @@ export default {
     en: 'A 2D exploration and deck-building game made in 48 hours, where a forest spirit fights a curse to save a sacred grove of palm trees.',
     es: 'Un juego 2D de exploración y construcción de mazos hecho en 48 horas, en el que un espíritu del bosque combate una maldición para salvar un palmar sagrado.',
   },
+  summary: {
+    en: 'I was one of the two programmers and wrote most of the game: the **card game** (deck, hand, mana and the cards designers filled in), the **turn-based combat** with block and **five status effects**, the **enemies** that show their next move, and the flow that **joins exploring and fighting**. I also set up the **event channels** that let eight people work in one project.',
+    es: 'Fui unx de lxs dos programadorxs y escribí la mayor parte del juego: el **juego de cartas** (mazo, mano, maná y las cartas que llenaba el equipo de diseño), el **combate por turnos** con bloqueo y **cinco efectos de estado**, los **enemigos** que muestran su siguiente movimiento y el flujo que **une la exploración con las peleas**. También armé los **canales de eventos** que permitieron que ocho personas trabajaran en un mismo proyecto.',
+  },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '8 people', es: '8 personas' },
     platform: 'PC (Windows) · itch.io',
@@ -56,36 +60,145 @@ export default {
       type: 'decision',
       title: { en: 'Cards the designers could build', es: 'Cartas que el equipo de diseño podía crear' },
       text: {
-        en: 'Every card is a ScriptableObject that designers fill in from the Inspector: cost, damage, healing, block, card draw and status effects. With only 48 hours, this let our two designers create and balance cards on their own while we programmers kept building systems.',
-        es: 'Cada carta es un ScriptableObject que el equipo de diseño llena desde el Inspector: costo, daño, curación, bloqueo, robo de cartas y efectos de estado. Con solo 48 horas, esto permitió que nuestrxs dos diseñadorxs crearan y balancearan cartas por su cuenta mientras lxs programadorxs seguíamos construyendo sistemas.',
+        en: 'Every card is a ScriptableObject. Designers turn on what a card does (damage, healing, block, a status effect, drawing or discarding) and only then see the number to fill in. Enemy cards use the same asset, so our two designers made all 22 player cards and 17 enemy cards, and built four enemy decks, while we programmers kept building systems.',
+        es: 'Cada carta es un ScriptableObject. El equipo de diseño activa lo que hace una carta (daño, curación, bloqueo, un efecto de estado, robar o descartar) y solo entonces ve el número que hay que llenar. Las cartas de los enemigos usan el mismo asset, así que nuestrxs dos diseñadorxs hicieron las 22 cartas de lx jugadorx y las 17 de los enemigos, y armaron cuatro mazos de enemigos, mientras lxs programadorxs seguíamos construyendo sistemas.',
+      },
+      visual: {
+        code: {
+          en: `[CreateAssetMenu(menuName = "Deckbuilding/Card Data")]
+public class CardData : ScriptableObject
+{
+    public int ManaCost = 3;
+    public bool TargetsAll;
+    public bool AppliesToSelf;
+
+    public bool AppliesDamage;
+    [ShowIf("@this.AppliesDamage")]   // the amount only shows when it's on
+    public int DamageAmount = 3;
+
+    public bool AppliesExposed;
+    [ShowIf("@this.AppliesExposed")]
+    public int ExposedAmount = 1;
+
+    // …and the same for heal, block, sapling, stun,
+    // protected, absorb, draw and discard
+}`,
+          es: `[CreateAssetMenu(menuName = "Deckbuilding/Card Data")]
+public class CardData : ScriptableObject
+{
+    public int ManaCost = 3;
+    public bool TargetsAll;
+    public bool AppliesToSelf;
+
+    public bool AppliesDamage;
+    [ShowIf("@this.AppliesDamage")]   // la cantidad solo aparece si está activo
+    public int DamageAmount = 3;
+
+    public bool AppliesExposed;
+    [ShowIf("@this.AppliesExposed")]
+    public int ExposedAmount = 1;
+
+    // …y lo mismo para curación, bloqueo, retoño, aturdir,
+    // protegido, absorber, robar y descartar
+}`,
+        },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'How damage adds up', es: 'Cómo se suma el daño' },
+      text: {
+        en: 'Every hit goes through one function, so the effects work the same on Buriti and on enemies. Exposed or Protected changes the damage first: if a target has both, only the bigger one counts. Then block takes what it can before health goes down.',
+        es: 'Cada golpe pasa por una sola función, así que los efectos funcionan igual en Buriti y en los enemigos. Primero, Expuesto o Protegido cambian el daño: si un objetivo tiene los dos, solo cuenta el mayor. Después, el bloqueo absorbe lo que puede antes de que baje la salud.',
+      },
+      visual: {
+        diagram: 'table',
+        head: [
+          { en: 'Effect', es: 'Efecto' },
+          { en: 'What it does', es: 'Qué hace' },
+        ],
+        rows: [
+          [{ en: 'Block', es: 'Bloqueo' }, { en: 'Takes damage before health does, until it runs out', es: 'Recibe el daño antes que la salud, hasta que se acaba' }],
+          [{ en: 'Exposed', es: 'Expuesto' }, { en: '+25% damage taken per point; loses a point every turn', es: '+25% de daño recibido por punto; pierde un punto cada turno' }],
+          [{ en: 'Protected', es: 'Protegido' }, { en: '−25% damage taken per point; loses a point every turn', es: '−25% de daño recibido por punto; pierde un punto cada turno' }],
+          [{ en: 'Sapling', es: 'Retoño' }, { en: 'At the start of each turn, deals 1 damage per sapling, then one sapling goes away (3 saplings hit for 3, 2, then 1)', es: 'Al inicio de cada turno, hace 1 de daño por retoño y luego se va un retoño (3 retoños golpean por 3, 2 y luego 1)' }],
+          [{ en: 'Stun', es: 'Aturdir' }, { en: 'The enemy skips its next move', es: 'El enemigo se salta su siguiente movimiento' }],
+          [{ en: 'Absorb', es: 'Absorber' }, { en: 'Damages the target and heals the attacker by the same amount', es: 'Daña al objetivo y cura a quien ataca por la misma cantidad' }],
+        ],
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Enemies that show their move', es: 'Enemigos que muestran su movimiento' },
+      text: {
+        en: 'Enemies play cards too, from their own decks. At the start of your turn, each one draws a random card and shows its icons and numbers above its head, so you can plan around it. On their turn they play it, unless you stunned them.',
+        es: 'Los enemigos también juegan cartas, de sus propios mazos. Al inicio de tu turno, cada uno roba una carta al azar y muestra sus íconos y números sobre su cabeza, para que puedas planear en torno a eso. En su turno la juegan, a menos que los hayas aturdido.',
+      },
+      visual: {
+        src: 'three_enemies.mp4',
+        caption: { en: 'Each enemy shows the card it will play. Aiming a card turns the enemy under the mouse red', es: 'Cada enemigo muestra la carta que va a jugar. Al apuntar una carta, el enemigo bajo el mouse se pone rojo' },
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'Two ways to play a card', es: 'Dos formas de jugar una carta' },
+      text: {
+        en: 'A card aimed at one enemy draws a line from the card to your mouse, and the enemy under it turns red. A card that hits Buriti or every enemy is dragged instead. Letting go over your hand puts the card back, and a card you can’t pay for doesn’t move at all.',
+        es: 'Una carta que apunta a un enemigo dibuja una línea de la carta al mouse, y el enemigo debajo se pone rojo. Una carta que afecta a Buriti o a todos los enemigos se arrastra. Si la sueltas sobre tu mano, la carta regresa, y una carta que no puedes pagar ni siquiera se mueve.',
+      },
+      visual: {
+        src: 'card_attack.mp4',
+        caption: { en: 'Aiming a card at an enemy with the line', es: 'Apuntando una carta a un enemigo con la línea' },
+      },
+    },
+    {
+      type: 'challenge',
+      title: { en: 'From walking to fighting', es: 'De caminar a pelear' },
+      text: {
+        en: 'Exploring and the card battles were built separately, so I joined them: a fight takes control away from the player and gives it back when it ends. I also used events from fights to open locked rooms.',
+        es: 'La exploración y las batallas de cartas se hicieron por separado, así que yo las uní: una pelea le quita el control a lx jugadorx y se lo devuelve al terminar. También usé eventos de las peleas para abrir cuartos cerrados.',
+      },
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'Walk into a fight', es: 'Entrar a una pelea' }, text: { en: 'A trigger in the grove starts it.', es: 'Un trigger en el palmar la inicia.' } },
+          { title: { en: 'Get in place', es: 'Tomar posición' }, text: { en: 'The camera moves to the fight, and Buriti walks to its spot on its own.', es: 'La cámara se mueve a la pelea, y Buriti camina solo a su lugar.' } },
+          { title: { en: 'Card battle', es: 'Batalla de cartas' }, text: { en: 'Turns go back and forth until every enemy is dead.', es: 'Los turnos van y vienen hasta que muere el último enemigo.' } },
+          { title: { en: 'The grove heals', es: 'El palmar sana' }, text: { en: 'The palm trees linked to that fight turn green again.', es: 'Las palmeras ligadas a esa pelea vuelven a ponerse verdes.' } },
+          { title: { en: 'Pick a card', es: 'Elegir una carta' }, text: { en: 'You add one of three random cards to your deck, and you can walk again.', es: 'Agregas a tu mazo una de tres cartas al azar, y puedes volver a caminar.' } },
+        ],
       },
     },
     {
       type: 'challenge',
       title: { en: 'Eight people, one project', es: 'Ocho personas, un proyecto' },
       text: {
-        en: 'With eight people working in the same Unity project at once, systems had to stay independent. They talk through event channels and shared variables instead of direct references, an approach I later turned into Noys Comms, our system for connecting game systems in Unity.',
-        es: 'Con ocho personas trabajando al mismo tiempo en el mismo proyecto de Unity, los sistemas tenían que ser independientes. Se comunican mediante canales de eventos y variables compartidas en lugar de referencias directas, un enfoque que después convertí en Noys Comms, nuestro sistema para conectar los sistemas de un juego en Unity.',
+        en: 'With eight people in the same Unity project for 48 hours, systems couldn’t depend on each other. I set them up to talk through event channels (45 of them) and shared variables instead of direct references, and we each tested our part in our own test scene before it went into the game. I later turned this approach into Noys Comms, our system for connecting game systems in Unity.',
+        es: 'Con ocho personas en el mismo proyecto de Unity durante 48 horas, los sistemas no podían depender unos de otros. Hice que se comunicaran mediante canales de eventos (45 en total) y variables compartidas en lugar de referencias directas, y cada quien probaba su parte en su propia escena de prueba antes de meterla al juego. Después convertí este enfoque en Noys Comms, nuestro sistema para conectar los sistemas de un juego en Unity.',
       },
-    },
-    {
-      type: 'result',
-      title: { en: 'Second place', es: 'Segundo lugar' },
-      text: {
-        en: 'Buriti won second place in the regional phase of GameJamPlus 22/23.',
-        es: 'Buriti ganó el segundo lugar en la fase regional de la GameJamPlus 22/23.',
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'Turn manager', es: 'Gestor de turnos' }, text: { en: 'Only knows the order of a turn. It raises events and calls no one directly.', es: 'Solo conoce el orden de un turno. Lanza eventos y no llama a nadie directamente.' } },
+          { title: { en: 'Your turn starts', es: 'Empieza tu turno' }, text: { en: 'The hand draws 5 cards, mana refills, saplings hit, and enemies pick their move.', es: 'La mano roba 5 cartas, el maná se llena, los retoños golpean y los enemigos eligen su movimiento.' } },
+          { title: { en: 'You end the turn', es: 'Terminas el turno' }, text: { en: 'The hand is discarded, and Exposed and Protected lose a point.', es: 'La mano se descarta, y Expuesto y Protegido pierden un punto.' } },
+          { title: { en: 'Enemy turn', es: 'Turno enemigo' }, text: { en: 'Saplings hit the enemies, then each one plays its card.', es: 'Los retoños golpean a los enemigos y luego cada uno juega su carta.' } },
+          { title: { en: 'Fight ends', es: 'Termina la pelea' }, text: { en: 'When the last enemy dies, the grove heals and the card choice opens.', es: 'Cuando muere el último enemigo, el palmar sana y se abre la elección de carta.' } },
+        ],
       },
     },
   ],
   whatIDid: [
-    { en: 'Programmed the **deck-building**: the deck, hand, draw and discard piles, and mana', es: 'Programé la **construcción de mazos**: el mazo, la mano, las pilas de robo y descarte, y el maná' },
-    { en: 'Built the **turn-based combat**, with health, block and **five status effects**', es: 'Desarrollé el **combate por turnos**, con salud, bloqueo y **cinco efectos de estado**' },
-    { en: 'Made **data-driven cards** that designers could create without touching code', es: 'Hice **cartas basadas en datos** que el equipo de diseño podía crear sin tocar código' },
-    { en: 'Programmed the **enemy AI**: enemies play from their own decks and **show their intent** before acting', es: 'Programé la **IA de los enemigos**: juegan con sus propios mazos y **muestran su intención** antes de actuar' },
-    { en: 'Set up the **architecture** of event channels and shared variables that kept the systems independent', es: 'Armé la **arquitectura** de canales de eventos y variables compartidas que mantuvo independientes los sistemas' },
-    { en: 'Integrated the game’s **music and sound effects**', es: 'Integré la **música y los efectos de sonido** del juego' },
+    { en: 'Programmed the **deck-building**: the deck, hand, draw and discard piles, mana, and the deck viewer', es: 'Programé la **construcción de mazos**: el mazo, la mano, las pilas de robo y descarte, el maná y el visor del mazo' },
+    { en: 'Built the **turn-based combat**: turns, health, block and **five status effects** (Exposed, Protected, sapling, stun and absorb)', es: 'Desarrollé el **combate por turnos**: turnos, salud, bloqueo y **cinco efectos de estado** (Expuesto, Protegido, retoño, aturdir y absorber)' },
+    { en: 'Made **data-driven cards** that designers created in the Inspector, for Buriti and for every enemy', es: 'Hice **cartas basadas en datos** que el equipo de diseño creaba desde el Inspector, para Buriti y para cada enemigo' },
+    { en: 'Programmed the **enemies**: they play from their own decks and **show their next move**', es: 'Programé a los **enemigos**: juegan con sus propios mazos y **muestran su siguiente movimiento**' },
+    { en: '**Joined exploring and fighting**: the camera, Buriti walking to its spot, the grove turning green, and **picking one of three new cards** after each win', es: '**Uní la exploración con las peleas**: la cámara, Buriti caminando a su lugar, el palmar volviéndose verde y la **elección de una de tres cartas nuevas** después de cada victoria' },
+    { en: 'Made the **two ways to play a card**: an aim line for single targets and dragging for the rest', es: 'Hice las **dos formas de jugar una carta**: una línea para apuntar a un objetivo y arrastrar para lo demás' },
+    { en: 'Set up the **event channels and shared variables**, and the **test scenes** for deck-building and combat', es: 'Armé los **canales de eventos y las variables compartidas**, y las **escenas de prueba** de construcción de mazos y combate' },
+    { en: 'Hooked up the **music** and the **sound effects** of Buriti and the enemies', es: 'Conecté la **música** y los **efectos de sonido** de Buriti y los enemigos' },
   ],
-  tech: ['Unity', 'C#', 'Odin Inspector'],     // chips, e.g. ['Unity', 'C#', 'Blender']
+  tech: ['Unity', 'C#', 'URP', 'Cinemachine', 'Odin Inspector'],     // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'Santiago Bañuelos', role: { en: 'Design', es: 'Diseño' } },
     { name: 'David Klassen', role: { en: 'Design', es: 'Diseño' } },
