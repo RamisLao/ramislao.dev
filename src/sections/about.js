@@ -12,6 +12,7 @@ export function initAbout(root) {
   const bio = root.querySelector('[data-about-bio]');
   const skills = root.querySelector('[data-skills]');
   const software = root.querySelector('[data-software]');
+  const softwareCore = root.querySelector('[data-software-core]');
   const cv = root.querySelector('[data-about-cv]');
   const background = root.querySelector('[data-background]');
 
@@ -79,6 +80,8 @@ export function initAbout(root) {
         </li>`
       )
       .join('');
+
+    softwareCore.innerHTML = about.core.map((item) => `<li>${esc(tr(item))}</li>`).join('');
 
     software.innerHTML = about.software
       .map(

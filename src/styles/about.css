@@ -185,13 +185,38 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 28px 40px;
 }
-.software-group h4 {
+.software-label {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
   margin-bottom: 12px;
+}
+/* The tools I know best: bigger chips, first thing in the section */
+.software-core {
+  margin-bottom: 36px;
+}
+.software-core li {
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--line));
+}
+/* "Also worked with" starts after a divider, so it reads apart from the group names under it */
+.software-core + .software-label {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+/* Group names: sentence case, so they don't compete with the uppercase labels */
+.software-group h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
 }
 
 /* ---------- Foldable sub-sections (Tools & tech, Education) ---------- */

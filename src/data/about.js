@@ -72,19 +72,17 @@ export const about = {
     },
   ],
 
-  // Tools & tech, grouped. Every tool listed in a project's "Tools & tech" should appear here.
+  // Tools & tech. "core" are the tools I know best (shown first, larger);
+  // "software" is everything else I've used, grouped. Small details live in each project's sheet.
   // An item can be a plain name or { en, es } when it needs translating.
+  core: ['Unity', 'C#', 'Git', 'Odin Inspector', 'Google Sheets', 'Python', 'JavaScript / TypeScript', 'React', 'Node.js', 'PostgreSQL / MySQL', 'Figma', 'Aseprite'],
   software: [
-    { group: { en: 'Engines', es: 'Motores' }, items: ['Unity', 'Unreal Engine 5', 'Blueprints', 'Pixel Streaming', 'Nanite + Lumen', 'Data Assets', 'Datasmith'] },
-    { group: { en: 'Unity packages', es: 'Paquetes de Unity' }, items: ['URP', 'Cinemachine', 'Addressables', 'DOTween', 'Odin Inspector', 'Easy Save 3', 'Unity Splines', 'Unity Test Framework', 'Unity Package Manager', 'Noys Save', 'Noys Comms'] },
-    { group: { en: 'Languages', es: 'Lenguajes' }, items: ['C#', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Swift', 'HTML & CSS'] },
-    { group: { en: 'Web & backend', es: 'Web y backend' }, items: ['React', 'Node.js', 'Express', 'jQuery', 'D3.js', 'p5.js', 'three.js', 'WebSockets', 'JWT', 'MySQL', 'PostgreSQL', 'Firebase', 'Firebase Cloud Messaging', 'Google Cloud', 'Google Cloud Storage'] },
-    { group: { en: 'Audio', es: 'Audio' }, items: ['FMOD', 'Wwise', 'MIDI'] },
-    { group: { en: 'Hardware & computer vision', es: 'Hardware y visión por computadora' }, items: ['OpenCV', 'PoseNet', { en: 'Infrared cameras', es: 'Cámaras infrarrojas' }, 'RFID', 'Windows API'] },
-    { group: { en: 'Data & ML', es: 'Datos y ML' }, items: [{ en: 'Neural networks', es: 'Redes neuronales' }, 'pandas', 'NumPy', 'scikit-learn', 'Jupyter'] },
-    { group: { en: 'Design', es: 'Diseño' }, items: ['Figma', 'Aseprite', 'Blender', 'Photoshop', 'Illustrator', 'InDesign', 'Affinity', 'Canva', 'dbdiagram.io'] },
-    { group: { en: 'Video & social media', es: 'Video y redes sociales' }, items: ['Premiere', 'DaVinci Resolve', 'CapCut', 'Instagram Edits', 'Instagram', 'WhatsApp'] },
-    { group: { en: 'Workflow', es: 'Flujo de trabajo' }, items: ['Git', 'Google Sheets', 'Miro', 'Trello'] },
+    { group: { en: 'Game development', es: 'Desarrollo de videojuegos' }, items: ['Unreal Engine 5', 'Blueprints', 'Pixel Streaming', 'URP', 'Cinemachine', 'Addressables', 'DOTween', 'Easy Save 3', 'Unity Test Framework', 'Wwise', 'FMOD', 'MIDI'] },
+    { group: { en: 'Programming', es: 'Programación' }, items: ['C++', 'Swift', 'HTML & CSS', 'Express', 'Firebase', 'Google Cloud', 'WebSockets', 'jQuery', 'D3.js', 'p5.js', 'three.js'] },
+    { group: { en: 'Hardware & ML', es: 'Hardware y ML' }, items: ['OpenCV', 'PoseNet', 'RFID', { en: 'Neural networks', es: 'Redes neuronales' }, 'pandas', 'NumPy', 'scikit-learn', 'Jupyter'] },
+    { group: { en: 'Design & media', es: 'Diseño y medios' }, items: ['Blender', 'Photoshop', 'Illustrator', 'InDesign', 'Affinity', 'Canva', 'Premiere', 'DaVinci Resolve', 'CapCut'] },
+    { group: { en: 'Workflow', es: 'Flujo de trabajo' }, items: ['Jira', 'Miro', 'Trello', 'dbdiagram.io'] },
   ],
+
 
 };
