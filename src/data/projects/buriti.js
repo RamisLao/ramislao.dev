@@ -191,7 +191,7 @@ public class CardData : ScriptableObject
     { name: 'Angel Ornelas', role: { en: 'Programming', es: 'Programación' } },
     { name: 'Jimena Fernandez', role: { en: 'Art', es: 'Arte' } },
     { name: 'Aldrich', role: { en: 'Art', es: 'Arte' } },
-    { name: 'Monica Lyrae', role: { en: 'Music & sound effects', es: 'Música y efectos de sonido' } },
+    { name: 'Monica Lyrae', role: { en: 'Music, sound effects', es: 'Música, efectos de sonido' } },
     { name: 'Héctor Escajadillo', role: { en: 'Production', es: 'Producción' } },
   ],
 };

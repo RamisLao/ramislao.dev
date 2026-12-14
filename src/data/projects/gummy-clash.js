@@ -165,9 +165,9 @@ export default {
   ],
   tech: ['Unity', 'C#', 'Google Sheets'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'André Ruiz', role: { en: 'Project Manager / System Designer', es: 'Gestión del proyecto / Diseño de sistemas' } },
-    { name: 'Yoshimaro Ikeguchi', role: { en: 'Programmer / Technical Artist / Level Designer', es: 'Programación / Arte técnico / Diseño de niveles' } },
-    { name: 'Jimena Fernández', role: { en: 'Character Artist / Environment Artist', es: 'Arte de personajes / Arte de entornos' } },
-    { name: 'Braulio Perez', role: { en: 'Level Designer / Programmer / Artist', es: 'Diseño de niveles / Programación / Arte' } },
+    { name: 'André Ruiz', role: { en: 'Project management, systems design', es: 'Gestión del proyecto, diseño de sistemas' } },
+    { name: 'Yoshimaro Ikeguchi', role: { en: 'Programming, technical art, level design', es: 'Programación, arte técnico, diseño de niveles' } },
+    { name: 'Jimena Fernández', role: { en: 'Character art, environment art, technical art', es: 'Arte de personajes, arte de entornos, arte técnico' } },
+    { name: 'Braulio Perez', role: { en: 'Level design, programming, art', es: 'Diseño de niveles, programación, arte' } },
   ],
 };

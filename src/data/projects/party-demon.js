@@ -222,14 +222,14 @@ public class EventChannel<T> : DescriptionBaseSO
   ],
   tech: ['Unity', 'C#', 'Odin Inspector', 'Easy Save 3', 'FMOD', 'DOTween'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'André Ruiz', role: { en: 'Creative direction, game & system design, UI/UX', es: 'Dirección creativa, diseño de juego y de sistemas, UI/UX' } },
+    { name: 'André Ruiz', role: { en: 'Creative direction, game design, systems design, UI/UX', es: 'Dirección creativa, diseño de juego, diseño de sistemas, UI/UX' } },
     { name: 'Henrique Rito', role: { en: 'Art, UI/UX', es: 'Arte, UI/UX' } },
     { name: 'João Victor Barreto', role: { en: 'Programming', es: 'Programación' } },
-    { name: 'Arthur Francesconi', role: { en: 'Tech art', es: 'Arte técnico' } },
-    { name: 'Danny Oliveira', role: { en: 'Tech art', es: 'Arte técnico' } },
+    { name: 'Arthur Francesconi', role: { en: 'Technical art', es: 'Arte técnico' } },
+    { name: 'Danny Oliveira', role: { en: 'Technical art', es: 'Arte técnico' } },
     { name: 'Helena Coelho', role: { en: 'Animation', es: 'Animación' } },
     { name: 'Sarah Grommelt', role: { en: 'Sound design', es: 'Diseño de sonido' } },
     { name: 'Rafael “Overthinker” Arias', role: { en: 'Music', es: 'Música' } },
-    { name: 'Luci Andrade', role: { en: 'Marketing & community', es: 'Marketing y comunidad' } },
+    { name: 'Luci Andrade', role: { en: 'Marketing, community', es: 'Marketing, comunidad' } },
   ],
 };

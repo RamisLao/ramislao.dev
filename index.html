@@ -164,7 +164,7 @@
             <h2 data-i18n="teaching.title">Teaching</h2>
             <p data-i18n="teaching.intro"></p>
           </header>
-          <ul class="teach-list" data-teaching></ul>
+          <div class="teach-groups" data-teaching></div>
         </div>
       </section>
 
@@ -175,30 +175,11 @@
             <span class="section-shape shape-square" aria-hidden="true"></span>
             <h2 data-i18n="contact.title">Contact</h2>
             <p data-i18n="contact.intro"></p>
-            <!-- Email (with a copy button) and LinkedIn, filled in from config.js by contact.js -->
-            <ul class="contact-direct" data-contact-direct></ul>
+            <p class="contact-availability" data-i18n="contact.availability"></p>
           </header>
 
-          <form class="contact-form" novalidate>
-            <div class="field">
-              <label for="cf-name" data-i18n="contact.name">Name</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" required />
-            </div>
-            <div class="field">
-              <label for="cf-email" data-i18n="contact.email">Email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" required />
-            </div>
-            <div class="field">
-              <label for="cf-message" data-i18n="contact.message">Message</label>
-              <textarea id="cf-message" name="message" rows="5" required></textarea>
-            </div>
-            <!-- Spam trap: hidden from people, bots fill it in -->
-            <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="form-actions">
-              <button class="btn btn-primary" type="submit" data-i18n="contact.send">Send message</button>
-              <p class="form-status" data-status role="status" aria-live="polite"></p>
-            </div>
-          </form>
+          <!-- Email (with a copy button), LinkedIn, GitHub and the CV, filled in by contact.js -->
+          <ul class="contact-direct" data-contact-direct></ul>
         </div>
       </section>
     </main>

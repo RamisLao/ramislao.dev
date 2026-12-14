@@ -19,12 +19,12 @@ export default {
     { src: 'main_tv.mp4', caption: { en: 'The cables lead to the main TV, which shows your heartbeat. It won’t turn off while other machines are still on', es: 'Los cables llevan a la tele principal, que muestra tu ritmo cardíaco. No se apaga mientras sigan encendidas otras máquinas' } },
     { src: 'reading.mp4', caption: { en: 'Reading a drawing: the world goes black and white and out of focus, while the page stays sharp', es: 'Leer un dibujo: el mundo se vuelve blanco y negro y se desenfoca, mientras la hoja sigue nítida' } },
     { src: 'wardrobe.mp4', caption: { en: 'Dragging a wardrobe open with the mouse', es: 'Abrir un ropero arrastrando el mouse' } },
-    { src: 'drawer_key.mp4', caption: { en: 'Dragging a drawer open with the mouse to find a key', es: 'Abrir un cajón arrastrando el mouse para encontrar una llave' } },
-    { src: 'kitchen.mp4', caption: { en: 'In the kitchen, the machine in the fridge won’t turn off yet, and there’s a valve on the pipes to turn', es: 'En la cocina, la máquina del refri todavía no se apaga, y hay una válvula que girar en las tuberías' } },
-    { src: 'radio.mp4', caption: { en: 'Pressing the radio’s buttons', es: 'Presionar los botones del radio' } },
+    { src: 'drawer_batteries.mp4', caption: { en: 'Dragging a drawer open with the mouse to find batteries', es: 'Abrir un cajón arrastrando el mouse para encontrar baterías' } },
+    { src: 'kitchen.mp4', caption: { en: 'The kitchen puzzle: turning the pipes stops a big machine, and only then can you turn off the machine in the fridge', es: 'El acertijo de la cocina: al girar las tuberías se detiene una máquina grande, y solo entonces puedes apagar la máquina del refri' } },
+    { src: 'radio.mp4', caption: { en: 'Reading a secret code from the colors on the radio', es: 'Leer un código secreto con los colores del radio' } },
     { src: 'window.mp4', caption: { en: 'What’s going on outside the kitchen?', es: '¿Qué está pasando fuera de la cocina?' } },
-    { src: 'mantis.mp4', caption: { en: 'Something in the bedroom doorway', es: 'Algo en la puerta del cuarto' } },
-    { src: 'https://www.youtube.com/watch?v=I2VMwEIasUI', caption: { en: 'A playthrough of the whole game', es: 'Una partida completa del juego' } },
+    { src: 'mantis.mp4', caption: { en: 'A hallucination: a mantis in the bedroom doorway', es: 'Una alucinación: una mantis en la puerta del cuarto' } },
+    { src: 'https://www.youtube.com/watch?v=I2VMwEIasUI', caption: { en: 'A full playthrough by the YouTube channel Peter Night', es: 'Una partida completa del canal de YouTube Peter Night' } },
     { src: 'screenshot_1.jpg', caption: { en: 'Are mantises really a person’s best friend?', es: '¿De verdad las mantis son las mejores amigas de las personas?' } },
   ],
 
@@ -173,7 +173,7 @@ _currentVelocity = Mathf.Lerp(_currentVelocity, _targetVelocity,
   ],
   tech: ['Unity', 'C#', 'URP', 'Cinemachine', 'Wwise', 'Noys Save', 'Noys Comms', 'DOTween', 'Unity Splines'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'Sarah Grommelt', role: { en: 'Programmer / Audio Designer', es: 'Programación / Diseño de audio' } },
-    { name: 'Rafa Arias', role: { en: 'Programmer / Technical Artist', es: 'Programación / Arte técnico' } },
+    { name: 'Sarah Grommelt', role: { en: 'Programming, audio design', es: 'Programación, diseño de audio' } },
+    { name: 'Rafa Arias', role: { en: 'Programming, technical art', es: 'Programación, arte técnico' } },
   ],
 };

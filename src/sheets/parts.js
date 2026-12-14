@@ -138,8 +138,8 @@ export function summaryBlock(summary, roles = []) {
 
 /** Key facts at a glance: { team: …, platform: …, … } → small labelled tiles (unknown keys are skipped). */
 export const FACT_KEYS = ['team', 'platform', 'format', 'status', 'impact'];
-export function factsBlock(facts) {
-  const items = FACT_KEYS.map((key) => [key, tr(facts?.[key])]).filter(([, value]) => value);
+export function factsBlock(facts, keys = FACT_KEYS) {
+  const items = keys.map((key) => [key, tr(facts?.[key])]).filter(([, value]) => value);
   if (!items.length) return '';
   return `<dl class="sheet-facts">${items
     .map(([key, value]) => `<div class="fact fact-${key}"><dt>${esc(t(`facts.${key}`))}</dt><dd>${esc(value)}</dd></div>`)
@@ -147,12 +147,14 @@ export function factsBlock(facts) {
 }
 
 export function linksBlock(links) {
-  links = (links || []).filter((l) => l && l.url); // links without a url are skipped
+  links = (links || []).filter((l) => l && (l.url || l.project)); // links without a url or project are skipped
   if (!links.length) return '';
   return `<div class="sheet-links">${links
-    .map(
-      (l) =>
-        `<a class="btn btn-small" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(tr(l.label))} <span aria-hidden="true">↗</span></a>`
+    .map((l) =>
+      l.project
+        ? // opens another project's sheet on this site (handled in sections/projects.js)
+          `<button type="button" class="btn btn-small" data-open-project="${esc(l.project)}">${esc(tr(l.label))} <span aria-hidden="true">→</span></button>`
+        : `<a class="btn btn-small" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(tr(l.label))} <span aria-hidden="true">↗</span></a>`
     )
     .join('')}</div>`;
 }

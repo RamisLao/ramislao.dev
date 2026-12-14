@@ -4,7 +4,7 @@ export default {
   title: 'Shutterbug Skies: Idle Camping',
   cardTitle: 'Shutterbug Skies',               // the card shows this; the sheet shows the full title
   type: 'videogame',                           // a key from taxonomy.js → projectTypes
-  roles: ['programmer', 'gameDesigner', 'uxDesigner', 'producer', 'artDirector'], // keys from taxonomy.js → roles
+  roles: ['programmer', 'gameDesigner', 'uxDesigner', 'producer', 'artDirector', 'music'], // keys from taxonomy.js → roles
   start: 2026,
   end: null,                                   // null = ongoing ("Present") · leave commented for a single year
   palette: 'pop',                              // colors from config.js, used when there's no cover
@@ -43,8 +43,8 @@ export default {
   },
   // summary: "My role" in 1–2 sentences, ~35 words. Many reviewers only read this, so name the strongest work. **bold** works.
   summary: {
-    en: 'I lead programming and technical design, and I run the 6-person team. I set up the **architecture**, wrote most of the **core systems**, designed the **economy model**, built **Noys Data** (a Google Sheets-to-Unity tool) and coded the **custom desktop window**. I also designed most of the **UI** and directed the **art**.',
-    es: 'Lidero la programación y el diseño técnico, y dirijo al equipo de 6 personas. Definí la **arquitectura**, programé la mayoría de los **sistemas base**, diseñé el **modelo económico**, creé **Noys Data** (una herramienta de Google Sheets a Unity) y desarrollé la **ventana de escritorio**. También diseñé la mayor parte de la **interfaz** y dirigí el **arte**.',
+    en: 'I lead programming and technical design, and I run the 6-person team. I set up the **architecture**, wrote most of the **core systems**, designed the **economy model**, built **Noys Data** (a Google Sheets-to-Unity tool) and coded the **custom desktop window**. I also designed most of the **UI**, directed the **art** and composed 2 of the game’s 7 **songs**.',
+    es: 'Lidero la programación y el diseño técnico, y dirijo al equipo de 6 personas. Definí la **arquitectura**, programé la mayoría de los **sistemas base**, diseñé el **modelo económico**, creé **Noys Data** (una herramienta de Google Sheets a Unity) y desarrollé la **ventana de escritorio**. También diseñé la mayor parte de la **interfaz**, dirigí el **arte** y compuse 2 de las 7 **canciones** del juego.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '6 people', es: '6 personas' },
@@ -56,8 +56,8 @@ export default {
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'A cozy idle game that sits in a corner of your screen while you work. You travel to 7 floating islands to photograph more than 175 bugs and crustaceans, then sell or exhibit the photos to buy better cameras and decorate your camp.\n\nWe chose the genre after market research, looking for a niche on Steam that we could finish in 12 months at most.',
-    es: 'Un idle acogedor que vive en una esquina de tu pantalla mientras trabajas. Viajas a 7 islas flotantes para fotografiar más de 175 insectos y crustáceos, y luego vendes o exhibes las fotos para comprar mejores cámaras y decorar tu campamento.\n\nElegimos el género después de una investigación de mercado, buscando un nicho en Steam que pudiéramos terminar en 12 meses como máximo.',
+    en: 'A cozy idle game that sits in a corner of your screen while you work. You travel to 7 floating islands to photograph at least 175 bugs and crustaceans, then sell or exhibit the photos to buy better cameras and decorate your camp.\n\nWe chose the genre after market research, looking for a niche on Steam that we could finish in 12 months at most.',
+    es: 'Un idle acogedor que vive en una esquina de tu pantalla mientras trabajas. Viajas a 7 islas flotantes para fotografiar al menos 175 insectos y crustáceos, y luego vendes o exhibes las fotos para comprar mejores cámaras y decorar tu campamento.\n\nElegimos el género después de una investigación de mercado, buscando un nicho en Steam que pudiéramos terminar en 12 meses como máximo.',
   },
   // Each highlight can have a visual: { src }, { code } or { diagram } (see parts.js → visualBlock)
   highlights: [
@@ -201,7 +201,9 @@ SetWindowPos(_windowHandle, HWND_TOPMOST, x, y,
   tech: ['Unity', 'C#', 'Windows API', 'Google Sheets', 'Aseprite', 'Wwise', 'Addressables', 'Noys Save', 'Noys Comms'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'Juan Téllez', role: { en: 'Art', es: 'Arte' } },
-    { name: 'Rafa Arias', role: { en: 'Game design, programming (including the character AI and pathfinding), audio & music', es: 'Diseño de juego, programación (incluidos la IA del personaje y la búsqueda de rutas), audio y música' } },
+    { name: 'Rafa Arias', role: { en: 'Game design, programming, audio implementation, music', es: 'Diseño de juego, programación, implementación de audio, música' } },
+    { name: 'João', role: { en: 'Audio design, music', es: 'Diseño de audio, música' } },
+    { name: 'Taylor', role: { en: 'Audio design', es: 'Diseño de audio' } },
     { name: 'Rito Rifelli', role: { en: 'Steam art', es: 'Arte para Steam' } },
   ],
 };

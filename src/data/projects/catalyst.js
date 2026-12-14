@@ -134,7 +134,7 @@ export default {
   ],
   tech: ['Unity', 'C#', 'OpenCV', 'Infrared cameras', 'RFID'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'Cristina Manrique Juan', role: { en: 'Programmer, hardware designer', es: 'Programación, diseño de hardware' } },
-    { name: 'Cecilia Silva', role: { en: 'Graphic designer', es: 'Diseño gráfico' } },
+    { name: 'Cristina Manrique Juan', role: { en: 'Programming, hardware design', es: 'Programación, diseño de hardware' } },
+    { name: 'Cecilia Silva', role: { en: 'Graphic design', es: 'Diseño gráfico' } },
   ],
 };

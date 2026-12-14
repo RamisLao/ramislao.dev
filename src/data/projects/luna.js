@@ -160,15 +160,15 @@ export default {
   tech: ['Unity', 'C#', 'Cinemachine'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     // Core team
-    { name: 'André Ruiz', role: { en: 'Project Manager / System Designer', es: 'Gestión del proyecto / Diseño de sistemas' } },
-    { name: 'Santiago Bañuelos', role: { en: 'Character Artist / Animator', es: 'Arte de personajes / Animación' } },
-    { name: 'David Klassen', role: { en: 'Programmer / Level Designer', es: 'Programación / Diseño de niveles' } },
-    { name: 'Yoshimaro Ikeguchi', role: { en: 'Technical Artist / Level Designer', es: 'Arte técnico / Diseño de niveles' } },
-    { name: 'Jimena Fernández', role: { en: 'Concept Artist / Environment Artist', es: 'Arte conceptual / Arte de entornos' } },
+    { name: 'André Ruiz', role: { en: 'Project management, systems design', es: 'Gestión del proyecto, diseño de sistemas' } },
+    { name: 'Santiago Bañuelos', role: { en: 'Character art, animation', es: 'Arte de personajes, animación' } },
+    { name: 'David Klassen', role: { en: 'Programming, level design', es: 'Programación, diseño de niveles' } },
+    { name: 'Yoshimaro Ikeguchi', role: { en: 'Technical art, level design', es: 'Arte técnico, diseño de niveles' } },
+    { name: 'Jimena Fernández', role: { en: 'Concept art, environment art', es: 'Arte conceptual, arte de entornos' } },
     // External collaborators
     { name: 'Octavio Baltazar', role: { en: 'Sound', es: 'Sonido' } },
     { name: 'Francisco Lara', role: { en: 'Sound', es: 'Sonido' } },
-    { name: 'Mariana C.R. de Souza', role: { en: 'Voice actress', es: 'Actriz de voz' } },
-    { name: 'Maria del Carmen Martinez Lopez', role: { en: 'Voice actress', es: 'Actriz de voz' } },
+    { name: 'Mariana C.R. de Souza', role: { en: 'Voice acting', es: 'Actuación de voz' } },
+    { name: 'Maria del Carmen Martinez Lopez', role: { en: 'Voice acting', es: 'Actuación de voz' } },
   ],
 };

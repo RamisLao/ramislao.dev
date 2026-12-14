@@ -50,7 +50,7 @@ export default {
     platform: { en: 'Instagram · WhatsApp', es: 'Instagram · WhatsApp' },
     format: { en: 'Community · Social media', es: 'Comunidad · Redes sociales' },
     status: { en: 'Active', es: 'Activo' },
-    impact: { en: '7,000+ Instagram followers · 100+ events · 500-member online community', es: 'Más de 7000 seguidorxs en Instagram · más de 100 eventos · comunidad virtual de 500 miembrxs' },
+    impact: { en: '7,000+ Instagram followers · 1,000+ people at 100+ events · 500-member online community', es: 'Más de 7000 seguidorxs en Instagram · más de 1000 personas en más de 100 eventos · comunidad virtual de 500 miembrxs' },
   },
 
   // ── Texts · new paragraph = \n\n ──
@@ -109,10 +109,10 @@ export default {
   ],
   tech: ['Canva', 'Affinity', 'CapCut', 'Instagram Edits', 'Instagram', 'WhatsApp'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'Dinorah Ponce', role: { en: 'Co-founder, content creator, moderator, facilitator', es: 'Cofundadora, creadora de contenido, moderadora, facilitadora' } },
-    { name: 'Dan', role: { en: 'Reading Circle facilitator', es: 'Facilitador del Círculo de Lectura' } },
-    { name: 'Paula', role: { en: 'Meditation Circle facilitator', es: 'Facilitadora del Círculo de Meditación' } },
-    { name: 'Ivette', role: { en: 'Meditation Circle facilitator', es: 'Facilitadora del Círculo de Meditación' } },
-    { name: 'Vero', role: { en: 'Meditation Circle facilitator', es: 'Facilitadora del Círculo de Meditación' } },
+    { name: 'Dinorah Ponce', role: { en: 'Co-founding, content creation, moderation, facilitation', es: 'Cofundación, creación de contenido, moderación, facilitación' } },
+    { name: 'Dan', role: { en: 'Reading circle facilitation', es: 'Facilitación del círculo de lectura' } },
+    { name: 'Paula', role: { en: 'Meditation circle facilitation', es: 'Facilitación del círculo de meditación' } },
+    { name: 'Ivette', role: { en: 'Meditation circle facilitation', es: 'Facilitación del círculo de meditación' } },
+    { name: 'Vero', role: { en: 'Meditation circle facilitation', es: 'Facilitación del círculo de meditación' } },
   ],
 };

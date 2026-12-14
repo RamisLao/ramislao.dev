@@ -76,16 +76,19 @@
   --primary-deep: #5b2660;
 
   /* SECONDARY — cobalt, from the blue spheres. A cool contrast to all the
-     warm tones. Used for: the form's success message, the "decision"
+     warm tones. Used for: the "decision"
      marker in the side sheets, one of the colored roles, skills, artworks
      and 3D shapes.
      6.2:1 / 5.5:1 · white on it 6.7:1 */
   --secondary: #2c5c9c;
 
+  /* Green: a third hue next to --primary and --secondary, for the colored
+     roles under your title (Systems · Tools · Gameplay). 5.6:1 on --bg */
+  --tertiary: #23703a;
+
   /* The vermilion darkened for text and focus rings: the keyboard focus
-     outline, form field borders while typing, folded section titles on
-     hover, the form's error message, one of the colored roles under your
-     title, the "Teaching" skill. 6.5:1 / 5.8:1 */
+     outline, folded section titles on
+     hover, the "Teaching" skill. 6.5:1 / 5.8:1 */
   --accent-text: #a3300c;
 
   /* ──────────────────────────────────────────────────────────────────────────

@@ -116,6 +116,6 @@ export default {
   ],
   tech: ['HTML', 'CSS', 'jQuery', 'D3.js', 'WebSockets'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
-    { name: 'Andrés Páez', role: { en: 'Machine learning engineering, backend', es: 'Ingeniería de machine learning, backend' } },
+    { name: 'Andrés Páez', role: { en: 'Machine learning, backend', es: 'Machine learning, backend' } },
   ],
 };

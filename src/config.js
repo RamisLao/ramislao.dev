@@ -6,15 +6,12 @@
 export const site = {
   name: 'Ramis Lao',
 
-  // Where contact-form messages go; also shown in the Contact section, ready to copy.
+  // Shown in the Contact section, with a button that copies it.
   email: 'ramislao@craftedmayhem.studio',
 
-  // Shown in the Contact section. Leave empty to hide.
+  // Shown in the Contact section. Leave one empty to hide it.
   linkedin: 'https://www.linkedin.com/in/ramis-lao/',
-
-  // Optional: a form service URL (e.g. https://formspree.io/f/xxxxxxx).
-  // If empty, the contact form opens the visitor's email app instead.
-  formEndpoint: '',
+  github: 'https://github.com/RamisLao',
 
   // true  = side-sheet sections with no content show "Coming soon."
   // false = empty sections are hidden.

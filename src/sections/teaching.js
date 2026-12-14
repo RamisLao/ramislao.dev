@@ -1,5 +1,5 @@
 import { teaching } from '../data/teaching.js';
-import { tr, onLangChange } from '../i18n/index.js';
+import { t, tr, onLangChange } from '../i18n/index.js';
 import { esc, yearsLabel, teachColorOf } from '../utils/dom.js';
 import { openSheet } from '../components/sheet.js';
 import { teachingSheet } from '../sheets/teachingSheet.js';
@@ -13,8 +13,22 @@ import { teachingSheet } from '../sheets/teachingSheet.js';
 export function initTeaching(root) {
   const list = root.querySelector('[data-teaching]');
 
+  // Two groups: game development & tech first, then everything else
+  const GROUPS = [
+    ['tech', 'teaching.groupTech'],
+    ['other', 'teaching.groupOther'],
+  ];
+
   function render() {
-    list.innerHTML = teaching
+    list.innerHTML = GROUPS.map(([key, label]) => {
+      const items = teaching.filter((item) => (item.group || 'other') === key);
+      if (!items.length) return '';
+      return `<h3 class="teach-group">${esc(t(label))}</h3><ul class="teach-list">${rows(items)}</ul>`;
+    }).join('');
+  }
+
+  function rows(items) {
+    return items
       .map(
         (item) => `
         <li>

@@ -12,5 +12,12 @@ export default defineConfig({
   build: {
     // three.js is ~580 kB on its own and loads separately after the page, so this is expected
     chunkSizeWarningLimit: 700,
+    // Two pages: the site, and the page GitHub Pages shows for addresses that don't exist
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        notFound: '404.html',
+      },
+    },
   },
 });

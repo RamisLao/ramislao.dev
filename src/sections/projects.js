@@ -35,6 +35,12 @@ export function initProjects(root) {
     openProject(cardEl.querySelector('[data-project]').dataset.project);
   });
 
+  // A button in another sheet (e.g. a teaching entry) can open a project's sheet
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-open-project]');
+    if (btn) openProject(btn.dataset.openProject);
+  });
+
   parts.forEach(([el]) => initPreviews(el));
   render();
   onLangChange(render);

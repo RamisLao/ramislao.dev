@@ -185,6 +185,6 @@ router.use('/pushNotifications', require('./pushNotifications'));
   tech: ['React.js', 'Node.js', 'Express', 'MySQL', 'Unity', 'Firebase Cloud Messaging', 'JWT'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
     { name: 'Alison Rivero', role: { en: 'UI/UX design', es: 'Diseño de UI/UX' } },
-    { name: 'Héctor Reyes', role: { en: 'Unity programming, database management', es: 'Programación en Unity, gestión de bases de datos' } },
+    { name: 'Héctor Reyes', role: { en: 'Programming, databases', es: 'Programación, bases de datos' } },
   ],
 };
