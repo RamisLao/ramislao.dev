@@ -66,6 +66,9 @@
   display: grid;
   gap: 12px;
   margin-bottom: 28px;
+}
+/* Only the lines next to the round close button leave room for it */
+.sheet-header > :is(.sheet-kicker, .sheet-meta, h2) {
   padding-right: 56px;
 }
 /* Small uppercase labels (this kicker, "My role", fact names, highlight types) all share one style */
@@ -480,7 +483,6 @@
 .sheet-pitch {
   font-size: clamp(1.1rem, 2.2vw, 1.3rem);
   line-height: 1.45;
-  max-width: 46ch;
   color: var(--ink);
 }
 
@@ -655,7 +657,6 @@
 .sheet-summary {
   margin-top: 14px;
   padding: 14px 16px;
-  max-width: 62ch;
   border-left: 4px solid var(--entry, var(--accent));
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: color-mix(in srgb, var(--entry, var(--accent)) 10%, var(--surface));
