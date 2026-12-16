@@ -30,6 +30,8 @@
  *
  * cover     the card's main image (JPG, PNG, WebP or GIF), shown at 16:9
  *
+ * shareImage  picture for shared links, /projects/<id>/ (optional; without it, the cover is used)
+ *
  * media     the side sheet's gallery — as many items as you like, in order.
  *           The first one is shown big; the rest appear as thumbnails.
  *           All items are shown at the same height; the width follows each item's shape.

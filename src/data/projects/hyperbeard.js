@@ -11,6 +11,7 @@ export default {
 
   // ── Images & video ─ files go in public/media/projects/<id>/ (a plain filename is enough) ──
   cover: '/media/projects/hyperbeard/main.jpg', // card image, 16:9
+  shareImage: 'screenshot_1.png',              // picture for shared links (/projects/hyperbeard/), instead of the cover
   preview: 'preview.mp4',                      // hover video on featured cards (otherwise the first .mp4 in media)
   // Each item: { src: file or link, caption: short description shown under it }
   media: [
