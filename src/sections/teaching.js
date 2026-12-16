@@ -13,16 +13,20 @@ import { teachingSheet } from '../sheets/teachingSheet.js';
 export function initTeaching(root) {
   const list = root.querySelector('[data-teaching]');
 
-  // Two groups: game development & tech first, then everything else
+  // Two groups: game development & tech first, then everything else in a panel that starts closed
   const GROUPS = [
     ['tech', 'teaching.groupTech'],
     ['other', 'teaching.groupOther'],
   ];
 
   function render() {
+    const wasOpen = list.querySelector('.teach-fold')?.open; // changing the language keeps the panel as it was
     list.innerHTML = GROUPS.map(([key, label]) => {
       const items = teaching.filter((item) => (item.group || 'other') === key);
       if (!items.length) return '';
+      if (key === 'other') {
+        return `<details class="about-fold teach-fold"${wasOpen ? ' open' : ''}><summary><h3 class="teach-group">${esc(t(label))}</h3><span class="fold-icon" aria-hidden="true"></span></summary><div class="about-fold-body"><ul class="teach-list">${rows(items)}</ul></div></details>`;
+      }
       return `<h3 class="teach-group">${esc(t(label))}</h3><ul class="teach-list">${rows(items)}</ul>`;
     }).join('');
   }

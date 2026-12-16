@@ -17,6 +17,30 @@
   margin-top: 48px;
 }
 
+/* "Other teaching": a panel that starts closed (base styles: .about-fold in about.css).
+   Its title looks like the other group's: small label, then a thick line. */
+[data-teaching] .about-fold.teach-fold {
+  margin-top: 36px;
+  border-top: 0; /* the list above already ends in a line */
+  border-bottom: 2px solid var(--ink);
+}
+[data-teaching] .about-fold.teach-fold[open] {
+  border-bottom: 0; /* the open list brings its own lines */
+}
+[data-teaching] .teach-fold summary {
+  padding: 8px 0;
+}
+.teach-fold summary .teach-group {
+  margin: 0;
+  transition: color 0.2s;
+}
+.teach-fold summary:hover .teach-group {
+  color: var(--accent-text);
+}
+.teach-fold .about-fold-body {
+  padding-bottom: 0;
+}
+
 .teach-row {
   width: 100%;
   display: grid;

@@ -66,7 +66,8 @@ export function initAbout(root) {
         (p) =>
           `<p>${esc(p)
             .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\[(.+?)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>')}</p>`
+            .replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>')
+            .replace(/\[([^\]]+)\]\(\?project=([\w-]+)\)/g, '<a href="?project=$2" data-open-project="$2">$1</a>')}</p>`
       )
       .join('');
 

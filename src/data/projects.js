@@ -120,23 +120,24 @@
 export const games = [
   'party-demon',
   'shutterbug-skies',
+  'hyperbeard',
   'luna',
   'noys-save',
   'noys-comms',
   'extraction',
   'gummy-clash',
   'buriti',
-  'hyperbeard',
   'kambio',
+  'marakana-sports',
   'catalyst',
 ];
 
 export const beyond = [
-  'marakana-sports',
   'the-room-holds-time',
   'yanga-casting',
-  'nectoma-community',
-  'simplifai',
+  // Hidden to keep the focus on games (remove the // to bring them back):
+  // 'nectoma-community', // its best parts are in Teaching → Nectoma
+  // 'simplifai',
   // 'nectoma-branding',
 ];
 

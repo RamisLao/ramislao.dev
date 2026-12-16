@@ -4,7 +4,7 @@
  *
  * Fields:
  *   id, institution, subject {en, es}, start, end (null = ongoing, leave out for one year)
- *   group       'tech' (Game development & tech) or 'other' (Other teaching): the two lists in the section
+ *   group       'tech' (Game development & tech) or 'other' (Other teaching, folded: people open it with a click)
  *   pitch       one sentence under the title: what this was {en, es}
  *   summary     "My role" box: what I did, 1–2 sentences, **words** turn bold {en, es}
  *   facts       small tiles: { students, format, level, where, impact } each {en, es}; empty ones are hidden
@@ -166,14 +166,14 @@ export const teaching = [
       es: 'Talleres y encuentros que ayudan a personas adultas a desarrollar habilidades sociales y redes afectivas, del consentimiento a la resolución de conflictos.',
     },
     summary: {
-      en: 'With Dinorah Ponce, I design and lead **workshops** on **consent**, **nonviolent communication** and **conflict resolution**, and host our **Fiestas de Apapachos** (cuddle parties) and **Incubadoras de Amiguis** (friendship incubators).',
-      es: 'Junto con Dinorah Ponce, diseño e imparto **talleres** sobre **consentimiento**, **comunicación no violenta** y **resolución de conflictos**, y organizo nuestras **Fiestas de Apapachos** e **Incubadoras de Amiguis**.',
+      en: 'With Dinorah Ponce, I design and lead **workshops** on **consent**, **nonviolent communication** and **conflict resolution**, and host our **Fiestas de Apapachos** (cuddle parties) and **Incubadoras de Amiguis** (friendship incubators). I also shoot and edit **short videos** that teach social skills through acted scenes and games.',
+      es: 'Junto con Dinorah Ponce, diseño e imparto **talleres** sobre **consentimiento**, **comunicación no violenta** y **resolución de conflictos**, y organizo nuestras **Fiestas de Apapachos** e **Incubadoras de Amiguis**. También grabo y edito **videos cortos** que enseñan habilidades sociales con escenas actuadas y juegos.',
     },
     facts: {
       students: { en: '15–30 per event', es: 'De 15 a 30 por evento' },
-      format: { en: 'Workshops and gatherings · In person', es: 'Talleres y encuentros · Presencial' },
+      format: { en: 'Workshops and gatherings in person · Online community', es: 'Talleres y encuentros presenciales · Comunidad en línea' },
       where: { en: 'Mexico City', es: 'Ciudad de México' },
-      impact: { en: '1,000+ people at 100+ events', es: 'Más de 1000 personas en más de 100 eventos' },
+      impact: { en: '1,000+ people at 100+ events · 500-member online community', es: 'Más de 1000 personas en más de 100 eventos · Comunidad en línea de 500 miembrxs' },
     },
     media: [
       { src: 'foto_1.jpg', caption: { en: 'A picnic with members of Comunidad Tierna, our online WhatsApp community', es: 'Picnic con miembrxs de Comunidad Tierna, nuestra comunidad en línea de WhatsApp' } },
@@ -183,19 +183,28 @@ export const teaching = [
       { src: 'foto_5.jpg', caption: { en: '“Conectando sabroso”, an improv and play workshop, 2025', es: '“Conectando sabroso”, taller de improvisación y juego, 2025' } },
       { src: 'foto_6.jpg', caption: { en: '“Diversifying Our Bonds” workshop, at the Encuentro de Poliamor y otras Diversidades Relacionales, 2024', es: 'Taller “Diversificar nuestros vínculos”, en el Encuentro de Poliamor y otras Diversidades Relacionales, 2024' } },
       { src: 'foto_7.jpg', caption: { en: 'Incubadora de Amiguis (friendship incubator), “Saberes Intergeneracionales” edition, 2026', es: 'Incubadora de Amiguis, emisión “Saberes Intergeneracionales”, 2026' } },
+      // These three live in the (hidden) Nectoma project's folder
+      { src: '/media/projects/nectoma-community/si_o_no.mp4', caption: { en: 'Video: a game of “Is it a yes or a no?”, where each polite answer freezes and reveals what the person meant', es: 'Video: un juego de “¿Es un sí o es un no?”, donde cada respuesta amable se congela y revela lo que la persona quería decir' } },
+      { src: '/media/projects/nectoma-community/no_asertivas.mp4', caption: { en: 'Video: three non-assertive requests, paused and labeled to show what goes wrong in each one', es: 'Video: tres peticiones no asertivas, pausadas y señaladas para mostrar qué falla en cada una' } },
+      { src: '/media/projects/nectoma-community/asertivas.mp4', caption: { en: 'Video: two assertive requests, asking for the listening you need and asking for clarity or space', es: 'Video: dos peticiones asertivas, pedir la escucha que necesitas y pedir claridad o espacio' } },
     ],
     description: {
-      en: 'Nectoma is a project that aims to build social skills so people can create and sustain their networks of care. We run workshops and experiences on topics such as consent, nonviolent communication, self-awareness, agreements and conflict resolution.\n\nWe organize Fiestas de Apapachos (cuddle parties): spaces where people can explore non-sexual physical touch grounded in respect and consent. It’s an experience that can help ease the sense of isolation so many people feel today, and a way to practice consent tools and meet new people.\n\nWe also host Incubadoras de Amiguis (friendship incubators), spaces where adults can meet new people and relearn how to connect with others through tenderness, play and consent.\n\nOn top of that, we run a wide range of workshops, such as “Co-creating a Culture of Consent”, “Affection and Care Beyond the Couple”, “The Art of Self-Love”, “Diversifying Our Bonds” and many more.',
-      es: 'Nectoma es un proyecto que busca cultivar habilidades sociales para que las personas puedan construir y sostener sus redes afectivas. Hacemos talleres y experiencias sobre temas como el consentimiento, la comunicación no violenta, el autoconocimiento, los acuerdos y la resolución de conflictos.\n\nOrganizamos Fiestas de Apapachos, espacios en los que las personas pueden explorar el contacto físico no sexual desde el respeto y el consentimiento. Es una experiencia que puede ayudar a aliviar la sensación de aislamiento que muchas personas viven hoy en día, y también una forma de practicar herramientas de consentimiento y conocer gente nueva.\n\nTambién organizamos Incubadoras de Amiguis, espacios en los que las personas adultas pueden conocer gente nueva y reaprender a conectar con otrxs desde la ternura, el juego y el consentimiento.\n\nAdemás, impartimos una gran variedad de talleres, como “Cocreando una cultura del consentimiento”, “Apapachos y cuidados más allá de la pareja”, “El arte del amor propio”, “Diversificar nuestros vínculos” y muchos más.',
+      en: 'Nectoma is a project that aims to build social skills so people can create and sustain their networks of care. We run workshops and experiences on topics such as consent, nonviolent communication, self-awareness, agreements and conflict resolution.\n\nWe organize Fiestas de Apapachos (cuddle parties): spaces where people can explore non-sexual physical touch grounded in respect and consent. It’s an experience that can help ease the sense of isolation so many people feel today, and a way to practice consent tools and meet new people.\n\nWe also host Incubadoras de Amiguis (friendship incubators), spaces where adults can meet new people and relearn how to connect with others through tenderness, play and consent.\n\nOn top of that, we run a wide range of workshops, such as “Co-creating a Culture of Consent”, “Affection and Care Beyond the Couple”, “The Art of Self-Love”, “Diversifying Our Bonds” and many more.\n\nBetween events, people keep practicing in Comunidad Tierna, our online community on WhatsApp, which Dinorah and I moderate. Members propose activities, ask for advice and use the tools we share, and four more people run online spaces there, like a monthly Reading Circle and a Meditation Circle every two weeks.',
+      es: 'Nectoma es un proyecto que busca cultivar habilidades sociales para que las personas puedan construir y sostener sus redes afectivas. Hacemos talleres y experiencias sobre temas como el consentimiento, la comunicación no violenta, el autoconocimiento, los acuerdos y la resolución de conflictos.\n\nOrganizamos Fiestas de Apapachos, espacios en los que las personas pueden explorar el contacto físico no sexual desde el respeto y el consentimiento. Es una experiencia que puede ayudar a aliviar la sensación de aislamiento que muchas personas viven hoy en día, y también una forma de practicar herramientas de consentimiento y conocer gente nueva.\n\nTambién organizamos Incubadoras de Amiguis, espacios en los que las personas adultas pueden conocer gente nueva y reaprender a conectar con otrxs desde la ternura, el juego y el consentimiento.\n\nAdemás, impartimos una gran variedad de talleres, como “Cocreando una cultura del consentimiento”, “Apapachos y cuidados más allá de la pareja”, “El arte del amor propio”, “Diversificar nuestros vínculos” y muchos más.\n\nEntre eventos, las personas siguen practicando en Comunidad Tierna, nuestra comunidad en línea de WhatsApp, que Dinorah y yo moderamos. Lxs miembrxs proponen actividades, piden consejos y usan las herramientas que compartimos, y cuatro personas más llevan espacios virtuales, como un Círculo de Lectura mensual y un Círculo de Meditación quincenal.',
     },
     topics: [
       { en: 'Consent and consensus', es: 'Consentimiento y consenso' },
       { en: 'Agreements and boundaries', es: 'Acuerdos y límites' },
       { en: 'Conflict resolution', es: 'Resolución de conflictos' },
       { en: 'Nonviolent communication', es: 'Comunicación no violenta' },
+      { en: 'Assertive requests', es: 'Peticiones asertivas' },
       { en: 'Self-care and collective care', es: 'Autocuidado y cuidados colectivos' },
     ],
     highlights: [
+      {
+        en: 'Our short videos take one social tool at a time and act it out in everyday scenes, like coffee with a friend. Some are games: in “Is it a yes or a no?”, each polite answer freezes and reveals what the person really meant.',
+        es: 'Nuestros videos cortos toman una herramienta social a la vez y la actúan en escenas cotidianas, como un café con una amistad. Algunos son juegos: en “¿Es un sí o es un no?”, cada respuesta amable se congela y revela lo que la persona quería decir en realidad.',
+      },
       {
         en: 'We’ve built a rich and beautiful community that has been with us throughout these 4 years. We haven’t only watched its members build networks of care among themselves; we’ve also made friendships we treasure with some of the people we’ve met through this project.',
         es: 'Hemos construido una comunidad muy rica y muy bella que nos ha acompañado a lo largo de estos 4 años. No solo hemos visto a sus miembrxs construir redes afectivas entre sí: nosotrxs también hemos hecho amistades que atesoramos con algunas de las personas que conocimos en este proyecto.',
@@ -203,10 +212,13 @@ export const teaching = [
     ],
     links: [
       { label: { en: 'Nectoma on Instagram', es: 'Nectoma en Instagram' }, url: 'https://www.instagram.com/nectoma/' },
-      { project: 'nectoma-community', label: { en: 'Nectoma’s brand and community', es: 'La marca y comunidad de Nectoma' } },
     ],
     collaborators: [
-      { name: 'Dinorah', role: { en: 'Facilitator, workshop leader', es: 'Facilitadora, tallerista' } },
+      { name: 'Dinorah', role: { en: 'Co-founder, facilitator, workshop leader', es: 'Cofundadora, facilitadora, tallerista' } },
+      { name: 'Dan', role: { en: 'Reading circle facilitation', es: 'Facilitación del círculo de lectura' } },
+      { name: 'Paula', role: { en: 'Meditation circle facilitation', es: 'Facilitación del círculo de meditación' } },
+      { name: 'Ivette', role: { en: 'Meditation circle facilitation', es: 'Facilitación del círculo de meditación' } },
+      { name: 'Vero', role: { en: 'Meditation circle facilitation', es: 'Facilitación del círculo de meditación' } },
     ],
   },
   {

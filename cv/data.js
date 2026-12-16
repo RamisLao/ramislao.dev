@@ -141,7 +141,7 @@ export const cv = {
   // Also inside Experience, after the jobs above: a title and a short note, on one line
   shortWork: [
     { from: '2022', to: '2022', title: { en: 'Programmer, game jam', es: 'Programación, game jam' }, org: '[Buriti](https://ramislao.craftedmayhem.studio/?project=buriti)', info: { en: 'Deck-builder on [itch.io](https://ssaannttiibb.itch.io/buriti) · 2nd place at GameJamPlus (regional) · Wrote most of the code', es: 'Juego de cartas en [itch.io](https://ssaannttiibb.itch.io/buriti) · 2.º lugar regional en GameJamPlus · Programé la mayor parte' } },
-    { from: '2017-07', to: '2019-12', title: { en: 'CTO & Lead Game Designer', es: 'CTO y dirección de diseño de juego' }, org: 'Marakana Sports', info: { en: 'iPhone games tested with pro soccer teams', es: 'Juegos de iPhone probados con equipos de futbol' } },
+    { from: '2017-07', to: '2019-12', title: { en: 'CTO & Lead Game Designer', es: 'CTO y dirección de diseño de juego' }, org: 'Marakana Sports', info: { en: 'iPhone soccer challenge app, tested with pro teams', es: 'App de retos de futbol, probada con equipos pro' } },
     { from: '2018-01', to: '2018-12', title: { en: 'Full-Stack Software Engineer', es: 'Ingeniería full-stack' }, org: 'Catalyst', info: { en: 'Interactive Unity table shown at Hannover Messe 2018', es: 'Mesa interactiva en Unity, presentada en Hannover Messe 2018' } },
     { from: '2020', to: '2025', title: { en: 'Teacher', es: 'Docencia' }, org: { en: 'SAE & BEDU', es: 'SAE y BEDU' }, info: { en: 'Game AI, technical art, engines · Data science and machine learning, 1,000+ students', es: 'IA para videojuegos, arte técnico, motores · Ciencia de datos y ML, +1,000 estudiantes' } },
   ],

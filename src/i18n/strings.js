@@ -29,7 +29,7 @@ export const strings = {
     'projects.games': 'Games & Tools',
     'projects.gamesIntro': 'Games, tools for game teams, and interactive work built with game engines.',
     'projects.beyond': 'Beyond Games',
-    'projects.beyondIntro': 'Leading teams, shipping products for clients and building interactive work outside of games.',
+    'projects.beyondIntro': 'Products for clients and interactive work outside of games.',
     'card.open': 'Open details for {title}',
 
     'teaching.title': 'Teaching',
@@ -130,7 +130,7 @@ export const strings = {
     'projects.games': 'Juegos y herramientas',
     'projects.gamesIntro': 'Juegos, herramientas para equipos de videojuegos y experiencias interactivas hechas con motores de videojuegos.',
     'projects.beyond': 'Más allá de los juegos',
-    'projects.beyondIntro': 'Liderar equipos, entregar productos a clientes y crear trabajo interactivo fuera de los videojuegos.',
+    'projects.beyondIntro': 'Productos para clientes y trabajo interactivo fuera de los videojuegos.',
     'card.open': 'Ver detalles de {title}',
 
     'teaching.title': 'Docencia',

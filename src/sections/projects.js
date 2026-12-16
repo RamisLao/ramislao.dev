@@ -35,10 +35,12 @@ export function initProjects(root) {
     openProject(cardEl.querySelector('[data-project]').dataset.project);
   });
 
-  // A button in another sheet (e.g. a teaching entry) can open a project's sheet
+  // A button in another sheet, or a link in About, can open a project's sheet
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-open-project]');
-    if (btn) openProject(btn.dataset.openProject);
+    if (!btn || e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl+click on a link still opens a new tab
+    e.preventDefault();
+    openProject(btn.dataset.openProject);
   });
 
   parts.forEach(([el]) => initPreviews(el));
