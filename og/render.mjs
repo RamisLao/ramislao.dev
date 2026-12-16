@@ -1,5 +1,5 @@
 // Remakes the link-preview image: og/card.html → public/og-image.jpg (1200 × 630),
-// and the LinkedIn header: og/linkedin.html → cv/pdf/linkedin-header.png (1584 × 396, doubled).
+// and the LinkedIn header: og/linkedin.html → cv/pdf/linkedin-header.png (1584 × 396).
 // Needs Chrome or Edge, and ffmpeg (for the JPG). Run with: npm run og
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
@@ -37,8 +37,8 @@ execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', png, '-q:v', '3', jpg]);
 rmSync(png);
 console.log('Made public/og-image.jpg');
 
-// Double size, so it stays sharp. It goes next to the CVs, outside the public repo.
+// At LinkedIn's own size, so it shrinks the image less. It goes next to the CVs, outside the public repo.
 const out = join(here, '..', 'cv', 'pdf');
 mkdirSync(out, { recursive: true });
-shoot('linkedin.html', join(out, 'linkedin-header.png'), 1584, 396, 2);
+shoot('linkedin.html', join(out, 'linkedin-header.png'), 1584, 396, 1);
 console.log('Made cv/pdf/linkedin-header.png');

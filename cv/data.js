@@ -29,7 +29,7 @@ export const cv = {
   // { private: 'name' } → a line kept in cv/private.js, which is not uploaded to GitHub.
   contact: [
     { text: { en: 'Mexico City (UTC−6), remote', es: 'Ciudad de México (UTC−6), remoto' } },
-    { text: { en: 'Native English and Spanish', es: 'Español e inglés nativos' } },
+    { text: { en: 'Bilingual: English and Spanish', es: 'Bilingüe: español e inglés' } },
     { text: 'ramislao@craftedmayhem.studio', href: 'mailto:ramislao@craftedmayhem.studio' },
     { private: 'phone' },
     { row: 1, text: 'ramislao.craftedmayhem.studio', href: 'https://ramislao.craftedmayhem.studio' },
