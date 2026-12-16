@@ -51,7 +51,7 @@ export default {
     platform: 'PC · Steam',
     format: { en: 'Idle · Desktop companion', es: 'Idle · Compañero de escritorio' },
     status: { en: 'In development', es: 'En desarrollo' },
-    impact: { en: 'Selected for Game Conference MX, sponsored by Unity', es: 'Seleccionado para Game Conference MX, con el patrocinio de Unity' },
+    impact: { en: 'One of 10 games Unity chose, out of about 100, for Game Conference MX 2026', es: 'Uno de los 10 juegos que Unity eligió, entre unos 100, para Game Conference MX 2026' },
   },
 
   // ── Texts · new paragraph = \n\n ──
