@@ -13,12 +13,12 @@ export const about = {
   // The "Download CV" button only appears once the file actually exists.
   // These two are made by `npm run cv` (names set in cv/data.js → files.web).
   cv: { en: 'ramis-lao-cv-en.pdf', es: 'ramis-lao-cv-es.pdf' },
-  showCV: false, // true shows the "Download CV" button again
+  showCV: true, // true shows the "Download CV" button again
 
   // Paragraphs are separated by a blank line (\n\n). Wrap keywords in **double asterisks** to highlight them.
   bio: {
-    en: 'Hi! I’m Ramis Lao, a **game programmer and technical designer** based in Mexico City.\n\nI’ve been building interactive software for ten years, the last five of them making games. I studied Game Design at Vancouver Film School, where I won the **Award for Excellence in Code**. With my studio, Crafted Mayhem, I launched Party Demon on Steam, and I now lead the team building Shutterbug Skies. At Hyperbeard, I built Hyper Cheats, the QA and live-ops platform used across all their games.\n\n**I specialize in systems**: architecture, economies, save systems and the tools designers use, two of which I’ve released as open source. I also design UI/UX, and I’ve composed music for some of my games.\n\nOutside games, I’ve been a startup CTO and built apps for clients ([Beyond Games](#projects-beyond)), and I’ve taught for twenty years, including university courses in game development ([Teaching](#teaching)).\n\nI’m looking for a **full-time remote role** at a small or mid-sized studio, in English or Spanish. If that sounds like your team, write to me!',
-    es: '¡Hola! Soy Ramis Lao. **Programo videojuegos y hago diseño técnico** desde la Ciudad de México.\n\nLlevo diez años desarrollando software interactivo, los últimos cinco haciendo videojuegos. Estudié Diseño de Videojuegos en Vancouver Film School, donde gané el **Premio a la Excelencia en Código**. Con mi estudio, Crafted Mayhem, lancé Party Demon en Steam, y ahora dirijo al equipo que desarrolla Shutterbug Skies. En Hyperbeard construí Hyper Cheats, la plataforma de QA y live ops que usan en todos sus juegos.\n\n**Me especializo en sistemas**: arquitectura, economías, sistemas de guardado y las herramientas que usa el equipo de diseño, dos de las cuales publiqué como código abierto. También diseño UI/UX, y he compuesto música para algunos de mis juegos.\n\nFuera de los videojuegos, fui CTO de una startup y he construido apps para clientes ([Más allá de los juegos](#projects-beyond)), y llevo veinte años enseñando, incluidos cursos universitarios de desarrollo de videojuegos ([Docencia](#teaching)).\n\nBusco un puesto **de tiempo completo y remoto** en un estudio pequeño o mediano, para trabajar en inglés o en español. Si suena a tu equipo, ¡escríbeme!',
+    en: 'Hi! I’m Ramis Lao, a **game programmer and technical designer** based in Mexico City.\n\nI’ve been building interactive software for ten years, the last five of them making games. I studied Game Design at Vancouver Film School, where I won the **Award for Excellence in Code**. At Crafted Mayhem, a small indie studio I co-founded, I was lead programmer on Party Demon, released on Steam, and I’m now making Shutterbug Skies in a team of six. At Hyperbeard, I built Hyper Cheats, the QA and live-ops platform used across all their games.\n\n**I specialize in systems**: architecture, economies, save systems and the tools designers use, two of which I’ve released as open source. I also design UI/UX, and I’ve composed music for some of my games.\n\nOutside games, I’ve been a startup CTO and built apps for clients ([Beyond Games](#projects-beyond)), and I’ve taught for twenty years, including university courses in game development ([Teaching](#teaching)).\n\nI’m looking for a **full-time remote role** at a small or mid-sized studio, in English or Spanish. If that sounds like your team, write to me!',
+    es: '¡Hola! Soy Ramis Lao. **Programo videojuegos y hago diseño técnico** desde la Ciudad de México.\n\nLlevo diez años desarrollando software interactivo, los últimos cinco haciendo videojuegos. Estudié Diseño de Videojuegos en Vancouver Film School, donde gané el **Premio a la Excelencia en Código**. En Crafted Mayhem, un pequeño estudio indie que cofundé, lideré la programación de Party Demon, publicado en Steam, y ahora hago Shutterbug Skies en un equipo de seis personas. En Hyperbeard construí Hyper Cheats, la plataforma de QA y live ops que usan en todos sus juegos.\n\n**Me especializo en sistemas**: arquitectura, economías, sistemas de guardado y las herramientas que usa el equipo de diseño, dos de las cuales publiqué como código abierto. También diseño UI/UX, y he compuesto música para algunos de mis juegos.\n\nFuera de los videojuegos, fui CTO de una startup y he construido apps para clientes ([Más allá de los juegos](#projects-beyond)), y llevo veinte años enseñando, incluidos cursos universitarios de desarrollo de videojuegos ([Docencia](#teaching)).\n\nBusco un puesto **de tiempo completo y remoto** en un estudio pequeño o mediano, para trabajar en inglés o en español. Si suena a tu equipo, ¡escríbeme!',
   },
 
 
@@ -27,6 +27,8 @@ export const about = {
    * Skills, shown as playful cards.
    * shape: circle | half | arch | square | triangle | ring | pill
    * color: a color token from src/styles/tokens.css, e.g. 'var(--primary)' (any CSS color also works).
+   *        Keep the same 6 colors repeating in order: the grid has up to 4 columns, so no two
+   *        cards that touch get the same color.
    *        Skip the light ones (--pop, --pop-soft, --primary-soft, --accent-soft): their cards look washed out next to the rest.
    */
   skills: [
@@ -46,22 +48,22 @@ export const about = {
       line: { en: 'Editors and data pipelines that let designers build without waiting on code.', es: 'Editores y pipelines de datos para que el equipo de diseño construya sin esperar a programación.' },
     },
     {
-      shape: 'circle', color: 'var(--primary)',
+      shape: 'circle', color: 'var(--tertiary)',
       name: { en: 'Systems design', es: 'Diseño de sistemas' },
       line: { en: 'Economies, progression and level rules, planned with models and spreadsheets.', es: 'Economías, progresión y reglas de niveles, planeadas con modelos y hojas de cálculo.' },
     },
     {
-      shape: 'arch', color: 'var(--highlight)',
+      shape: 'arch', color: 'var(--primary)',
       name: { en: 'UI/UX design', es: 'Diseño UI/UX' },
       line: { en: 'Game screens and internal tools, from wireframes to the final build.', es: 'Pantallas de juegos y herramientas internas, de los wireframes a la versión final.' },
     },
     {
-      shape: 'triangle', color: 'var(--primary-deep)',
+      shape: 'triangle', color: 'var(--highlight)',
       name: { en: 'Leading teams', es: 'Liderazgo de equipos' },
       line: { en: 'Planning sprints, unblocking people and taking small teams to a finished product.', es: 'Planear sprints, destrabar al equipo y llevar equipos pequeños hasta un producto terminado.' },
     },
     {
-      shape: 'half', color: 'var(--accent)',
+      shape: 'half', color: 'var(--primary-deep)',
       name: { en: 'Full-stack web', es: 'Desarrollo web full-stack' },
       line: { en: 'React and Node.js apps, from the database to the screens.', es: 'Aplicaciones en React y Node.js, de la base de datos a las pantallas.' },
     },
@@ -73,15 +75,15 @@ export const about = {
   ],
 
   // Tools & tech. "core" are the tools I know best (shown first, larger);
-  // "software" is everything else I've used, grouped. Small details live in each project's sheet.
+  // "software" is the rest, grouped: only tools I could start using tomorrow. Small details live in each project's sheet.
   // An item can be a plain name or { en, es } when it needs translating.
   core: ['Unity', 'C#', 'Git', 'Odin Inspector', 'Google Sheets', 'Python', 'JavaScript / TypeScript', 'React', 'Node.js', 'PostgreSQL / MySQL', 'Figma', 'Aseprite'],
   software: [
-    { group: { en: 'Game development', es: 'Desarrollo de videojuegos' }, items: ['Unreal Engine 5', 'Blueprints', 'Pixel Streaming', 'URP', 'Cinemachine', 'Addressables', 'DOTween', 'Easy Save 3', 'Unity Test Framework', 'Wwise', 'FMOD', 'MIDI'] },
-    { group: { en: 'Programming', es: 'Programación' }, items: ['C++', 'Swift', 'HTML & CSS', 'Express', 'Firebase', 'Google Cloud', 'WebSockets', 'jQuery', 'D3.js', 'p5.js', 'three.js'] },
-    { group: { en: 'Hardware & ML', es: 'Hardware y ML' }, items: ['OpenCV', 'PoseNet', 'RFID', { en: 'Neural networks', es: 'Redes neuronales' }, 'pandas', 'NumPy', 'scikit-learn', 'Jupyter'] },
-    { group: { en: 'Design & media', es: 'Diseño y medios' }, items: ['Blender', 'Photoshop', 'Illustrator', 'InDesign', 'Affinity', 'Canva', 'Premiere', 'DaVinci Resolve', 'CapCut'] },
-    { group: { en: 'Workflow', es: 'Flujo de trabajo' }, items: ['Jira', 'Miro', 'Trello', 'dbdiagram.io'] },
+    { group: { en: 'Game development', es: 'Desarrollo de videojuegos' }, items: ['Unreal Engine 5', 'Blueprints', 'URP', 'Cinemachine', 'Addressables', 'DOTween', 'Unity Test Framework'] },
+    { group: { en: 'Programming', es: 'Programación' }, items: ['HTML & CSS', 'Express', 'Firebase', 'Google Cloud', 'WebSockets'] },
+    { group: { en: 'Data & ML', es: 'Datos y ML' }, items: ['pandas', 'NumPy', 'scikit-learn'] },
+    { group: { en: 'Design & media', es: 'Diseño y medios' }, items: ['Photoshop', 'Illustrator', 'InDesign', 'Affinity', 'Premiere', 'DaVinci Resolve'] },
+    { group: { en: 'Workflow', es: 'Flujo de trabajo' }, items: ['Jira', 'Miro', 'Trello'] },
   ],
 
 

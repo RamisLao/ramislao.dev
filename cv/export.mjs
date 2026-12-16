@@ -2,7 +2,7 @@
  * Exports the CV as PDF, in Spanish and English:   npm run cv
  *
  * It starts a temporary Vite server (so the CV can read the website's data and
- * palette), opens cv/cv.html in a headless browser (Edge or Chrome) and prints
+ * palette), opens cv/cv.html in a headless browser (Chrome or Edge) and prints
  * each language twice:
  *   cv/pdf/       the full CV, to send yourself
  *   public/files/ the website copy (no contact lines marked web: false),
@@ -23,9 +23,9 @@ const OUT = { full: join(here, 'pdf'), web: join(root, 'public', 'files') };
 // A Chromium-based browser to print with (first one found).
 const BROWSERS = [
   process.env.CV_BROWSER,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
   '/usr/bin/google-chrome',

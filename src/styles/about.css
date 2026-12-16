@@ -82,10 +82,12 @@
 }
 .skill {
   display: grid;
+  align-content: start;
+  grid-template-rows: 54px;   /* same space for every shape, so the titles line up */
   gap: 6px;
   padding: 22px;
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--c) 13%, var(--surface));
+  background: color-mix(in srgb, var(--c) 27%, var(--surface));
   transition: transform 0.4s var(--ease-bounce);
 }
 .skill:nth-child(odd) {
@@ -99,6 +101,7 @@
 }
 .skill-shape {
   --s: 44px;
+  align-self: end;
   margin-bottom: 10px;
   transition: transform 0.6s var(--ease-bounce);
 }
@@ -175,7 +178,7 @@
   font-size: 1.2rem;
 }
 .skill-line {
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--ink) 85%, var(--ink-soft));
   font-size: 0.95rem;
 }
 

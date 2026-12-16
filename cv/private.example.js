@@ -5,5 +5,4 @@
  */
 export default {
   phone: { shape: 'square', text: '+00 (00) 0000 0000', href: 'tel:+000000000000', web: false },
-  birthdate: { shape: 'half', text: { es: 'Fecha de nacimiento: dd/mmm/aaaa', en: '' }, web: false },
 };

@@ -64,8 +64,8 @@ export default {
       type: 'decision',
       title: { en: 'A wave tool for the designers', es: 'Una herramienta de oleadas para el equipo de diseño' },
       text: {
-        en: 'I co-designed and built the tool used to make every wave. A wave is an ordered list of fixed and random batches; each batch has enemies that always come, plus some picked at random from a pool. The Inspector flags setup mistakes, so designers could test ideas without waiting for a programmer.',
-        es: 'Codiseñé y programé la herramienta con la que se hizo cada oleada. Una oleada es una lista ordenada de grupos fijos y aleatorios; cada grupo tiene enemigos que siempre aparecen, más algunos elegidos al azar de una lista. El Inspector marca los errores de configuración, así que lxs diseñadorxs podían probar ideas sin esperar a unx programadorx.',
+        en: 'I designed and built the tool used to make every wave. A wave is an ordered list of fixed and random batches; each batch has enemies that always come, plus some picked at random from a pool. The Inspector flags setup mistakes, so designers could test ideas without waiting for a programmer.',
+        es: 'Diseñé y programé la herramienta con la que se hizo cada oleada. Una oleada es una lista ordenada de grupos fijos y aleatorios; cada grupo tiene enemigos que siempre aparecen, más algunos elegidos al azar de una lista. El Inspector marca los errores de configuración, así que lxs diseñadorxs podían probar ideas sin esperar a unx programadorx.',
       },
       visual: {
         diagram: 'flow',

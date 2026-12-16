@@ -1,35 +1,69 @@
 /* ============================================================
    CV STYLES — colors and fonts come from the website's
    src/styles/tokens.css, so the CV follows the active palette.
+   One column on white: the site's fonts, palette and small flat shapes.
    ============================================================ */
 
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
   background: var(--bg-tint);
   font-family: var(--font-body);
   color: var(--ink);
-  font-size: 8pt;
-  line-height: 1.34;
+  font-size: 8.5pt;
+  line-height: 1.42;
 }
 a { color: inherit; text-decoration: none; }
-em { font-style: italic; }
+.contact a[href^="http"], .summary a, .project a, .org a, .line a, .job .info a { text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 0.7pt; text-underline-offset: 1.6pt; }
 
-/* ---------- Pages ---------- */
 .page {
-  position: relative;
   width: 210mm;
   height: 297mm;
   margin: 12mm auto;
-  padding: 0 12mm 16mm;
-  background: var(--bg);
+  padding: 11mm 14mm 9mm;
+  background: #fff;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
-  break-after: page;
 }
-.page:last-child { break-after: auto; }
-.page-2 { padding-top: 12mm; }
+
+/* ---------- Header ---------- */
+header { padding-bottom: 4mm; border-bottom: 0.8pt solid var(--line); }
+h1, .role, h2, h3, .project b { font-family: var(--font-display); }
+h1 { font-size: 30pt; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.role { margin-top: 1.2mm; font-size: 13.5pt; font-weight: 700; line-height: 1.2; color: var(--primary); }
+.role + .contact { margin-top: 1.6mm; }
+.contact { font-size: 8pt; color: var(--ink-soft); }
+b { font-weight: 600; }
+.summary { margin-top: 2.6mm; font-size: 8.7pt; }
+
+/* ---------- Sections ---------- */
+section { margin-top: 3.6mm; }
+h2 { display: flex; align-items: center; gap: 1.6mm; margin-bottom: 0.9mm; font-size: 11.5pt; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+
+/* ---------- Flat shapes (the site's shape language) ---------- */
+.shape { --s: 2.9mm; display: inline-block; flex: none; width: var(--s); height: var(--s); background: var(--c); }
+.circle   { border-radius: 50%; }
+.square   { border-radius: 22%; }
+.arch     { background: none; border: calc(var(--s) * 0.28) solid var(--c); border-bottom: 0; border-radius: var(--s) var(--s) 0 0; }
+.ring     { background: none; border: calc(var(--s) * 0.26) solid var(--c); border-radius: 50%; }
+.triangle { clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+
+/* ---------- Jobs and lines ---------- */
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+.date { flex: none; font-size: 7.8pt; color: var(--ink-soft); white-space: nowrap; }
+.job + .job { margin-top: 2.6mm; }
+h3 { font-size: 9.8pt; font-weight: 700; line-height: 1.25; }
+h3.inline { display: inline; } /* short jobs: title and note on one line */
+.org { font-weight: 700; color: var(--ink-soft); }
+.project { margin-top: 1.1mm; }
+.project b { font-size: 9.1pt; font-weight: 700; }
+.info { margin-left: 1mm; font-size: 7.8pt; color: var(--ink-soft); }
+ul { list-style: none; }
+li { position: relative; padding-left: 3.4mm; }
+li::before { content: '•'; position: absolute; left: 0.4mm; font-weight: 600; color: var(--accent); }
 
 /* ---------- Screen-only helpers ---------- */
 .toolbar {
@@ -51,141 +85,3 @@ em { font-style: italic; }
   .toolbar, .warnings { display: none !important; }
   .page { margin: 0; box-shadow: none; outline: none !important; }
 }
-
-/* ---------- Flat shapes (the site's shape language) ---------- */
-.shape { --s: 14px; --c: var(--accent); display: inline-block; flex: none; width: var(--s); height: var(--s); background: var(--c); }
-.circle   { border-radius: 50%; }
-.square   { border-radius: 22%; }
-.half     { height: calc(var(--s) / 2); border-radius: var(--s) var(--s) 0 0; align-self: center; }
-.arch     { background: none; border: calc(var(--s) * 0.28) solid var(--c); border-bottom: 0; border-radius: var(--s) var(--s) 0 0; }
-.ring     { background: none; border: calc(var(--s) * 0.26) solid var(--c); border-radius: 50%; }
-.triangle { clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
-.pill     { height: calc(var(--s) / 2); border-radius: 999px; align-self: center; }
-
-/* ---------- Header: one wide column, like the website's hero ---------- */
-.hero {
-  position: relative;
-  margin: 0 -12mm 6mm;
-  padding: 10mm 12mm 8mm;
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-low) 76%, var(--sky-horizon) 100%);
-  overflow: hidden; /* straight bottom edge, like the website's hero */
-}
-.hero-inner { position: relative; z-index: 1; }
-.hero h1 {
-  font-family: var(--font-display); font-weight: 800;
-  font-size: 40pt; line-height: 0.92; letter-spacing: -0.04em;
-}
-.legal { margin-top: 1.4mm; font-size: 8.6pt; font-weight: 500; color: var(--ink-soft); }
-.role-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3mm 4mm; margin-top: 3mm; }
-.role { font-family: var(--font-display); font-weight: 700; font-size: 14pt; letter-spacing: -0.01em; }
-.disciplines {
-  padding: 1.3mm 4.2mm; border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  font-family: var(--font-display); font-weight: 700; font-size: 8.8pt;
-}
-.disciplines i { font-style: normal; color: var(--ink-soft); margin: 0 0.4em; }
-.summary { margin-top: 2.6mm; max-width: 150mm; font-size: 9.2pt; line-height: 1.4; font-weight: 500; }
-.contact {
-  display: flex; flex-wrap: wrap; gap: 1.8mm 2mm; margin-top: 3.6mm;
-}
-.contact-item {
-  display: inline-flex; align-items: center; gap: 1.8mm;
-  padding: 1.3mm 3mm 1.3mm 2.4mm; border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  font-size: 7.8pt; font-weight: 500;
-}
-.contact-item .shape { --s: 8px; }
-.contact-item .arch, .contact-item .half { --s: 9px; }
-
-/* ---------- Two columns (as in the original CV) ---------- */
-.cols { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-.cols > div > section + section { margin-top: 5mm; }
-
-/* Section titles: shape + title, like the site */
-h2 {
-  display: flex; align-items: center; gap: 2.6mm; margin-bottom: 2.6mm;
-  font-family: var(--font-display); font-weight: 800; font-size: 13pt; letter-spacing: -0.02em;
-}
-h2 .shape { --s: 14px; }
-h2 .half, h2 .pill { --s: 17px; }
-
-/* ---------- Experience entries ---------- */
-.entry {
-  position: relative;
-  padding: 2.4mm 3.4mm 2.6mm 4.2mm;
-  border-radius: var(--radius-sm); background: var(--surface);
-  break-inside: avoid;
-}
-.entry + .entry { margin-top: 2mm; }
-.entry::before { /* colored edge, like the side sheets' accent */
-  content: ''; position: absolute; left: 0; top: 3mm; bottom: 3mm; width: 3px;
-  border-radius: 0 3px 3px 0; background: var(--entry);
-}
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6mm; margin-bottom: 0.8mm; }
-.date {
-  font-family: var(--font-display); font-weight: 600; font-size: 7.2pt;
-  padding: 0.3mm 2.2mm; border-radius: 999px;
-  background: color-mix(in srgb, var(--entry) 20%, var(--surface));
-}
-.mode { font-size: 6.9pt; color: var(--ink-soft); }
-.org { font-size: 7.8pt; font-weight: 700; color: var(--ink-soft); }
-.org span { font-weight: 500; }
-.title { font-family: var(--font-display); font-weight: 700; font-size: 9pt; line-height: 1.2; letter-spacing: -0.01em; margin: 0.3mm 0 1mm; }
-
-ul.dots { list-style: none; display: grid; gap: 0.6mm; font-size: 7.6pt; line-height: 1.32; }
-ul.dots li { position: relative; padding-left: 3.4mm; }
-ul.dots li::before {
-  content: ''; position: absolute; left: 0; top: 0.5em; width: 1.5mm; height: 1.5mm;
-  border-radius: 50%; background: var(--entry);
-}
-
-/* ---------- Cards (page 2) ---------- */
-.card { padding: 3.6mm 4.2mm; border-radius: var(--radius-sm); background: var(--surface); }
-
-/* Education, courses, awards */
-.list { display: grid; gap: 2.2mm; }
-.item { display: grid; grid-template-columns: 16mm 1fr; gap: 2.6mm; line-height: 1.3; break-inside: avoid; }
-.item .yr { font-family: var(--font-display); font-weight: 600; font-size: 7.4pt; color: var(--ink-soft); padding-top: 0.3mm; }
-.item .name { font-weight: 700; font-size: 8pt; line-height: 1.24; }
-.item .note { font-size: 7.5pt; }
-.item .where { font-size: 7.3pt; color: var(--ink-soft); }
-.badge {
-  display: inline-block; margin: 0.8mm 0.6mm 0 0; padding: 0.3mm 2mm; border-radius: 999px;
-  font-size: 6.8pt; font-weight: 700; background: color-mix(in srgb, var(--highlight) 40%, var(--surface));
-}
-
-/* Languages */
-.langs { display: grid; gap: 2mm; }
-.lang { display: grid; grid-template-columns: 17mm 1fr auto; gap: 2.6mm; align-items: center; }
-.lang b { font-weight: 700; }
-.lang small { font-size: 7.4pt; color: var(--ink-soft); }
-.meter { display: flex; gap: 1.2mm; }
-.meter span { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--line); }
-.meter span.on { background: var(--c); }
-
-/* Technical skills: same groups as the website's "Tools & tech" */
-.tools { display: grid; gap: 3mm; }
-.tools h3 {
-  margin-bottom: 1.3mm; font-family: var(--font-display); font-size: 7.2pt; font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 1.3mm; }
-.chips span {
-  display: inline-flex; align-items: center; gap: 1.4mm;
-  padding: 0.7mm 2.3mm 0.7mm 1.9mm; border-radius: 7px;
-  background: color-mix(in srgb, var(--c) 14%, var(--surface));
-  font-weight: 600; font-size: 7.4pt;
-}
-.chips span::before { content: ''; width: 1.5mm; height: 1.5mm; border-radius: 1px; background: var(--c); }
-
-/* ---------- Footer ---------- */
-.foot {
-  position: absolute; left: 12mm; right: 12mm; bottom: 7mm;
-  display: flex; align-items: center; gap: 2.4mm;
-  padding-top: 2.6mm; border-top: 1px solid var(--line);
-  font-size: 7pt; color: var(--ink-soft);
-}
-.foot .brand { display: inline-flex; align-items: center; gap: 1.8mm; font-family: var(--font-display); font-weight: 700; color: var(--ink); }
-.foot .brand-mark { width: 7px; height: 9px; border: 2px solid var(--accent); border-bottom: 0; border-radius: 5px 5px 0 0; }
-.foot .url { margin-left: auto; font-weight: 700; color: var(--primary); }
-.foot .num { margin-left: 4mm; }
