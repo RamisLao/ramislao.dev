@@ -43,7 +43,7 @@
         -webkit-mask-image: radial-gradient(ellipse 48% 52% at 50% 44%, transparent 55%, #000 100%);
         mask-image: radial-gradient(ellipse 48% 52% at 50% 44%, transparent 55%, #000 100%);
       }
-      /* The floor the shapes rest on, and the page-colored edge in front of it */
+      /* The floor the shapes rest on */
       .floor {
         position: absolute;
         left: 0;
@@ -51,15 +51,6 @@
         bottom: 0;
         height: 110px;
         background: #e8c79c;
-      }
-      .edge {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 34px;
-        background: var(--bg);
-        box-shadow: 0 -6px 14px rgba(42, 17, 34, 0.18);
       }
       .text {
         position: absolute;
@@ -145,8 +136,6 @@
       <!-- pill, standing -->
       <rect x="1104" y="444" width="76" height="128" rx="38" fill="var(--primary-soft)" />
     </svg>
-
-    <div class="edge"></div>
 
     <div class="text">
       <h1>Ramis Lao</h1>

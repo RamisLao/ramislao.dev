@@ -1,7 +1,8 @@
-// Remakes the link-preview image: og/card.html → public/og-image.jpg (1200 × 630).
+// Remakes the link-preview image: og/card.html → public/og-image.jpg (1200 × 630),
+// and the LinkedIn header: og/linkedin.html → cv/pdf/linkedin-header.png (1584 × 396, doubled).
 // Needs Chrome or Edge, and ffmpeg (for the JPG). Run with: npm run og
 import { execFileSync } from 'node:child_process';
-import { existsSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
@@ -16,18 +17,28 @@ const browsers = [
 const browser = browsers.find(existsSync);
 if (!browser) throw new Error('No Chrome or Edge found: add its path to og/render.mjs');
 
+function shoot(html, png, width, height, scale) {
+  execFileSync(browser, [
+    '--headless=new',
+    '--disable-gpu',
+    '--hide-scrollbars',
+    `--force-device-scale-factor=${scale}`,
+    `--window-size=${width},${height}`,
+    '--virtual-time-budget=2000', // gives the font time to load
+    `--screenshot=${png}`,
+    pathToFileURL(join(here, html)).href,
+  ], { stdio: 'ignore' });
+}
+
 const png = join(here, 'card.png');
 const jpg = join(here, '..', 'public', 'og-image.jpg');
-execFileSync(browser, [
-  '--headless=new',
-  '--disable-gpu',
-  '--hide-scrollbars',
-  '--force-device-scale-factor=1',
-  '--window-size=1200,630',
-  '--virtual-time-budget=2000', // gives the font time to load
-  `--screenshot=${png}`,
-  pathToFileURL(join(here, 'card.html')).href,
-], { stdio: 'ignore' });
+shoot('card.html', png, 1200, 630, 1);
 execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', png, '-q:v', '3', jpg]);
 rmSync(png);
 console.log('Made public/og-image.jpg');
+
+// Double size, so it stays sharp. It goes next to the CVs, outside the public repo.
+const out = join(here, '..', 'cv', 'pdf');
+mkdirSync(out, { recursive: true });
+shoot('linkedin.html', join(out, 'linkedin-header.png'), 1584, 396, 2);
+console.log('Made cv/pdf/linkedin-header.png');
