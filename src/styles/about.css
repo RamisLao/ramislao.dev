@@ -205,8 +205,9 @@
   border-radius: 20px;
   font-size: 1rem;
   font-weight: 600;
-  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
-  border-color: color-mix(in srgb, var(--primary) 30%, var(--line));
+  background: var(--ink); /* solid, like the selected language button: these stand out from "Also worked with" */
+  border-color: var(--ink);
+  color: var(--surface);
 }
 /* "Also worked with" starts after a divider, so it reads apart from the group names under it */
 .software-core + .software-label {
