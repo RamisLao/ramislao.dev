@@ -163,7 +163,7 @@ export default {
     { en: 'Designed the **database schema** and wrote the migration scripts', es: 'Diseñé el **esquema de la base de datos** y escribí los scripts de migración' },
     { en: 'Fine-tuned every screen directly in **CSS**, and fixed and reworked parts of the **React** frontend', es: 'Ajusté y pulí todas las vistas directamente en **CSS**, y corregí y rehíce partes del frontend en **React**' },
   ],
-  tech: ['React.js', 'CSS', 'PostgreSQL', 'Google Cloud', 'Firebase', 'Google Cloud Storage', 'Figma', 'dbdiagram.io', 'Miro'],
+  tech: ['React.js', 'TypeScript', 'CSS', 'PostgreSQL', 'Google Cloud', 'Firebase', 'Google Cloud Storage', 'Figma', 'dbdiagram.io', 'Miro'],
   credits: [
     { name: 'Sarah Grommelt', role: { en: 'Programming', es: 'Programación' } },
     { name: 'Rafa Arias', role: { en: 'Programming', es: 'Programación' } },
