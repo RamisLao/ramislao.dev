@@ -103,6 +103,7 @@ export function initAbout(root) {
               <span class="study-years">${esc(tr(s.years))}</span>
               <span class="study-name">${esc(tr(s.name))}</span>
               ${tr(s.where) ? `<span class="study-where">${esc(tr(s.where))}</span>` : ''}
+              ${tr(s.note) ? `<span class="study-note">${esc(tr(s.note))}</span>` : ''}
               ${s.grade ? `<span class="study-grade">${esc(tr(cvData.labels.grade))}: <strong>${esc(tr(s.grade))}</strong></span>` : ''}
               ${badgesOf(s).length ? `<span class="study-badges">${badgesOf(s).map((b) => `<span class="study-badge">${esc(b)}</span>`).join('')}</span>` : ''}
             </li>`

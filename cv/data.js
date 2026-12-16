@@ -148,7 +148,7 @@ export const cv = {
 
   studies: [
     { from: '2021', to: '2022', name: { en: 'Diploma in Game Design', es: 'Diploma en Diseño de Videojuegos' }, text: { en: 'Vancouver Film School. Awards: Excellence in Code, Final Project, Board Game.', es: 'Vancouver Film School. Premios: Código, Proyecto Final y Juego de Mesa.' } },
-    { from: '2024', to: '2027', name: { en: 'BA in Digital Graphic Design', es: 'Licenciatura en Diseño Gráfico Digital' }, text: { en: 'UNIR. Expected graduation: January 2027.', es: 'UNIR. Titulación prevista para enero de 2027.' } },
+    { from: '2024', to: '2027', name: { en: 'BA in Digital Graphic Design', es: 'Licenciatura en Diseño Gráfico Digital' }, text: { en: 'UNIR. Coursework completed, graduating in April 2027.', es: 'UNIR. Créditos concluidos, titulación en abril de 2027.' } },
     { from: '2008', to: '2016', name: { en: 'Music Composition', es: 'Composición Musical' }, text: { en: 'UNAM. Coursework completed, degree not conferred. Gabino Barreda Medal (top GPA).', es: 'UNAM. Créditos concluidos, sin titulación. Medalla Gabino Barreda.' } },
   ],
 
@@ -176,7 +176,7 @@ export const cv = {
       years: '2024 – 2027',
       site: true,
       name: { es: 'Licenciatura en Diseño Gráfico Digital', en: 'BA in Digital Graphic Design' },
-      note: { es: 'Titulación prevista para enero de 2027', en: 'Expected graduation: January 2027' },
+      note: { es: 'Créditos concluidos, titulación en abril de 2027', en: 'Coursework completed, graduating in April 2027' },
       grade: '9.48 / 10',
       where: 'UNIR',
       badge: [{ es: 'Diploma en Bases Técnicas del Diseño', en: 'Diploma in Technical Foundations of Design' }, { es: 'Diploma en Producción y Desarrollo de Diseño Gráfico', en: 'Diploma in Graphic Design Production and Development' }, { es: 'Diploma en Desarrollo del Diseño Web', en: 'Diploma in Web Design Development' }],
@@ -200,6 +200,13 @@ export const cv = {
       grade: '94.15 / 100',
       where: { es: 'Vancouver Film School, Canadá', en: 'Vancouver Film School, Canada' },
       badge: [{ es: 'Premio a la Excelencia en Código', en: 'Award for Excellence in Code' }, { es: 'Beca “VFS’ My Year”', en: '“VFS’ My Year” Scholarship' }, { es: 'Premio a Mejor Juego de Mesa', en: 'Best Board Game award' }, { es: 'Premio a Mejor Proyecto Final', en: 'Best Final Project award' }],
+    },
+    {
+      years: '2016 – 2017',
+      site: true,
+      name: { es: 'Especialización en Fundamentos de Computación', en: 'Fundamentals of Computing Specialization' },
+      note: { es: 'Ciencias de la computación de primer año: programación en Python y algoritmos', en: 'First-year computer science: programming in Python and algorithms' },
+      where: { es: 'Rice University, en Coursera', en: 'Rice University, on Coursera' },
     },
   ],
 };
