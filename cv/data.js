@@ -68,7 +68,7 @@ export const cv = {
           points: [
             { en: 'Wrote most of the game’s code: architecture, deck and card systems, pathfinding, save system and most trap effects.', es: 'Escribí la mayor parte del código: arquitectura, mazo y cartas, pathfinding, guardado y la mayoría de las trampas.' },
             { en: 'Co-designed the waves, the path mechanics and the traps.', es: 'Codiseñé las oleadas, las mecánicas del camino y las trampas.' },
-            { en: 'Designed and built the tool designers used to make and test every enemy wave.', es: 'Diseñé y construí la herramienta con la que el equipo de diseño hizo y probó todas las oleadas.' },
+            { en: 'Designed and built tools for designers to make waves, traps and characters without code: 60+ waves and 50+ traps.', es: 'Diseñé y construí las herramientas para crear oleadas, trampas y personajes sin código: más de 60 oleadas y 50 trampas.' },
           ],
         },
         {

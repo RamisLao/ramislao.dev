@@ -42,8 +42,8 @@ export default {
   },
   // summary: "My role" in 1–2 sentences, ~35 words. Many reviewers only read this, so name the strongest work. **bold** works.
   summary: {
-    en: 'As lead programmer, I wrote most of the game’s code: the **architecture**, the **wave tool**, **pathfinding**, the **deck and card systems**, most **trap effects** and the **save system**. I also co-designed the waves, the path mechanics and the traps.',
-    es: 'Como líder de programación, escribí la mayor parte del código del juego: la **arquitectura**, la **herramienta de oleadas**, el **pathfinding**, los **sistemas de mazo y cartas**, la mayoría de los **efectos de trampas** y el **sistema de guardado**. También codiseñé las oleadas, las mecánicas del camino y las trampas.',
+    en: 'As lead programmer, I wrote most of the game’s code: the **architecture**, the **designer tools**, **pathfinding**, the **deck and card systems**, most **trap effects** and the **save system**. I also co-designed the waves, the path mechanics and the traps.',
+    es: 'Como líder de programación, escribí la mayor parte del código del juego: la **arquitectura**, las **herramientas para el equipo de diseño**, el **pathfinding**, los **sistemas de mazo y cartas**, la mayoría de los **efectos de trampas** y el **sistema de guardado**. También codiseñé las oleadas, las mecánicas del camino y las trampas.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '10 people', es: '10 personas' },
@@ -74,6 +74,23 @@ export default {
           { title: { en: 'Batch', es: 'Grupo' }, text: { en: 'Enemies that always come, plus N picked at random from a pool', es: 'Enemigos que siempre aparecen, más N elegidos al azar de una lista' } },
           { title: { en: 'Spawns', es: 'Aparición' }, text: { en: 'A random gap between enemies, like 1–3 s', es: 'Una pausa al azar entre enemigos, como 1–3 s' } },
           { title: { en: 'Rewards', es: 'Recompensas' }, text: { en: 'Gold, cards and upgrades when the wave ends', es: 'Oro, cartas y mejoras al terminar la oleada' } },
+        ],
+      },
+    },
+    {
+      type: 'decision',
+      title: { en: 'A trap tool that only shows what you need', es: 'Una herramienta de trampas que solo muestra lo necesario' },
+      text: {
+        en: 'I designed and built the tool behind the game’s 50+ traps. Designers turn on what a trap does, and only then do its settings appear, most with a short explanation: it has 72 in total, but nobody has to see them all. They could combine effects into new traps on their own, and only needed a programmer for a brand-new effect. I made a similar tool for enemies and guests: how they move, heal, fly, jump over traps or get lost.',
+        es: 'Diseñé y programé la herramienta detrás de las más de 50 trampas del juego. Lxs diseñadorxs activan lo que hace una trampa, y solo entonces aparecen sus opciones, casi todas con una explicación corta: son 72 en total, pero nadie tiene que verlas todas. Podían combinar efectos en trampas nuevas por su cuenta, y solo necesitaban programación para un efecto que no existía. Hice una herramienta parecida para enemigos e invitados: cómo se mueven, curan, vuelan, saltan trampas o se pierden.',
+      },
+      visual: {
+        diagram: 'flow',
+        steps: [
+          { title: { en: 'Where', es: 'Dónde' }, text: { en: 'One room, a line or a cross of rooms, or every room of a type', es: 'Un cuarto, una línea o una cruz de cuartos, o todos los de un tipo' } },
+          { title: { en: 'What it does', es: 'Qué hace' }, text: { en: 'Damage, poison, burn, freeze, slow, stun, drain mana…', es: 'Daño, veneno, quemadura, congelamiento, ralentización, aturdimiento, drenar maná…' } },
+          { title: { en: 'When', es: 'Cuándo' }, text: { en: 'Right away, after a delay or at intervals', es: 'De inmediato, después de un tiempo o a intervalos' } },
+          { title: { en: 'How long', es: 'Cuánto dura' }, text: { en: 'A single use, a number of uses or some seconds', es: 'Un solo uso, varios usos o unos segundos' } },
         ],
       },
     },
@@ -215,7 +232,8 @@ public class EventChannel<T> : DescriptionBaseSO
   ],
   whatIDid: [
     { en: '**Architecture**: event channels, shared variables and runtime sets that connect every system', es: '**Arquitectura**: canales de eventos, variables compartidas y runtime sets que conectan todos los sistemas' },
-    { en: '**Enemies and waves**: the wave tool, movement across floors, **A*** pathfinding and 5 status effects', es: '**Enemigos y oleadas**: la herramienta de oleadas, el movimiento entre pisos, el pathfinding con **A*** y 5 estados alterados' },
+    { en: '**Tools for designers**: the wave, trap and character tools, all in the Unity Inspector', es: '**Herramientas para el equipo de diseño**: las de oleadas, trampas y personajes, todas en el Inspector de Unity' },
+    { en: '**Enemies**: movement across floors, **A*** pathfinding and 5 status effects', es: '**Enemigos**: el movimiento entre pisos, el pathfinding con **A*** y 5 estados alterados' },
     { en: '**Castle building**: the room shop, room placement and the path players draw through the castle', es: '**Construcción del castillo**: la tienda de cuartos, la colocación de cuartos y el camino que lxs jugadorxs trazan en el castillo' },
     { en: '**Cards and traps**: the deck, hand, mana and recycling systems, and most trap and card effects', es: '**Cartas y trampas**: los sistemas de mazo, mano, maná y reciclaje, y la mayoría de los efectos de trampas y cartas' },
     { en: '**Progression and game flow**: set collections, upgrades, rewards, the save system, game phases, dialogue and the tutorial', es: '**Progresión y flujo del juego**: colecciones, mejoras, recompensas, el sistema de guardado, las fases del juego, los diálogos y el tutorial' },
