@@ -205,6 +205,30 @@
   cursor: pointer;
   transition: transform 0.25s var(--ease-bounce), background 0.2s, color 0.2s;
 }
+/* The three icons are one set: solid, chunky and rounded like the shapes, each in its own color */
+.hero-tool svg {
+  width: 21px;
+  height: 21px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-tool .is-solid {
+  fill: currentColor;
+  stroke-width: 1.8;
+}
+[data-hero-explode] {
+  color: var(--accent);
+}
+[data-hero-add] {
+  color: var(--secondary);
+}
+[data-hero-reset] {
+  color: var(--primary);
+}
 @media (hover: none), (pointer: coarse) {
   .hero-tool {
     display: grid;
@@ -307,17 +331,10 @@
   color: var(--ink);
 }
 
-/* The lit fuse on the explosion button's bomb */
-.hero-spark {
-  color: var(--accent);
-}
-.hero-tool:active .hero-spark {
-  color: inherit;
-}
-
 /* Phones: the front of the floor is a strip that holds the controls — the
-   scroll arrow on the left, the playground buttons on the right. It has the
-   floor's color, so it reads as part of the hero and not of the page below */
+   scroll arrow on the left, the playground buttons on the right. It is a
+   darker shade of the floor, like the front of a shelf, so it reads as part
+   of the hero and not of the page below */
 @media (max-width: 700px) {
   /* A taller strip (the edge's line runs through the middle of its drawing, so
      the strip is half of this): room for the arrow and its little bob */
@@ -325,7 +342,10 @@
     height: calc(124px + 24px);
   }
   .hero-wave svg {
-    fill: color-mix(in srgb, var(--sky-horizon) 84%, var(--primary-deep));
+    /* Starts 4px higher, over the floor's front edge, so no sky shows between them */
+    height: calc(100% + 4px);
+    margin-top: -4px;
+    fill: color-mix(in srgb, color-mix(in srgb, var(--sky-horizon) 80%, var(--primary-deep)) 84%, var(--accent));
     filter: none;
   }
   .hero-scroll {
