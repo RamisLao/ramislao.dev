@@ -361,8 +361,11 @@
     width: 38px;
     height: 38px;
     background: var(--bg);
+    /* Like real buttons fixed to the front of the shelf: a thin rim, then their shadow falling below */
+    box-shadow: 0 1.5px 0 color-mix(in srgb, var(--bg) 86%, var(--ink)), 0 3px 6px color-mix(in srgb, var(--ink) 24%, transparent);
   }
   .hero-tool:active {
     background: var(--accent);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 24%, transparent); /* pushed in */
   }
 }
