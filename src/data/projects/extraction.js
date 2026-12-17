@@ -29,7 +29,7 @@ export default {
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
-  org: { name: 'Crafted Mayhem', url: 'https://craftedmayhem.studio/', type: 'studio' }, // type: studio · startup · company · collective · freelance · independent
+  org: { name: 'Crafted Mayhem', url: 'https://www.craftedmayhem.studio/', type: 'studio' }, // type: studio · startup · company · collective · freelance · independent
   // client: { name: '…', url: 'https://…' },  // or 'Client name'
 
   // ── Buttons ─────────────────────────────────────────────

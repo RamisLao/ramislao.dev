@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   The LinkedIn header (1584 × 396), a wide sibling of card.html.
-  The profile photo covers the bottom left (more on phones), so the words start at x = 520.
+  The profile photo covers the bottom left (more on phones), so the centered words stay small enough to clear it.
   To remake it after editing this file, run:  npm run og
 -->
 <html lang="en">
@@ -49,18 +49,19 @@
         height: 62px;
         background: #e8c79c;
       }
-      .text { position: absolute; left: 520px; top: 46px; }
-      h1 { font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+      .text { position: absolute; left: 792px; top: 38px; transform: translateX(-50%); text-align: center; }
+      h1 { font-size: 104px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+      .role { margin-top: 14px; font-size: 39px; font-weight: 700; line-height: 1; white-space: nowrap; }
       .words {
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 16px;
         margin-top: 24px;
-        font-size: 40px;
+        font-size: 36px;
         font-weight: 600;
         line-height: 1;
       }
-      .url { margin-top: 20px; font-size: 33px; font-weight: 600; line-height: 1; }
       svg.pile { position: absolute; bottom: 0; left: 0; }
     </style>
   </head>
@@ -81,7 +82,8 @@
     </svg>
 
     <div class="text">
-      <h1>Game Programmer<br />&amp; Technical Designer</h1>
+      <h1>Ramis Lao</h1>
+      <div class="role">Game Programmer &amp; Technical Designer</div>
       <div class="words">
         Systems
         <svg width="18" height="18"><circle cx="9" cy="9" r="9" fill="var(--accent)" /></svg>
@@ -89,16 +91,22 @@
         <svg width="18" height="18"><rect width="18" height="18" rx="2" fill="var(--secondary)" /></svg>
         Gameplay
       </div>
-      <div class="url">ramislao.craftedmayhem.studio</div>
     </div>
     <script>
-      // The wall pattern: a 48 px grid where each shape is shown or hidden at random.
-      // Change SEED for another arrangement, and SHOW for more or fewer shapes.
-      const SEED = Number(new URLSearchParams(location.search).get('seed')) || 4;
-      const SHOW = 0.5;
+      // The wall pattern: shapes scattered at random, with no grid. Each one gets a random
+      // place, kind, size and angle, and only has to keep GAP pixels away from the others.
+      // Change SEED for another arrangement, and GAP for more or fewer shapes.
+      const params = new URLSearchParams(location.search);
+      const SEED = Number(params.get('seed')) || 12;
+      const GAP = 46;
       const shapes = [
-        ['<circle r="13" fill="#5b2660" />', '<path d="M-12 13 V-2 a12 12 0 0 1 24 0 V13 h-8 V-2 a4 4 0 0 0 -8 0 V13 z" fill="#2c5c9c" />'],
-        ['<path d="M-12 11 L0 -11 L12 11 z" fill="#b3174e" />', '<rect x="-11" y="-11" width="22" height="22" rx="3" fill="#e8461f" />'],
+        '<circle r="13" fill="#5b2660" />',
+        '<path d="M-12 13 V-2 a12 12 0 0 1 24 0 V13 h-8 V-2 a4 4 0 0 0 -8 0 V13 z" fill="#2c5c9c" />',
+        '<path d="M-12 11 L0 -11 L12 11 z" fill="#b3174e" />',
+        '<rect x="-11" y="-11" width="22" height="22" rx="3" fill="#e8461f" />',
+        '<circle r="10" fill="none" stroke="#2c5c9c" stroke-width="6" />',
+        '<path d="M-14 7 a14 14 0 0 1 28 0 z" fill="#5b2660" />',
+        '<rect x="-15" y="-7" width="30" height="14" rx="7" fill="#b3174e" />',
       ];
       let state = SEED;
       const random = () => {
@@ -108,17 +116,31 @@
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
       document.fonts.load('800 68px Outfit').then(() => {
-        // Never behind the words: measure each line and keep clear of it
-        const range = document.createRange();
-        range.selectNodeContents(document.querySelector('.text'));
-        const lines = [...range.getClientRects()].filter((r) => r.width < 1000 && r.height < 100);
-        const hitsText = (x, y) => lines.some((r) => x > r.left - 22 && x < r.right + 22 && y > r.top - 10 && y < r.bottom + 10);
+        // Never behind the words: measure the words themselves, not their boxes, so the gap follows the text
+        const lines = [...document.querySelectorAll('.text svg')].map((el) => el.getBoundingClientRect());
+        const walk = document.createTreeWalker(document.querySelector('.text'), NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          if (!walk.currentNode.data.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(walk.currentNode);
+          lines.push(...range.getClientRects());
+        }
+        const hitsText = (x, y) => lines.some((r) => x > r.left - 30 && x < r.right + 30 && y > r.top - 12 && y < r.bottom + 12);
+        const hitsPile = (x, y) => x > 1140 && y > (x > 1310 && x < 1440 ? 215 : 238);
         let svg = '';
-        for (let row = 0; row < 7; row++)
-          for (let col = 0; col < 33; col++) {
-            const x = 24 + col * 48, y = 24 + row * 48;
-            if (random() < SHOW && !hitsText(x, y)) svg += `<g transform="translate(${x} ${y})">${shapes[row % 2][col % 2]}</g>`;
-          }
+        const placed = [];
+        for (let tries = 0; tries < 6000; tries++) {
+          const x = random() * 1584, y = random() * 314;
+          if (hitsText(x, y) || hitsPile(x, y)) continue;
+          if (placed.some((q) => Math.hypot(q.x - x, q.y - y) < q.gap)) continue;
+          // Not the same kind as a close neighbor
+          const near = placed.filter((q) => Math.hypot(q.x - x, q.y - y) < 85).map((q) => q.kind);
+          let kind = Math.floor(random() * shapes.length);
+          while (near.includes(kind) && new Set(near).size < shapes.length) kind = Math.floor(random() * shapes.length);
+          // Uneven gaps, so some areas are fuller and others emptier
+          placed.push({ x, y, kind, gap: GAP + random() * 34 });
+          svg += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.floor(random() * 360)}) scale(${(0.75 + random() * 0.5).toFixed(2)})">${shapes[kind]}</g>`;
+        }
         document.querySelector('.decal').innerHTML = svg;
       });
     </script>

@@ -40,8 +40,8 @@ export const teaching = [
       es: 'Conferencias y clases prácticas en universidades, como embajadorx académicx del programa de Diseño de Videojuegos de Vancouver Film School.',
     },
     summary: {
-      en: 'I gave a talk on the **myths of generative AI** to audiences of hundreds, and taught hands-on classes where students built a **2D platformer** and learned the tricks behind **game feel**.',
-      es: 'Di una conferencia sobre los **mitos de la IA generativa** ante cientos de personas, e impartí clases prácticas en las que lxs estudiantes construyeron un **juego de plataformas 2D** y aprendieron los trucos detrás del **game feel**.',
+      en: 'I gave two talks on the **myths of generative AI** to audiences of hundreds, and taught hands-on classes where students built a **2D platformer** and learned the tricks behind **game feel**.',
+      es: 'Di dos conferencias sobre los **mitos de la IA generativa** ante cientos de personas, e impartí clases prácticas en las que lxs estudiantes construyeron un **juego de plataformas 2D** y aprendieron los trucos detrás del **game feel**.',
     },
     facts: {
       students: { en: 'Hundreds per talk', es: 'Cientos por conferencia' },
