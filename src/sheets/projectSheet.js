@@ -51,7 +51,7 @@ function clientBadge(client) {
 /** Steam / itch.io buttons first, then any other links. */
 function linkButtons(p) {
   const buttons = [];
-  if (p.steam) buttons.push({ cls: 'btn-store btn-steam', label: t('store.steam'), url: p.steam });
+  if (p.steam) buttons.push({ cls: 'btn-store btn-steam', label: t(p.wishlist ? 'store.steamWishlist' : 'store.steam'), url: p.steam });
   if (p.itch) buttons.push({ cls: 'btn-store btn-itch', label: t('store.itch'), url: p.itch });
   for (const l of p.links || []) buttons.push({ cls: '', label: tr(l.label), url: l.url });
   if (!buttons.length) return '';

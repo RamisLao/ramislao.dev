@@ -73,7 +73,7 @@ export const cv = {
         },
         {
           name: 'Shutterbug Skies', href: 'https://ramislao.craftedmayhem.studio/?project=shutterbug-skies',
-          info: { en: 'Idle desktop companion · In development · Team of 6 · One of 10 games Unity chose for Game Conference MX', es: 'Idle de escritorio · En desarrollo · 6 personas · Uno de 10 juegos elegidos por Unity para Game Conference MX' },
+          info: { en: 'Idle desktop companion · Coming to [Steam](https://store.steampowered.com/app/5523830/Shutterbug_Skies_Idle_Camping/) · Team of 6 · One of 10 games Unity chose for Game Conference MX', es: 'Idle de escritorio · Pronto en [Steam](https://store.steampowered.com/app/5523830/Shutterbug_Skies_Idle_Camping/) · 6 personas · Uno de 10 juegos elegidos por Unity para Game Conference MX' },
           points: [
             { en: 'Plan sprints, and lead programming and technical design: architecture, most core systems and a custom desktop window.', es: 'Planeo los sprints y dirijo la programación y el diseño técnico: arquitectura, sistemas centrales y ventana propia.' },
             { en: 'Built a Google Sheets-to-Unity tool for about 20 kinds of data, so the team balances the game without opening Unity.', es: 'Construí una herramienta que lleva unos 20 tipos de datos de Google Sheets a Unity, para balancear sin abrirlo.' },

@@ -65,6 +65,7 @@
  *             org + client together = client work: done at that org
  *             (e.g. Crafted Mayhem + Kambio), or as a freelancer ('freelance' + client).
  * steam       Steam store page link (optional) → "View on Steam" button
+ * wishlist    true while the game isn't out yet (optional) → the button says "Wishlist on Steam"
  * itch        itch.io page link (optional)     → "View on itch.io" button
  * links       any other buttons: [{ label: { en, es }, url: 'https://...' }]
  * pitch       ONE sentence (≈25 words max) shown under the title: what the project is.

@@ -21,6 +21,8 @@ export default {
     { src: 'about_5.mp4', caption: { en: 'Customizing the camp and Kes’s outfit', es: 'Personalizando el campamento y el atuendo de Kes' } },
     { src: 'about_4.mp4', caption: { en: 'The camera shop: cameras, film and lenses', es: 'La tienda de fotografía: cámaras, rollos y lentes' } },
     { src: 'about_1.mp4', caption: { en: 'Kes rests at camp between photo hunts', es: 'Kes descansa en el campamento entre sesiones de fotos' } },
+    { src: 'gcmx-2026-sarah-and-juan.jpg', caption: { en: 'Sarah and Juan at our stand at Game Conference MX 2026', es: 'Sarah y Juan en nuestro stand en Game Conference MX 2026' } },
+    { src: 'gcmx-2026-visitor-playing.jpg', caption: { en: 'A visitor playing the demo at Game Conference MX 2026', es: 'Unx visitante jugando el demo en Game Conference MX 2026' } },
   ],
 
   // ── Made with / for (use the ones that apply) ─────────────
@@ -29,6 +31,7 @@ export default {
 
   // ── Buttons ─────────────────────────────────────────────
   steam: 'https://store.steampowered.com/app/5523830/Shutterbug_Skies_Idle_Camping/',
+  wishlist: true,                              // remove when the game is released
   // itch: 'https://….itch.io/…',
   links: [
     { label: { en: 'Our save system: Noys Save', es: 'Nuestro sistema de guardado: Noys Save' }, url: 'https://github.com/Noys-Studio/Noys-Save' },
