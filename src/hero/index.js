@@ -5,7 +5,31 @@ import { esc } from '../utils/dom.js';
 // Three clearly different hues: blue, green, crimson
 const ROLE_COLORS = ['var(--secondary)', 'var(--tertiary, #23703a)', 'var(--primary)'];
 
+/**
+ * Keeps the hero the same height while scrolling on touch screens: some phone browsers
+ * (and browsers inside apps) resize the page when their bars hide, which would stretch the
+ * hero and shake the shapes. It's measured again only when the width changes (turning the phone).
+ */
+function lockHeight(hero) {
+  if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  let width = 0;
+  const measure = () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    hero.style.removeProperty('--svh');
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;height:calc(100 * var(--svh))';
+    hero.append(probe);
+    hero.style.setProperty('--svh', `${probe.getBoundingClientRect().height / 100}px`);
+    probe.remove();
+  };
+  measure();
+  window.addEventListener('resize', measure);
+}
+
 export function initHero() {
+  lockHeight(document.getElementById('home'));
+
   // "Production · Programming · Design" — each word in its own color
   const roles = document.querySelector('[data-hero-roles]');
   const renderRoles = () => {

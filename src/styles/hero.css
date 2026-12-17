@@ -1,8 +1,18 @@
+/* 1% of the screen's height. On touch screens hero/index.js fixes it in pixels, because some
+   phone browsers change it while scrolling, when their bars hide */
+.hero {
+  --svh: 1vh;
+}
+@supports (height: 1svh) {
+  .hero {
+    --svh: 1svh;
+  }
+}
+
 .hero {
   position: relative;
   /* Shorter than the screen so the first projects peek in below */
-  height: 64vh;
-  height: 64svh;
+  height: calc(64 * var(--svh));
   min-height: 460px;
   display: grid;
   place-items: center;
@@ -31,7 +41,7 @@
   left: 0;
   right: 0;
   bottom: -1px;
-  height: calc(clamp(56px, 9svh, 100px) + 24px);
+  height: calc(clamp(56px, calc(9 * var(--svh)), 100px) + 24px);
   padding-top: 24px;
   overflow: hidden;
   pointer-events: none;
@@ -111,7 +121,7 @@
 
 .hero-scroll {
   position: absolute;
-  bottom: clamp(18px, 4vh, 40px);
+  bottom: clamp(18px, calc(4 * var(--svh)), 40px);
   left: 50%;
   translate: -50% 0;
   display: grid;
@@ -184,7 +194,7 @@
 .hero-tools {
   position: absolute;
   right: var(--gutter);
-  bottom: calc(clamp(56px, 9svh, 100px) / 2 + 14px);
+  bottom: calc(clamp(56px, calc(9 * var(--svh)), 100px) / 2 + 14px);
   display: flex;
   align-items: center;
   gap: 8px;

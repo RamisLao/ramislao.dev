@@ -641,9 +641,9 @@ export function createHeroScene(container) {
     camera.position.z = camera.aspect < 0.8 ? 26 : 18;
     camera.updateProjectionMatrix();
     view();
-    // Rebuild the walls only for a real change: on phones the browser bar hiding and
-    // showing while scrolling nudges the height, and moving the floor would shake the pile
-    const changed = !started || w !== lastSize.w || Math.abs(h - lastSize.h) > 120;
+    // The floor always follows the hero's edge (on phones the hero keeps its height while
+    // scrolling, see lockHeight in index.js, so the pile isn't shaken)
+    const changed = !started || w !== lastSize.w || h !== lastSize.h;
     if (changed) {
       lastSize = { w, h };
       box = buildWalls();
