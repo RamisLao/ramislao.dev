@@ -205,20 +205,19 @@
   cursor: pointer;
   transition: transform 0.25s var(--ease-bounce), background 0.2s, color 0.2s;
 }
-/* The three icons are one set: solid, chunky and rounded like the shapes, each in its own color */
+/* The three icons are one set: thick, rounded lines, each in its own color */
 .hero-tool svg {
   width: 21px;
   height: 21px;
   overflow: visible;
   fill: none;
   stroke: currentColor;
-  stroke-width: 5.2;
+  stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.hero-tool .is-solid {
-  fill: currentColor;
-  stroke-width: 1.8;
+.hero-tool .is-flame {
+  stroke-width: 3.4; /* a closed shape looks heavier, so its line is a bit thinner to match */
 }
 [data-hero-explode] {
   color: var(--accent);
@@ -345,7 +344,7 @@
     /* Starts 4px higher, over the floor's front edge, so no sky shows between them */
     height: calc(100% + 4px);
     margin-top: -4px;
-    fill: color-mix(in srgb, color-mix(in srgb, var(--sky-horizon) 80%, var(--primary-deep)) 84%, var(--accent));
+    fill: color-mix(in srgb, color-mix(in srgb, var(--sky-horizon) 70%, var(--primary-deep)) 90%, var(--accent));
     filter: none;
   }
   .hero-scroll {
