@@ -307,13 +307,26 @@
   color: var(--ink);
 }
 
-/* Phones: the strip of page color under the floor holds the controls — the
-   scroll arrow on the left, the playground buttons on the right */
+/* The lit fuse on the explosion button's bomb */
+.hero-spark {
+  color: var(--accent);
+}
+.hero-tool:active .hero-spark {
+  color: inherit;
+}
+
+/* Phones: the front of the floor is a strip that holds the controls — the
+   scroll arrow on the left, the playground buttons on the right. It has the
+   floor's color, so it reads as part of the hero and not of the page below */
 @media (max-width: 700px) {
   /* A taller strip (the edge's line runs through the middle of its drawing, so
      the strip is half of this): room for the arrow and its little bob */
   .hero-wave {
     height: calc(124px + 24px);
+  }
+  .hero-wave svg {
+    fill: color-mix(in srgb, var(--sky-horizon) 84%, var(--primary-deep));
+    filter: none;
   }
   .hero-scroll {
     left: var(--gutter);
@@ -328,5 +341,9 @@
   .hero-tool {
     width: 38px;
     height: 38px;
+    background: var(--bg);
+  }
+  .hero-tool:active {
+    background: var(--accent);
   }
 }

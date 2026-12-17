@@ -67,6 +67,9 @@
 
 /* Phones: each part becomes a swipeable strip, each card most of the screen wide */
 @media (max-width: 700px) {
+  .section-projects {
+    padding-top: 32px;
+  }
   .section-projects .project-grid { /* more specific: the grid's own rule comes later in this file */
     grid-template-columns: none;
     grid-auto-flow: column;

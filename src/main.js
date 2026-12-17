@@ -26,6 +26,10 @@ initContact(document.getElementById('contact'));
 
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
 
+// The back-to-top arrow only shows once the hero is completely out of view
+const toTop = document.querySelector('.to-top');
+new IntersectionObserver(([entry]) => toTop.classList.toggle('visible', !entry.isIntersecting)).observe(document.getElementById('home'));
+
 // Favicon (the circle, the logo's first shape) drawn in the --accent token color, so it follows tokens.css too
 const favicon = document.querySelector('link[rel="icon"]');
 if (favicon) {

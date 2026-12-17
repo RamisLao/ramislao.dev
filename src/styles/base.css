@@ -143,6 +143,7 @@ button {
 }
 
 /* ---------- Back to top ---------- */
+/* Hidden until the hero is out of view (main.js adds .visible) */
 .to-top {
   position: fixed;
   right: clamp(16px, 3vw, 28px);
@@ -156,7 +157,13 @@ button {
   background: var(--ink);
   color: var(--on-dark);
   box-shadow: var(--shadow);
-  transition: transform 0.3s var(--ease-bounce), background 0.2s;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s var(--ease-bounce), background 0.2s, opacity 0.3s, visibility 0.3s;
+}
+.to-top.visible {
+  opacity: 1;
+  visibility: visible;
 }
 .to-top:hover {
   background: var(--accent);
