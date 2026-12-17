@@ -27,8 +27,29 @@ function lockHeight(hero) {
   window.addEventListener('resize', measure);
 }
 
+/** The playground buttons go in when pressed, and stay in long enough for a quick tap to show it. */
+function initPress(hero) {
+  const MIN_MS = 130;
+  hero.querySelectorAll('.hero-tool').forEach((button) => {
+    let since = 0;
+    let timer;
+    const release = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => button.classList.remove('is-pressed'), Math.max(0, since + MIN_MS - performance.now()));
+    };
+    button.addEventListener('pointerdown', () => {
+      clearTimeout(timer);
+      since = performance.now();
+      button.classList.add('is-pressed');
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => button.addEventListener(type, release));
+  });
+}
+
 export function initHero() {
-  lockHeight(document.getElementById('home'));
+  const hero = document.getElementById('home');
+  lockHeight(hero);
+  initPress(hero);
 
   // "Production · Programming · Design" — each word in its own color
   const roles = document.querySelector('[data-hero-roles]');

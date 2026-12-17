@@ -213,7 +213,9 @@
   color: var(--ink);
   box-shadow: var(--shadow);
   cursor: pointer;
-  transition: transform 0.25s var(--ease-bounce), background 0.2s, color 0.2s;
+  /* Letting go: it springs back out */
+  transition: transform 0.35s var(--ease-bounce), box-shadow 0.25s, background 0.25s;
+  -webkit-tap-highlight-color: transparent;
 }
 /* The three icons are one set: thick, rounded lines, each in its own color */
 .hero-tool svg {
@@ -243,10 +245,14 @@
     display: grid;
   }
 }
-.hero-tool:active {
-  transform: scale(0.9);
-  background: var(--accent);
-  color: var(--on-dark);
+/* Pushed into the table: it sinks, its rim and shadow disappear, and the edge around it
+   shades its top (hero/index.js adds the class, so a quick tap shows it too) */
+.hero-tool.is-pressed {
+  transform: translateY(2px) scale(0.93);
+  background: color-mix(in srgb, var(--bg) 88%, var(--ink));
+  box-shadow: 0 0 0 transparent, inset 0 3px 5px color-mix(in srgb, var(--ink) 32%, transparent);
+  transition-duration: 0.07s;
+  transition-timing-function: ease-out;
 }
 .hero-tool:focus-visible {
   outline: 3px solid var(--accent-text);
@@ -367,15 +373,13 @@
   .hero-tools {
     bottom: 15px; /* lined up with the arrow */
   }
-  .hero-tool {
-    width: 38px;
-    height: 38px;
+  .hero-tool:not(.is-pressed) {
     background: var(--bg);
     /* Like real buttons fixed to the front of the shelf: a thin rim, then their shadow falling below */
     box-shadow: 0 1.5px 0 color-mix(in srgb, var(--bg) 86%, var(--ink)), 0 3px 6px color-mix(in srgb, var(--ink) 24%, transparent);
   }
-  .hero-tool:active {
-    background: var(--accent);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 24%, transparent); /* pushed in */
+  .hero-tool {
+    width: 38px;
+    height: 38px;
   }
 }
