@@ -34,7 +34,7 @@ export default {
 
   // ── Buttons ─────────────────────────────────────────────
   // steam: 'https://store.steampowered.com/app/…',
-  itch: 'https://vfs-gdpg.itch.io/luna',
+  itch: 'https://ramislao.itch.io/luna',
   links: [
     { label: { en: 'The package this approach became: Noys Comms', es: 'El paquete en el que se convirtió este enfoque: Noys Comms' }, url: 'https://github.com/Noys-Studio/Noys-Comms' },
   ],
@@ -46,8 +46,8 @@ export default {
     es: 'Un hack and slash roguelike en el que juegas como Luna, una joven monja teuschen que debe superar la Prueba de las Puertas para convertirse, al fin, en maestra.',
   },
   summary: {
-    en: 'I built the tools and systems behind every level: the **trial tool** designers used to script each one, the **wave tool**, the **objectives**, and each trial’s own mechanic. I also co-designed and built the **enemy AI**, wrote the team’s **code conventions**, and composed **all the music**.',
-    es: 'Construí las herramientas y los sistemas detrás de cada nivel: la **herramienta de pruebas** con la que lxs diseñadorxs armaban cada una, la **herramienta de oleadas**, los **objetivos** y la mecánica propia de cada prueba. También codiseñé y programé la **IA de los enemigos**, escribí las **convenciones de código** del equipo y compuse **toda la música**.',
+    en: 'I built the tools and systems behind every level: the **trial tool** designers used to script each one, the **wave tool**, the **objectives**, and each trial’s own mechanic. I also co-designed and built the **enemy AI**, wrote the **story** and the team’s **code conventions**, and composed **all the music**.',
+    es: 'Construí las herramientas y los sistemas detrás de cada nivel: la **herramienta de pruebas** con la que lxs diseñadorxs armaban cada una, la **herramienta de oleadas**, los **objetivos** y la mecánica propia de cada prueba. También codiseñé y programé la **IA de los enemigos**, escribí la **historia** y las **convenciones de código** del equipo, y compuse **toda la música**.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '10 people (6 core + 4 external)', es: '10 personas (6 del equipo base + 4 externas)' },
@@ -155,6 +155,7 @@ export default {
     { en: 'The **game flow**: choosing trials, moving between scenes, and keeping progress for the whole run (4 trials to win, 3 failures allowed)', es: 'El **flujo del juego**: elegir pruebas, cambiar de escena y conservar el progreso durante toda la partida (4 pruebas para ganar, 3 fallos permitidos)' },
     { en: '**Debug tools**: jump to any scene, spawn any enemy or a stronger version, heal or kill the player, complete objectives and skip waves', es: '**Herramientas de depuración**: saltar a cualquier escena, generar cualquier enemigo o una versión más fuerte, curar o matar a lx jugadorx, cumplir objetivos y saltar oleadas' },
     { en: 'The **camera** with Cinemachine, and melee and ranged attacks that still hit when they barely miss', es: 'La **cámara** con Cinemachine, y ataques cuerpo a cuerpo y a distancia que aciertan aunque fallen por poco' },
+    { en: 'Wrote the game’s **story** and its **characters**', es: 'Escribí la **historia** del juego y sus **personajes**' },
     { en: 'Composed **all of the game’s music**, and **recorded and edited** the protagonist’s **voice**', es: 'Compuse **toda la música** del juego, y **grabé y edité la voz** de la protagonista' },
   ],
   tech: ['Unity', 'C#', 'Cinemachine'],                                    // chips, e.g. ['Unity', 'C#', 'Blender']

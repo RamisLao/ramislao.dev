@@ -120,7 +120,7 @@ export const cv = {
       projects: [
         {
           name: 'Luna', href: 'https://ramislao.craftedmayhem.studio/?project=luna',
-          info: { en: 'Roguelike hack-and-slash · Released on [itch.io](https://vfs-gdpg.itch.io/luna) · Team of 10 · Best Final Project award', es: 'Hack-and-slash roguelike · Publicado en [itch.io](https://vfs-gdpg.itch.io/luna) · 10 personas · Premio a Mejor Proyecto Final' },
+          info: { en: 'Roguelike hack-and-slash · Released on [itch.io](https://ramislao.itch.io/luna) · Team of 10 · Best Final Project award', es: 'Hack-and-slash roguelike · Publicado en [itch.io](https://ramislao.itch.io/luna) · 10 personas · Premio a Mejor Proyecto Final' },
           points: [
             { en: 'Built the tools designers used to script every level, its waves and its objectives, and each level’s own mechanic.', es: 'Construí las herramientas para armar cada nivel, sus oleadas y sus objetivos, y la mecánica propia de cada uno.' },
             { en: 'Co-designed and built the enemy AI: state machines, and enemies that coordinate to fight as a group.', es: 'Codiseñé y construí la IA: máquinas de estados y enemigos que se coordinan para pelear en grupo.' },
