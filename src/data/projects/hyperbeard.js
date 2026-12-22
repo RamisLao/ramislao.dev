@@ -47,7 +47,7 @@ export default {
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: '3 people', es: '3 personas' },
-    platform: { en: 'Web app + Unity tools', es: 'App web + herramientas en Unity' },
+    platform: { en: 'Web app + Unity tools for mobile games', es: 'App web + herramientas en Unity para juegos móviles' },
     format: { en: 'Internal tool · QA and live ops', es: 'Uso interno · QA y live ops' },
     status: { en: 'Live', es: 'En línea' },
     impact: { en: 'Used by QA, player support and social media', es: 'La usan QA, atención a jugadorxs y redes sociales' },
@@ -55,8 +55,8 @@ export default {
 
   // ── Texts · new paragraph = \n\n ──
   description: {
-    en: 'Hyper Cheats is a web app I developed for Hyperbeard, a Mexican video game studio. It makes the tools the studio uses to test and debug its games far easier to use, along with the system it uses to give players gift codes.\n\nIts core is the code batch: a list of changes to a game’s variables and calls to its methods. Codes are made from batches in bulk, with use limits, an expiry date and the groups that can use them, and they can also travel inside push notifications sent through Firebase. The platform also manages users, groups and devices, snapshots (“photographs” of a game’s state at a specific moment) and macros (recorded sequences of a player’s actions).',
-    es: 'Hyper Cheats es una aplicación web que desarrollé para Hyperbeard, un estudio mexicano de videojuegos. Hace mucho más fáciles de usar las herramientas con las que el estudio prueba y depura sus juegos, al igual que el sistema con el que entrega códigos de regalo a sus jugadorxs.\n\nSu núcleo es el code batch: una lista de cambios a las variables de un juego y de llamadas a sus métodos. Los códigos se crean en lote a partir de los batches, con límites de uso, una fecha de vencimiento y los grupos que pueden usarlos, y también pueden viajar dentro de notificaciones push enviadas con Firebase. La plataforma también gestiona usuarixs, grupos y dispositivos, snapshots (“fotografías” del estado de un juego en un momento específico) y macros (secuencias grabadas de las acciones de unx jugadorx).',
+    en: 'Hyper Cheats is a web app I developed for Hyperbeard, a Mexican mobile game studio. It makes the tools the studio uses to test and debug its games far easier to use, along with the system it uses to give players gift codes.\n\nIts core is the code batch: a list of changes to a game’s variables and calls to its methods. Codes are made from batches in bulk, with use limits, an expiry date and the groups that can use them, and they can also travel inside push notifications sent through Firebase. The platform also manages users, groups and devices, snapshots (“photographs” of a game’s state at a specific moment) and macros (recorded sequences of a player’s actions).',
+    es: 'Hyper Cheats es una aplicación web que desarrollé para Hyperbeard, un estudio mexicano de videojuegos móviles. Hace mucho más fáciles de usar las herramientas con las que el estudio prueba y depura sus juegos, al igual que el sistema con el que entrega códigos de regalo a sus jugadorxs.\n\nSu núcleo es el code batch: una lista de cambios a las variables de un juego y de llamadas a sus métodos. Los códigos se crean en lote a partir de los batches, con límites de uso, una fecha de vencimiento y los grupos que pueden usarlos, y también pueden viajar dentro de notificaciones push enviadas con Firebase. La plataforma también gestiona usuarixs, grupos y dispositivos, snapshots (“fotografías” del estado de un juego en un momento específico) y macros (secuencias grabadas de las acciones de unx jugadorx).',
   },
   highlights: [
     {

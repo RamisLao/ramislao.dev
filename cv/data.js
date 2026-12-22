@@ -108,7 +108,7 @@ export const cv = {
       org: 'Hyperbeard', href: 'https://ramislao.craftedmayhem.studio/?project=hyperbeard',
       title: { en: 'Tools Developer', es: 'Desarrollo de herramientas (Tools Developer)' },
       points: [
-        { en: 'Built the entire web app for Hyper Cheats, one of the studio’s internal tools, in React. QA, player support and social media teams use it to debug games and send rewards to players, without needing a programmer.', es: 'Construí toda la app web de Hyper Cheats, una de las herramientas internas del estudio, en React. QA, atención a jugadorxs y redes sociales la usan para depurar juegos y enviar recompensas, sin depender de programación.' },
+        { en: 'Built the entire web app for Hyper Cheats, one of this mobile game studio’s internal tools, in React. QA, player support and social media teams use it to debug games and send rewards to players, without needing a programmer.', es: 'Construí toda la app web de Hyper Cheats, una de las herramientas internas de este estudio de videojuegos móviles, en React. QA, atención a jugadorxs y redes sociales la usan para depurar juegos y enviar recompensas, sin depender de programación.' },
         { en: 'Wrote about half of its Node.js API, and made it work in every game the studio shipped in 10 years, such as KleptoCats.', es: 'Escribí cerca de la mitad de su API en Node.js y la hice funcionar en todos los juegos que el estudio publicó en 10 años.' },
         { en: 'Rewrote the Unity localization tool so translators could work in Weblate and teams could download the texts into Unity.', es: 'Reescribí la herramienta de localización en Unity para poder traducir en Weblate y descargar los textos a Unity.' },
       ],
