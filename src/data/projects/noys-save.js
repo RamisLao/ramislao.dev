@@ -38,8 +38,8 @@ export default {
     es: 'Un sistema de guardado de código abierto para Unity: lxs diseñadorxs crean variables de guardado desde una ventana del editor, y el código las lee y escribe por nombre, con verificación de tipos.',
   },
   summary: {
-    en: 'I designed and built it on my own: the **API**, the **editor tools** designers use to create save variables, **crash-safe file handling**, **save migration** between game versions and **80 automated tests**. It’s the save system in Extraction and Shutterbug Skies.',
-    es: 'Lo diseñé y programé por mi cuenta: la **API**, las **herramientas de editor** con las que lxs diseñadorxs crean variables de guardado, el **manejo de archivos a prueba de fallos**, la **migración de guardados** entre versiones del juego y **80 pruebas automatizadas**. Es el sistema de guardado de Extraction y Shutterbug Skies.',
+    en: 'I designed and built it on my own: the **API** and the **editor tools** designers use to create save variables. It’s **crash-safe**, keeps old saves working after **game updates** and has **80 automated tests**. It’s the save system in Extraction and Shutterbug Skies.',
+    es: 'Lo diseñé y programé por mi cuenta: la **API** y las **herramientas de editor** con las que lxs diseñadorxs crean variables de guardado. Resiste **cierres inesperados**, mantiene los guardados antiguos funcionando tras las **actualizaciones** del juego y tiene **80 pruebas automatizadas**. Es el sistema de guardado de Extraction y Shutterbug Skies.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: 'Solo', es: 'Individual' },

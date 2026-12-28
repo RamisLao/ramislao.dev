@@ -36,8 +36,8 @@ export default {
     es: 'Un paquete de Unity de código abierto que permite que los sistemas de un juego se comuniquen mediante assets en lugar de referencias directas, con herramientas de editor para conectar, probar y depurar cada conexión.',
   },
   summary: {
-    en: 'I designed and built it on my own: the **architecture** (event channels, Variables and RuntimeSets), the **code generators**, the **debugging tools** and **66 automated tests**. The same approach runs the architecture of Luna, Buriti, Party Demon, Extraction and Shutterbug Skies.',
-    es: 'Lo diseñé y programé por mi cuenta: la **arquitectura** (canales de eventos, Variables y RuntimeSets), los **generadores de código**, las **herramientas de depuración** y **66 pruebas automatizadas**. El mismo enfoque sostiene la arquitectura de Luna, Buriti, Party Demon, Extraction y Shutterbug Skies.',
+    en: 'I designed and built it on my own: the **architecture** (event channels, Variables and RuntimeSets) and the **code generators**. It also has **debugging tools** and **66 automated tests**. The same approach runs the architecture of Luna, Buriti, Party Demon, Extraction and Shutterbug Skies.',
+    es: 'Lo diseñé y programé por mi cuenta: la **arquitectura** (canales de eventos, Variables y RuntimeSets) y los **generadores de código**. También tiene **herramientas de depuración** y **66 pruebas automatizadas**. El mismo enfoque sostiene la arquitectura de Luna, Buriti, Party Demon, Extraction y Shutterbug Skies.',
   },
   facts: {                                     // small tiles under the media; empty ones are hidden
     team: { en: 'Solo', es: 'Individual' },
