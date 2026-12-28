@@ -49,7 +49,7 @@ export const cv = {
     { name: { en: 'Gameplay programming', es: 'Gameplay' },
       text: { en: 'enemy AI, pathfinding, combat, cards, inventory, interaction, save systems, event-driven architecture', es: 'IA enemiga, pathfinding, combate, cartas, inventario, interacción, guardado, arquitectura por eventos' } },
     { name: { en: 'Tools', es: 'Herramientas' },
-      text: { en: 'Unity editor tools, Odin Inspector, Google Sheets pipelines, automated tests, React, Node.js, Git', es: 'editores en Unity, Odin Inspector, Google Sheets, pruebas automatizadas, React, Node.js, Git' } },
+      text: { en: 'Unity editor tools, Odin Inspector, Google Sheets pipelines, automated tests, profiling, PC / Android / iOS builds, React, Node.js, Git', es: 'editores en Unity, Odin Inspector, Google Sheets, pruebas automatizadas, profiling, builds para PC / Android / iOS, React, Node.js, Git' } },
     { name: { en: 'Design', es: 'Diseño' },
       text: { en: 'core loops, NPC behaviors, economy and progression systems, UI/UX', es: 'loops de juego, comportamientos de NPCs, sistemas de economía y progresión, UI/UX' } },
   ],
@@ -110,7 +110,7 @@ export const cv = {
       points: [
         { en: 'Built the entire web app for Hyper Cheats, one of this mobile game studio’s internal tools, in React. QA, player support and social media teams use it to debug games and send rewards to players, without needing a programmer.', es: 'Construí toda la app web de Hyper Cheats, una de las herramientas internas de este estudio de videojuegos móviles, en React. QA, atención a jugadorxs y redes sociales la usan para depurar juegos y enviar recompensas, sin depender de programación.' },
         { en: 'Wrote about half of its Node.js API, and made it work in every game the studio shipped in 10 years, such as KleptoCats.', es: 'Escribí cerca de la mitad de su API en Node.js y la hice funcionar en todos los juegos que el estudio publicó en 10 años.' },
-        { en: 'Rewrote the Unity localization tool so translators could work in Weblate and teams could download the texts into Unity.', es: 'Reescribí la herramienta de localización en Unity para poder traducir en Weblate y descargar los textos a Unity.' },
+        { en: 'Rewrote the Unity localization tool so translators could work in Weblate and teams could download the texts into Unity, and reduced the build size of the studio’s games.', es: 'Reescribí la herramienta de localización en Unity para poder traducir en Weblate y descargar los textos a Unity, y reduje el tamaño de los builds de los juegos del estudio.' },
       ],
     },
     {
