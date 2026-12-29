@@ -700,6 +700,37 @@
   line-height: 1.45;
   color: var(--ink-soft);
 }
+/* Images side by side (shots); a click opens them in full screen */
+.highlight-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.highlight-shots figure {
+  margin: 0;
+}
+.highlight-shots + figcaption {
+  margin-top: 14px;
+}
+.highlight-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.highlight-shot .highlight-media {
+  max-width: none;
+  aspect-ratio: var(--r);
+  border-radius: 0;      /* the images keep their own edges, which can be see-through */
+  background: none;
+}
+@media (max-width: 640px) {
+  .highlight-shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 /* ---------- Diagrams (diagrams.js) ---------- */
 .dgm {

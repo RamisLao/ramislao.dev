@@ -70,6 +70,8 @@ export function highlightsBlock(items, { base } = {}) {
 /**
  * An optional picture under a highlight's text. One of:
  *   { src: 'clip.mp4' | 'shot.png', alt: { en, es } }   a silent looping video or an image
+ *   { shots: [{ src, alt, caption }, …], ratio: '5:3' } images side by side; a click opens them in full screen
+ *                                                       (ratio is their shape, so nothing moves while they load)
  *   { code: '…' | { en, es } }                          a short code excerpt
  *   { diagram: 'flow' | 'sheet' | 'sizes', … }          a small diagram (see diagrams.js)
  * Any of them can add caption: { en, es }.
@@ -79,6 +81,7 @@ function visualBlock(v, base) {
   let inner = '';
   if (v.diagram) inner = diagramHTML(v);
   else if (v.code) inner = codeBlock(v.code);
+  else if (v.shots) inner = shotsHTML(v, base);
   else if (v.src) {
     const src = resolveSrc(v.src, base);
     const alt = esc(tr(v.alt));
@@ -87,9 +90,38 @@ function visualBlock(v, base) {
       : `<img class="highlight-media" src="${esc(src)}" alt="${alt}" loading="lazy" decoding="async">`;
   }
   if (!inner) return '';
-  const caption = tr(v.caption) ? `<figcaption>${esc(tr(v.caption))}</figcaption>` : '';
-  return `<figure class="highlight-visual">${inner}${caption}</figure>`;
+  return `<figure class="highlight-visual">${inner}${figcaption(v.caption)}</figure>`;
 }
+
+const figcaption = (caption) => (tr(caption) ? `<figcaption>${esc(tr(caption))}</figcaption>` : '');
+
+function shotsHTML({ shots, ratio }, base) {
+  const r = parseRatio(ratio);
+  const label = esc(t('sheet.fullscreen'));
+  return `<div class="highlight-shots"${r ? ` style="--r:${r.toFixed(4)}"` : ''}>${shots
+    .map(
+      (s) =>
+        `<figure><button type="button" class="highlight-shot" title="${label}" aria-label="${label}: ${esc(tr(s.alt))}"><img class="highlight-media" src="${esc(resolveSrc(s.src, base))}" alt="" loading="lazy" decoding="async"></button>${figcaption(s.caption)}</figure>`
+    )
+    .join('')}</div>`;
+}
+
+// Clicking one of those images opens all of them in the fullscreen viewer
+document.addEventListener('click', (e) => {
+  const clicked = e.target.closest('.highlight-shot');
+  if (!clicked) return;
+  const buttons = [...clicked.closest('.highlight-shots').querySelectorAll('.highlight-shot')];
+  const media = buttons.map((b) => normalize({ src: b.querySelector('img').src }));
+  openLightbox({
+    count: buttons.length,
+    index: buttons.indexOf(clicked),
+    render: (i, stage) => {
+      stage.innerHTML = frameHTML(media[i]);
+      fitFrame(stage.querySelector('.media-frame'));
+    },
+    caption: (i) => buttons[i].parentElement.querySelector('figcaption')?.textContent,
+  });
+});
 
 /** Credits: [{ name: 'Ana López', role: { en: 'Composer', es: 'Compositora' }, url?: 'https://…' }] */
 export function creditsBlock(credits) {

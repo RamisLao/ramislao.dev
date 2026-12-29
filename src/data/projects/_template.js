@@ -59,6 +59,7 @@ export default {
   // type: 'challenge' · 'decision' · 'result' (see parts.js)
   // Optional visual under a highlight's text, with an optional caption: { en, es }:
   //   visual: { src: 'clip.mp4' or 'shot.png', alt: { en, es } }
+  //   visual: { shots: [{ src, alt, caption }], ratio: '5:3' }   images side by side, which open in full screen
   //   visual: { code: '…' }                       a short code excerpt
   //   visual: { diagram: 'flow' | 'sheet' | 'sizes', … }   see src/sheets/diagrams.js
   highlights: [
