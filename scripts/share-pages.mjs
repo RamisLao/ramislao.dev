@@ -6,8 +6,8 @@
  * pages has the project's own title, text and picture, and opens its side sheet right away.
  *
  * Most AI tools don't run the page either, so each one also has the project's full text, and the
- * home page has a plain version of its own (plain-text.mjs). Visitors never see these: with JavaScript,
- * the text is hidden before anything is drawn.
+ * home page has its texts in their places (plain-text.mjs). Visitors never see these: with JavaScript,
+ * they're hidden before anything is drawn.
  *
  * Made on every build, for the projects listed in src/data/projects.js. The picture is the
  * project's `shareImage`, or its cover.
@@ -68,9 +68,6 @@ ${fullText}
 `;
 }
 
-/** Where the home page's plain text goes (index.html) */
-const HOME_SPOT = '<!-- plain text -->';
-
 export function sharePages() {
   let loaded;
   const plainText = async () => (await (loaded ??= runnerImport('./scripts/plain-text.mjs'))).module;
@@ -82,17 +79,17 @@ export function sharePages() {
       order: 'pre',
       async handler(html, { path }) {
         if (path !== '/index.html') return html;
-        if (!html.includes(HOME_SPOT)) throw new Error(`index.html is missing ${HOME_SPOT}`);
-        const text = (await plainText()).homeText();
-        // Hidden from the start so it's never drawn, then removed so the page is the same as without it
+        for (const [spot, text] of Object.entries((await plainText()).homeTexts())) {
+          const empty = new RegExp(`(<(\\w+)[^>]* ${spot}(?=[\\s>])[^>]*>)(</\\2>)`);
+          if (!empty.test(html)) this.warn(`index.html has no empty element with ${spot}, where a text goes (scripts/plain-text.mjs)`);
+          html = html.replace(empty, (_, open, tag, close) => open + text + close);
+        }
+        // Hidden from the start so they're never drawn. Then the site fills those places and they're gone
         return html.replace(
-          HOME_SPOT,
-          () => `<style>.js .plain-text { display: none; } .plain-text > * { margin-block: 1rem; }</style>
-<script>document.documentElement.classList.add('js');</script>
-<article class="plain-text container">
-${text}
-</article>
-<script>document.querySelector('.plain-text').remove();</script>`
+          '</head>',
+          () => `  <style>.js .plain-text { display: none !important; } .plain-text { grid-column: 1 / -1; } .plain-text > * { margin-block: 1rem; }</style>
+    <script>document.documentElement.classList.add('js');</script>
+  </head>`
         );
       },
     },

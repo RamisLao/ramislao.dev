@@ -3,7 +3,7 @@
  * anyone who has it turned off. The site writes its texts with JavaScript, so without this
  * they would only get the titles.
  *
- * share-pages.mjs uses it on every build: projectText() goes in /projects/<id>/ and homeText()
+ * share-pages.mjs uses it on every build: projectText() goes in /projects/<id>/ and homeTexts()
  * in the home page. Everything comes from src/data, in English, so there's nothing to keep up to date.
  */
 import { gameProjects, beyondProjects } from '../src/data/projects.js';
@@ -152,11 +152,18 @@ export function projectText(p) {
   );
 }
 
-/** The home page: about, a short version of each project with a link to its full text, teaching and contact */
-export function homeText() {
+/**
+ * The home page's texts, by the place in index.html each one goes in: the empty elements that the site
+ * fills with JavaScript. Projects have a short version here, with a link to their full text.
+ */
+export function homeTexts() {
+  const line = (text) => `<span class="plain-text">${esc(text)}</span>`;
+  const items = (...list) => list.map((item) => `<li class="plain-text">${item}</li>`).join('\n');
+  const block = (...content) => `<div class="plain-text">\n${join(...content)}\n</div>`;
+
   const project = (p) =>
     join(
-      `<h4>${link(projectUrl(p.id), p.title)}</h4>`,
+      `<h3>${link(projectUrl(p.id), p.title)}</h3>`,
       `<p>${esc([tr(projectTypes[p.type]), p.engine, tr(p.facts?.format), yearsLabel(p.start, p.end), orgName(p.org)].filter(Boolean).join(' · '))}</p>`,
       paragraphs(p.pitch),
       `<p>${esc(t('sheet.summary'))} (${esc(roleNames(p))}): ${rich(tr(p.summary))}</p>`
@@ -177,8 +184,8 @@ export function homeText() {
       `<h4>${esc(c.institution)}: ${esc(tr(c.subject))} (${esc(yearsLabel(c.start, c.end))})</h4>`,
       paragraphs(c.pitch),
       tr(c.summary) && `<p>${esc(t('sheet.summary'))}: ${rich(tr(c.summary))}</p>`,
-      pictures(c.media, `/media/teaching/${c.id}/`),
       factList(c.facts),
+      pictures(c.media, `/media/teaching/${c.id}/`),
       paragraphs(c.description),
       part('h5', t('sheet.topics'), richList(c.topics)),
       part('h5', t('sheet.teachHighlights'), richList(c.highlights)),
@@ -187,43 +194,36 @@ export function homeText() {
     );
   const taught = (group) => teaching.filter((c) => (c.group || 'other') === group);
 
-  return join(
-    `<p>${esc(t('hero.roles').join(' · '))}</p>`,
-    part('h2', t('about.title'), paragraphs(about.bio)),
+  return {
+    'data-hero-roles': line(t('hero.roles').join(' · ')),
+    'data-i18n="projects.gamesIntro"': line(t('projects.gamesIntro')),
+    'data-grid="games"': block(gameProjects.map(project)),
+    'data-i18n="projects.beyondIntro"': line(t('projects.beyondIntro')),
+    'data-grid="beyond"': block(beyondProjects.map(project)),
 
-    `<h2>${esc(t('nav.projects'))}</h2>`,
-    part('h3', t('projects.games'), join(`<p>${esc(t('projects.gamesIntro'))}</p>`, gameProjects.map(project))),
-    part('h3', t('projects.beyond'), join(`<p>${esc(t('projects.beyondIntro'))}</p>`, beyondProjects.map(project))),
+    'data-about-bio': block(paragraphs(about.bio)),
+    'data-skills': items(...about.skills.map((s) => `<strong>${esc(tr(s.name))}:</strong> ${esc(tr(s.line))}`)),
+    'data-software-core': items(esc(about.core.map(tr).join(', '))),
+    'data-software': block(bullets(about.software.map((g) => `<strong>${esc(tr(g.group))}:</strong> ${esc(g.items.map(tr).join(', '))}`))),
+    'data-background': block(bullets(studies.map(study))),
 
-    part('h2', t('about.skills'), bullets(about.skills.map((s) => `<strong>${esc(tr(s.name))}:</strong> ${esc(tr(s.line))}`))),
-    part(
-      'h2',
-      t('about.software'),
-      bullets([[t('about.core'), about.core], ...about.software.map((g) => [tr(g.group), g.items])].map(([name, items]) => `<strong>${esc(name)}:</strong> ${esc(items.map(tr).join(', '))}`))
-    ),
-    part('h2', t('about.background'), bullets(studies.map(study))),
-
+    'data-i18n="teaching.intro"': line(t('teaching.intro')),
     // "Other teaching" starts closed on the site, so here each one is a single line
-    part('h2', t('teaching.title'), `<p>${esc(t('teaching.intro'))}</p>`),
-    part('h3', t('teaching.groupTech'), join(taught('tech').map(course))),
-    part('h3', t('teaching.groupOther'), bullets(taught('other').map((c) => `${esc(c.institution)}: ${esc(tr(c.subject))} (${esc(yearsLabel(c.start, c.end))}). ${rich(tr(c.pitch))}`))),
+    'data-teaching': block(
+      part('h3', t('teaching.groupTech'), join(taught('tech').map(course))),
+      part('h3', t('teaching.groupOther'), bullets(taught('other').map((c) => `${esc(c.institution)}: ${esc(tr(c.subject))} (${esc(yearsLabel(c.start, c.end))}). ${rich(tr(c.pitch))}`)))
+    ),
 
-    part(
-      'h2',
-      t('contact.title'),
-      join(
-        `<p>${esc(t('contact.intro'))}</p>`,
-        `<p>${esc(t('contact.availability'))}</p>`,
-        bullets([
-          // Written with [at] so the programs that collect addresses for spam don't find it
-          `${esc(t('contact.emailLabel'))}: ${esc(site.email.replace('@', ' [at] '))}`,
-          ...(site.linkedin ? [link(site.linkedin, 'LinkedIn')] : []),
-          ...(site.github ? [link(site.github, 'GitHub')] : []),
-          ...(about.showCV === false ? [] : [link(`${SITE}/files/${tr(about.cv)}`, t('contact.cv'))]),
-        ])
-      )
-    )
-  );
+    'data-i18n="contact.intro"': line(t('contact.intro')),
+    'data-i18n="contact.availability"': line(t('contact.availability')),
+    'data-contact-direct': items(
+      // Written with [at] so the programs that collect addresses for spam don't find it
+      `${esc(t('contact.emailLabel'))}: ${esc(site.email.replace('@', ' [at] '))}`,
+      ...(site.linkedin ? [link(site.linkedin, 'LinkedIn')] : []),
+      ...(site.github ? [link(site.github, 'GitHub')] : []),
+      ...(about.showCV === false ? [] : [link(`${SITE}/files/${tr(about.cv)}`, t('contact.cv'))])
+    ),
+  };
 }
 
 // ---------- Check ----------
