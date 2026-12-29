@@ -53,7 +53,7 @@ export default {
     platform: { en: 'Web app · mobile and desktop', es: 'App web · móvil y escritorio' },
     format: { en: 'Casting · Project management', es: 'Casting · Gestión de proyectos' },
     status: { en: 'Live · first phase complete', es: 'En línea · primera fase terminada' },
-    impact: { en: '1,400+ talent profiles after the first round of sign-ups', es: 'Más de 1400 talentos tras la primera ronda de registros' },
+    impact: { en: 'Around 3,500 users', es: 'Alrededor de 3500 usuarixs' },
   },
 
   // ── Texts · new paragraph = \n\n ──
@@ -144,10 +144,10 @@ export default {
     },
     {
       type: 'result',
-      title: { en: '1,400+ talent profiles', es: 'Más de 1400 talentos' },
+      title: { en: 'Around 3,500 users', es: 'Alrededor de 3500 usuarixs' },
       text: {
-        en: 'After the first round of sign-ups, the platform already holds more than 1,400 talent profiles, which the Yanga team can browse and filter.',
-        es: 'Tras la primera ronda de registros, la plataforma ya cuenta con más de 1400 talentos, que el equipo de Yanga puede explorar y filtrar.',
+        en: 'The platform already has around 3,500 users, and the Yanga team can browse and filter the whole talent database.',
+        es: 'La plataforma ya cuenta con alrededor de 3500 usuarixs, y el equipo de Yanga puede explorar y filtrar toda la base de datos de talentos.',
       },
       visual: {
         src: 'preview.mp4',
