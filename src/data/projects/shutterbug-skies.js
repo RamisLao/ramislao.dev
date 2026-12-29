@@ -258,7 +258,7 @@ SetWindowPos(_windowHandle, HWND_TOPMOST, x, y,
     { en: '**Gameplay**: the photo minigame and the system that makes every photo unique', es: '**Gameplay**: el minijuego de fotografía y el sistema que hace única cada foto' },
     { en: '**Inventory and shops**: the equipment, photos and two currencies, and the stores where players buy cameras, outfits and camp gear', es: '**Inventario y tiendas**: el equipo, las fotos y las dos monedas, y las tiendas donde se compran cámaras, atuendos y cosas para el campamento' },
     { en: '**UI, art direction and team**: designed most screens and built them in Unity, directed the art, and planned the team’s sprints', es: '**UI, dirección de arte y equipo**: diseñé la mayoría de las pantallas y las construí en Unity, dirigí el arte y planeé los sprints del equipo' },
-    { en: '**Pixel art**: both characters and their animations, Kes’s home, the forest, the travel map, some of the forest bugs and many of the items', es: '**Pixel art**: los dos personajes y sus animaciones, la casa de Kes, el bosque, el mapa de viaje, algunos insectos del bosque y muchos de los objetos' },
+    { en: '**Pixel art**: much of the game’s art, including both characters and their animations, environments, many items and some of the bugs', es: '**Pixel art**: gran parte del arte del juego, incluidos los dos personajes y sus animaciones, escenarios, muchos objetos y algunos de los insectos' },
   ],
   tech: ['Unity', 'C#', 'Windows API', 'Google Sheets', 'Aseprite', 'Wwise', 'Addressables', 'Noys Save', 'Noys Comms'], // chips, e.g. ['Unity', 'C#', 'Blender']
   credits: [
